@@ -51,7 +51,7 @@ Tests: `tests/spec/test_spec_domain.py` (25 functions, 124 cases). Classes marke
 | DM-EP-25 | SRV owner name `_service._proto.name` with `rfc_2782` | valid | `_sip._tcp.example.com` | partly (no SRV form) |
 | DM-EP-26 | `consider_tld`: listed TLD in lower case | valid | `example.com` | yes |
 | DM-EP-27 | `consider_tld`: listed TLD in upper or mixed case, ASCII or A-label | valid | `example.COM` | no |
-| DM-EP-28 | `consider_tld`: listed IDN TLD given as U-label (upper case, RTL, Han) | valid | `ПРИМЕР.РФ` | partly (lower case) |
+| DM-EP-28 | `consider_tld`: listed IDN TLD given as U-label (Cyrillic, RTL, Han) | valid | `пример.рф` | partly (lower case) |
 | DM-EP-29 | `consider_tld`: well-formed TLD not listed (RFC 2606 §2 names, prefix or suffix of a listed TLD) | invalid | `example.test` | partly |
 | DM-EP-30 | Same TLD while `consider_tld` is off | valid | `example.test` | partly |
 
@@ -104,7 +104,7 @@ A = `www.example.org`; B = `_sip._tcp.example.com.`; C = `_sip._tcp.example.test
 ### Open questions
 - Single-label names (`localhost`, `com`) and the root `.` are rejected. RFC 1034 §3.1 allows them, the docstring is silent, upstream expects `example` to fail.
 - TLD shape: `example.a` (one letter) and `example.a1` (digit last) are rejected while `example.1a` and `example.c0m` pass. RFC 3696 §2 only excludes all-numeric TLDs, RFC 1123 §2.1 says the TLD "will be alphabetic"; not asserted either way.
-- IDNA edition: `♥.com`, emoji labels, a label starting with a combining mark, fake A-labels (`xn--a.com`) and reserved `ab--cd.com` are accepted (IDNA 2003 codec) but are not valid under IDNA 2008 (RFC 5892, RFC 5891 §4.2.3, RFC 5890 §2.3).
+- IDNA edition: `♥.com`, emoji labels, a label starting with a combining mark, fake A-labels (`xn--a.com`) and reserved `ab--cd.com` are accepted (IDNA 2003 codec) but are not valid under IDNA 2008 (RFC 5892, RFC 5891 §4.2.3, RFC 5890 §2.3). An upper-case U-label (`ПРИМЕР.РФ`) is valid only through the case mapping of IDNA 2003; since the second review (2026-11-24) it is not asserted, and DM-EP-28 uses lower case.
 - `rfc_2782`: a lone `_` label and underscores anywhere in a label are accepted and `__` is rejected; RFC 2782 only defines one leading underscore on the service and protocol labels.
 - The docstring says `UnicodeError` is raised; the `@validator` decorator returns a `ValidationError` instead (upstream tests rely on it).
-- `consider_tld` accepts `.onion` (RFC 7686, not in the IANA list); `PYVLD_CACHE_TLD` is undocumented. Neither is tested.
+- `consider_tld` accepts `.onion` (RFC 7686, not in the IANA list); `.onion` is not tested. `PYVLD_CACHE_TLD` is undocumented; a follow-up test of the review (`tests/review/`) checks that switching it on changes no verdict.

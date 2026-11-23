@@ -3,8 +3,6 @@
   "g33tests\\llm\\test_llm_card.py::test_kill_card_33_0": "llm",
   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_110_0": "llm",
   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_116_1": "llm",
-  "g33tests\\llm\\test_llm_domain.py::test_kill_domain_116_4": "llm",
-  "g33tests\\llm\\test_llm_domain.py::test_kill_domain_54_1": "llm",
   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_60_2": "llm",
   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_60_3": "llm",
   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_95_0": "llm",
@@ -15,9 +13,7 @@
   "g33tests\\llm\\test_llm_email.py::test_kill_email_67_0": "llm",
   "g33tests\\llm\\test_llm_email.py::test_kill_email_68_2": "llm",
   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_0": "llm",
-  "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1": "llm",
   "g33tests\\llm\\test_llm_email.py::test_kill_email_72_0": "llm",
-  "g33tests\\llm\\test_llm_email.py::test_kill_email_78_0": "llm",
   "g33tests\\llm\\test_llm_email.py::test_kill_email_80_0": "llm",
   "g33tests\\llm\\test_llm_hostname.py::test_kill_hostname_124_0": "llm",
   "g33tests\\llm\\test_llm_hostname.py::test_kill_hostname_124_1": "llm",
@@ -57,6 +53,13 @@
   "g33tests\\llm\\test_llm_url.py::test_kill_url_78_1": "llm",
   "g33tests\\llm\\test_llm_url.py::test_kill_url_78_2": "llm",
   "g33tests\\llm\\test_llm_url.py::test_kill_url_87_0": "llm",
+  "g33tests\\review\\test_review_domain.py::test_returns_same_verdict_with_cached_tld_list": "review",
+  "g33tests\\review\\test_review_domain.py::test_returns_true_on_numeric_label_below_upper_case_tld": "review",
+  "g33tests\\review\\test_review_domain.py::test_returns_true_on_upper_case_ascii_label_next_to_u_label": "review",
+  "g33tests\\review\\test_review_email.py::test_returns_failed_validation_on_non_hex_character_in_ipv6_literal": "review",
+  "g33tests\\review\\test_review_hostname.py::test_returns_failed_validation_on_non_hex_character_in_ipv6_literal[RV-HN-01-leading]": "review",
+  "g33tests\\review\\test_review_hostname.py::test_returns_failed_validation_on_non_hex_character_in_ipv6_literal[RV-HN-02-trailing]": "review",
+  "g33tests\\review\\test_review_url.py::test_returns_true_on_percent_encoded_non_ascii_user_name": "review",
   "g33tests\\spec\\test_spec_card.py::test_brand_accepts_generated_number[CD-PB-05-amex]": "spec",
   "g33tests\\spec\\test_spec_card.py::test_brand_accepts_generated_number[CD-PB-05-diners]": "spec",
   "g33tests\\spec\\test_spec_card.py::test_brand_accepts_generated_number[CD-PB-05-discover]": "spec",
@@ -268,8 +271,8 @@
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_listed_top_level_domain[DM-EP-27-upper-a-label]": "spec",
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_listed_top_level_domain[DM-EP-27-upper]": "spec",
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_listed_top_level_domain[DM-EP-28-arabic]": "spec",
+  "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_listed_top_level_domain[DM-EP-28-cyrillic]": "spec",
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_listed_top_level_domain[DM-EP-28-han]": "spec",
-  "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_listed_top_level_domain[DM-EP-28-upper-cyrillic]": "spec",
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_name_within_length_limit[DM-BV-06-253]": "spec",
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_name_within_length_limit[DM-BV-07-253-and-dot]": "spec",
   "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_name_within_length_limit[DM-BV-08-126-labels]": "spec",
@@ -382,10 +385,6 @@
   "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_special_in_unquoted_local_part[EM-EP-11-x5D]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09a]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09b]": "spec",
-  "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-10a]": "spec",
-  "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21a]": "spec",
-  "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21b]": "spec",
-  "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21c]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_atext_special_in_local_part[EM-EP-03-x21]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_atext_special_in_local_part[EM-EP-03-x23]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_atext_special_in_local_part[EM-EP-03-x24]": "spec",
@@ -415,8 +414,6 @@
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-06-1034+2782]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4+ipv6]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]": "spec",
-  "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv4+ipv6]": "spec",
-  "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv6]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_length_within_limit[EM-BV-01a]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_length_within_limit[EM-BV-02a]": "spec",
   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_length_within_limit[EM-BV-02b]": "spec",
@@ -889,11 +886,8 @@
   "email:67.0": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_67_0",
    "g33tests\\llm\\test_llm_email.py::test_kill_email_70_0",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1",
    "g33tests\\llm\\test_llm_email.py::test_kill_email_72_0",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_78_0",
    "g33tests\\spec\\test_spec_email.py::test_property_ipv4_literal_agrees_with_ipaddress",
-   "g33tests\\spec\\test_spec_email.py::test_property_ipv6_literal_needs_its_flag",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_domain_form_not_enabled_by_flags[EM-DT-09-ipv4]",
@@ -902,56 +896,33 @@
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-10a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21c]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv6]"
+   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]"
   ],
   "email:68.0": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_67_0",
    "g33tests\\llm\\test_llm_email.py::test_kill_email_70_0",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_78_0",
    "g33tests\\spec\\test_spec_email.py::test_property_ipv4_literal_agrees_with_ipaddress",
-   "g33tests\\spec\\test_spec_email.py::test_property_ipv6_literal_needs_its_flag",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-10a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21c]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv6]"
+   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]"
   ],
   "email:68.1": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_67_0",
    "g33tests\\llm\\test_llm_email.py::test_kill_email_70_0",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_78_0",
    "g33tests\\spec\\test_spec_email.py::test_property_ipv4_literal_agrees_with_ipaddress",
-   "g33tests\\spec\\test_spec_email.py::test_property_ipv6_literal_needs_its_flag",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-10a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21c]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv6]"
+   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]"
   ],
   "email:68.2": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_68_2",
@@ -962,29 +933,20 @@
    "g33tests\\llm\\test_llm_email.py::test_kill_email_70_0"
   ],
   "email:70.1": [
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1"
+   "g33tests\\review\\test_review_email.py::test_returns_failed_validation_on_non_hex_character_in_ipv6_literal"
   ],
   "email:70.2": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_67_0",
    "g33tests\\llm\\test_llm_email.py::test_kill_email_70_0",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_78_0",
    "g33tests\\spec\\test_spec_email.py::test_property_ipv4_literal_agrees_with_ipaddress",
-   "g33tests\\spec\\test_spec_email.py::test_property_ipv6_literal_needs_its_flag",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_bracketed_host_name[EM-EP-27b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_repeated_brackets[EM-EP-26b]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09a]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-09b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-10a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21c]",
    "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv6]"
+   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-07-ipv4]"
   ],
   "email:72.0": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_68_2",
@@ -995,24 +957,18 @@
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_malformed_address_literal[EM-EP-25b]"
   ],
   "email:78.0": [
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_70_1",
-   "g33tests\\llm\\test_llm_email.py::test_kill_email_78_0",
    "g33tests\\spec\\test_spec_email.py::test_property_ipv6_literal_needs_its_flag",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_domain_form_not_enabled_by_flags[EM-DT-08-ipv4]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_domain_form_not_enabled_by_flags[EM-DT-10-none]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-BV-10a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21a]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21b]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_address_literal[EM-EP-21c]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv4+ipv6]",
-   "g33tests\\spec\\test_spec_email.py::test_returns_true_on_domain_form_enabled_by_flags[EM-DT-08-ipv6]"
+   "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_domain_form_not_enabled_by_flags[EM-DT-10-none]"
   ],
   "email:80.0": [
    "g33tests\\llm\\test_llm_email.py::test_kill_email_80_0",
    "g33tests\\spec\\test_spec_email.py::test_returns_failed_validation_on_invalid_domain_part[EM-EP-19e]"
   ],
   "url:14.0": [],
-  "url:20.1": [],
+  "url:20.1": [
+   "g33tests\\review\\test_review_url.py::test_returns_true_on_percent_encoded_non_ascii_user_name"
+  ],
   "url:27.0": [],
   "url:33.1": [],
   "url:35.1": [],
@@ -1187,8 +1143,12 @@
    "g33tests\\spec\\test_spec_hostname.py::test_returns_true_on_each_kind_of_host[HN-EP-02-simple]",
    "g33tests\\spec\\test_spec_hostname.py::test_simple_hostname_follows_letter_digit_hyphen_rule"
   ],
-  "hostname:40.0": [],
-  "hostname:40.1": [],
+  "hostname:40.0": [
+   "g33tests\\review\\test_review_hostname.py::test_returns_failed_validation_on_non_hex_character_in_ipv6_literal[RV-HN-01-leading]"
+  ],
+  "hostname:40.1": [
+   "g33tests\\review\\test_review_hostname.py::test_returns_failed_validation_on_non_hex_character_in_ipv6_literal[RV-HN-02-trailing]"
+  ],
   "hostname:44.1": [],
   "hostname:62.0": [
    "g33tests\\llm\\test_llm_hostname.py::test_kill_hostname_62_0"
@@ -1240,10 +1200,14 @@
   "domain:35.0": [],
   "domain:35.1": [],
   "domain:35.2": [],
-  "domain:36.0": [],
-  "domain:39.0": [],
+  "domain:36.0": [
+   "g33tests\\review\\test_review_domain.py::test_returns_same_verdict_with_cached_tld_list"
+  ],
+  "domain:39.0": [
+   "g33tests\\review\\test_review_domain.py::test_returns_same_verdict_with_cached_tld_list"
+  ],
   "domain:54.1": [
-   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_54_1"
+   "g33tests\\review\\test_review_domain.py::test_returns_true_on_upper_case_ascii_label_next_to_u_label"
   ],
   "domain:60.2": [
    "g33tests\\llm\\test_llm_domain.py::test_kill_domain_60_2",
@@ -1260,7 +1224,9 @@
    "g33tests\\llm\\test_llm_domain.py::test_kill_domain_95_0",
    "g33tests\\spec\\test_spec_domain.py::test_returns_failed_validation_on_malformed_domain[DM-EP-09]"
   ],
-  "domain:101.0": [],
+  "domain:101.0": [
+   "g33tests\\review\\test_review_domain.py::test_returns_true_on_numeric_label_below_upper_case_tld"
+  ],
   "domain:101.2": [],
   "domain:106.0": [],
   "domain:106.1": [],
@@ -1269,11 +1235,11 @@
   ],
   "domain:116.1": [
    "g33tests\\llm\\test_llm_domain.py::test_kill_domain_116_1",
+   "g33tests\\review\\test_review_domain.py::test_returns_true_on_numeric_label_below_upper_case_tld",
    "g33tests\\spec\\test_spec_domain.py::test_returns_true_on_every_listed_top_level_domain_in_any_case"
   ],
   "domain:116.3": [],
   "domain:116.4": [
-   "g33tests\\llm\\test_llm_domain.py::test_kill_domain_116_4",
    "g33tests\\spec\\test_spec_hostname.py::test_returns_true_on_host_allowed_by_flags[HN-DT-12-ipv6]"
   ],
   "domain:135.0": [],

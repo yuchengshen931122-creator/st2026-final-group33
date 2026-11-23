@@ -4,7 +4,8 @@ A baseline survivor already passed the whole upstream suite, so only our added
 tests can change its verdict. Every survivor of the target modules is applied
 to a worker copy and all tests under tests/ are run once with a JUnit report;
 the failing tests are the ones that kill that mutant. One pass therefore gives
-the result for every test set (spec only, llm only, both). By default a mutant is
+the result for every test set (specification track, LLM track, review follow-up
+tests, and any combination). By default a mutant is
 only run against the test files that can reach its module (config.importers);
 `--all-tests` runs everything and gives the same matrix, more slowly.
 
@@ -72,15 +73,23 @@ def kill_matrix(
     return {m.id: r for m, r in zip(mutants, results)}
 
 
+TRACKS = ("spec", "llm", "review")
+
+
 def track_of(test_id: str) -> str:
-    return "spec" if "/spec/" in test_id.replace("\\", "/").replace(".", "/") else "llm"
+    """The test set a test id belongs to, from its folder under tests/."""
+    path = test_id.replace("\\", "/").replace(".", "/")
+    for track in TRACKS:
+        if f"/{track}/" in path:
+            return track
+    raise ValueError(f"test outside the known test sets: {test_id}")
 
 
 def tests_reaching(module: str) -> list[str]:
     """Our test files that can reach a module (see config.importers)."""
     files = []
     for mod in importers(module):
-        for track in ("spec", "llm"):
+        for track in TRACKS:
             f = OUR_TESTS / track / f"test_{track}_{slug(mod).replace('.', '_')}.py"
             if f.exists():
                 files.append(f"g33tests/{track}/{f.name}")

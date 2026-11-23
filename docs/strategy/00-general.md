@@ -112,15 +112,31 @@ documents the defect, keeps the suite green, and fails loudly on the day upstrea
 the behaviour, which tells us to remove the marker. A finding is recorded only when the
 standard is unambiguous; where the documentation is silent or two standards disagree,
 nothing is asserted and the case is listed under "open questions" of the module. Findings
-are classified as *defect* (clear contradiction) or *deviation* (stricter or looser than
-the standard where upstream made or inherited a choice), see `docs/findings.md`.
+are classified as *defect* (contradicts the documentation or the standard, and nothing
+indicates that this is intended) or *deviation* (stricter or looser than the standard where
+there is evidence of a choice: an upstream test pins the behaviour, a maintainer has
+confirmed it, or the code delegates or special-cases on purpose), see `docs/findings.md`.
+
+The same rule is applied to the tests of the LLM track when they are reviewed. A second,
+independent review (`docs/review/`) applied it again to both tracks and found three
+verdicts that had been asserted although the test basis does not settle them: the IPv6
+address literal without its `IPv6:` tag, an upper-case U-label, and a domain of one label.
+Those assertions were removed from both tracks; the decisions are recorded under "open
+questions" of `email` and `domain`.
 
 ## Test case design and traceability
 
 Every parametrized case carries the id of the class, boundary, rule or property it
 implements as its pytest id, e.g. `test_spec_email.py::test_returns_true_on_local_part_length[EM-BV-02-in-64]`.
 A failing test therefore names the design element it belongs to, and the tables of the
-per-module designs can be checked against the test files mechanically.
+per-module designs can be checked against the test files mechanically. Property tests are
+not parametrized: they name their row in the docstring or in a comment above the function
+(44 tests). Rows marked "yes" in the column "Covered by upstream?" are left to the upstream
+suite and have no test of ours.
+
+The follow-up tests in `tests/review/` are not part of this design. They were written after
+the second review, with a surviving mutant in view, from inputs the reviewers found, and
+are counted separately wherever the two tracks are compared.
 
 <!--DESIGN-COUNTS-->
 

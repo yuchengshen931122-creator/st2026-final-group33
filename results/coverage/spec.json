@@ -1,6 +1,6 @@
 {
  "test_set": "spec",
- "pytest": "2372 passed, 66 xfailed in 71.26s (0:01:11)",
+ "pytest": "2366 passed, 72 xfailed in 36.37s",
  "totals": {
   "statements": 828,
   "covered_statements": 783,

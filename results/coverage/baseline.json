@@ -1,6 +1,6 @@
 {
  "test_set": "baseline",
- "pytest": "1574 passed in 8.10s",
+ "pytest": "1574 passed in 5.74s",
  "totals": {
   "statements": 828,
   "covered_statements": 773,

@@ -134,19 +134,35 @@ documents the defect, keeps the suite green, and fails loudly on the day upstrea
 the behaviour, which tells us to remove the marker. A finding is recorded only when the
 standard is unambiguous; where the documentation is silent or two standards disagree,
 nothing is asserted and the case is listed under "open questions" of the module. Findings
-are classified as *defect* (clear contradiction) or *deviation* (stricter or looser than
-the standard where upstream made or inherited a choice), see `docs/findings.md`.
+are classified as *defect* (contradicts the documentation or the standard, and nothing
+indicates that this is intended) or *deviation* (stricter or looser than the standard where
+there is evidence of a choice: an upstream test pins the behaviour, a maintainer has
+confirmed it, or the code delegates or special-cases on purpose), see `docs/findings.md`.
+
+The same rule is applied to the tests of the LLM track when they are reviewed. A second,
+independent review (`docs/review/`) applied it again to both tracks and found three
+verdicts that had been asserted although the test basis does not settle them: the IPv6
+address literal without its `IPv6:` tag, an upper-case U-label, and a domain of one label.
+Those assertions were removed from both tracks; the decisions are recorded under "open
+questions" of `email` and `domain`.
 
 ## Test case design and traceability
 
 Every parametrized case carries the id of the class, boundary, rule or property it
 implements as its pytest id, e.g. `test_spec_email.py::test_returns_true_on_local_part_length[EM-BV-02-in-64]`.
 A failing test therefore names the design element it belongs to, and the tables of the
-per-module designs can be checked against the test files mechanically.
+per-module designs can be checked against the test files mechanically. Property tests are
+not parametrized: they name their row in the docstring or in a comment above the function
+(44 tests). Rows marked "yes" in the column "Covered by upstream?" are left to the upstream
+suite and have no test of ours.
+
+The follow-up tests in `tests/review/` are not part of this design. They were written after
+the second review, with a surviving mutant in view, from inputs the reviewers found, and
+are counted separately wherever the two tracks are compared.
 
 | Module | EP classes | Boundaries | Decision rules | Properties | Test functions | Test cases | of which xfail |
 |---|---|---|---|---|---|---|---|
-| `email` | 27 | 10 | 10 | 6 | 26 | 151 | 15 |
+| `email` | 27 | 10 | 10 | 6 | 26 | 151 | 21 |
 | `url` | 35 | 9 | 17 | 10 | 41 | 156 | 19 |
 | `hostname` | 26 | 11 | 18 | 5 | 24 | 151 | 15 |
 | `domain` | 30 | 11 | 9 | 7 | 25 | 124 | 4 |
@@ -221,7 +237,7 @@ library is a git submodule pinned at one commit, tool versions are pinned in
 | EM-EP-18 | Domain made of IDNA A-labels | valid | `user@xn--fsqu00a.xn--0zwm56d` | partly (U-labels) |
 | EM-EP-19 | Malformed domain name: empty label, `_`, non-LDH character, all-numeric TLD, port | invalid | `user@example..com` | partly |
 | EM-EP-20 | Well-formed IPv4 literal with `ipv4_address` | valid | `user@[192.0.2.1]` | no (tested as EM-DT-07) |
-| EM-EP-21 | Well-formed IPv6 literal with `ipv6_address`: full form, upper-case hex, IPv4-mapped | valid | `user@[2001:DB8::1]` | no |
+| EM-EP-21 | Well-formed IPv6 literal with `ipv6_address`: full form, upper-case hex, IPv4-mapped, each with the `IPv6:` tag that RFC 5321 4.1.3 requires | valid (BUG-EMAIL-4) | `user@[IPv6:2001:DB8::1]` | no |
 | EM-EP-22 | IPv6 literal carrying the RFC 5321 `IPv6:` tag | valid | `user@[IPv6:2001:db8::1]` | no |
 | EM-EP-23 | Malformed IPv4 literal: 3 or 5 numbers, prefix length | invalid | `user@[192.0.2]` | no |
 | EM-EP-24 | Malformed IPv6 literal: non-hex digit, two `::` | invalid | `user@[2001:db8::g]` | no |
@@ -241,7 +257,7 @@ library is a git submodule pinned at one commit, tool versions are pinned in
 | EM-BV-07 | Label at most 63 octets (RFC 1035 2.3.4), dotted name | – | 63 / 64 | valid / invalid |
 | EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a` | 63 / 64 | valid, valid / invalid |
 | EM-BV-09 | IPv4 number 0..255 (RFC 5321 4.1.3, `Snum`) | `[0.0.0.0]` | `[255.255.255.255]` / `[256.255.255.255]` | valid, valid / invalid |
-| EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`) | – | 8 / 7 and 9 groups | valid / invalid |
+| EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`) | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
 
 #### Flag interactions
 V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; all rows use the local part `user`.
@@ -255,7 +271,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | EM-DT-05 | `_sip._tcp.example.com` | I | – | I | V | – | – | – |
 | EM-DT-06 | `_sip._tcp.example.com.` | – | – | I | I | – | – | `rfc_1034` + `rfc_2782`: V |
 | EM-DT-07 | `[192.0.2.1]` | I | – | – | – | V | I | both IP flags: V; the three other flags: I |
-| EM-DT-08 | `[2001:db8::1]` | I | – | – | – | I | V | both IP flags: V |
+| EM-DT-08 | `[2001:db8::1]`; where V is expected, the tagged literal `[IPv6:2001:db8::1]` | I | – | – | – | I | V (BUG-EMAIL-4) | both IP flags: V (BUG-EMAIL-4) |
 | EM-DT-09 | `192.0.2.1` | I (upstream) | I | – | – | I | – | – |
 | EM-DT-10 | `2001:db8::1` | I | – | – | – | – | I | – |
 
@@ -265,7 +281,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | EM-PB-01 | Every address from `st.emails()` is valid and stays valid after `swapcase()` | Hypothesis' RFC 5322 / RFC 1035 generator; names are case-insensitive (RFC 1035 2.3.3) |
 | EM-PB-02 | A generated dot-atom over the whole atext alphabet (1 to 131 characters) is valid exactly when it has at most 64 characters | construction from the grammar; `len` |
 | EM-PB-03 | `user@[a.b.c.d]` with numbers 0..400 is valid under `ipv4_address` exactly when the standard library parses it; never valid with no flag or with `ipv6_address` only | `ipaddress.IPv4Address` |
-| EM-PB-04 | For any IPv6 address, compressed or exploded, `user@[addr]` is valid under `ipv6_address` and invalid with no flag or with `ipv4_address` only | `ipaddress.IPv6Address` (`st.ip_addresses(v=6)`) |
+| EM-PB-04 | For any IPv6 address, compressed or exploded, the literal `user@[addr]` is invalid with no flag and with `ipv4_address` only | `ipaddress.IPv6Address` (`st.ip_addresses(v=6)`) |
 | EM-PB-05 | Inserting one C0 control, space or DEL at any position of a valid unquoted address makes it invalid | the RFC 5321 4.1.2 grammar has no such character outside a quoted-string |
 | EM-PB-06 | Text over atext, `.` and `@` with no `@` or with two to four `@` is invalid | number of `@` by construction (`str.count`) |
 
@@ -275,18 +291,18 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | BUG-EMAIL-1 | `email('"a\\"b"@example.com')` | valid: `quoted-pairSMTP = %d92 %d32-126` (RFC 5321 4.1.2; RFC 5322 3.2.1) | `ValidationError`; only backslash + HTAB and backslash + `.` pass | `test_returns_true_on_quoted_pair_in_quoted_string` |
 | BUG-EMAIL-2 | `email('"john smith"@example.com')` | valid: `qtextSMTP` starts at `%d32` (RFC 5321 4.1.2); FWS inside quoted-string (RFC 5322 3.2.4) | `ValidationError` | `test_returns_true_on_space_in_quoted_string` |
 | BUG-EMAIL-3 | `email('"a@b"@example.com')` | valid: `@` is `%d64`, inside `qtextSMTP = ... / %d35-91 / ...` (RFC 5321 4.1.2) | `ValidationError`; every second `@` is rejected, and upstream pins `"test@test"@example.com` as invalid | `test_returns_true_on_at_sign_in_quoted_string` |
-| BUG-EMAIL-4 | `email('user@[IPv6:2001:db8::1]', ipv6_address=True)` | valid: `IPv6-address-literal = "IPv6:" IPv6-addr` (RFC 5321 4.1.3) | `ValidationError`; only the untagged form passes | `test_returns_true_on_tagged_ipv6_address_literal` |
+| BUG-EMAIL-4 | `email('user@[IPv6:2001:db8::1]', ipv6_address=True)` | valid: `IPv6-address-literal = "IPv6:" IPv6-addr` (RFC 5321 4.1.3) | `ValidationError`; only the untagged form passes, which RFC 5321 does not define | `test_returns_true_on_tagged_ipv6_address_literal` (8 cases: EM-EP-21, EM-EP-22, EM-DT-08, EM-BV-10) |
 | BUG-EMAIL-5 | `email('user@[[192.0.2.1]]', ipv4_address=True)` | invalid: exactly one `[` ... `]` pair (RFC 5321 4.1.3); `dtext` excludes brackets (RFC 5322 3.4.1) | `True`; also for `[192.0.2.1]]` | `test_returns_failed_validation_on_repeated_brackets` |
 | BUG-EMAIL-6 | `email('user@[example.com]', ipv4_address=True)` | invalid: the brackets hold an IPv4 or tagged IPv6 address (RFC 5321 4.1.3; docstring: "the domain part is an IPv4 address") | `True` | `test_returns_failed_validation_on_bracketed_host_name` |
-| BUG-EMAIL-7 | `email('user@' + N + '.', rfc_1034=True)` with `N` a legal 253-character name | valid: the name is 255 octets on the wire and the root dot adds none (RFC 1035 2.3.4 and 3.1) | `ValidationError`; the dot is counted against 253 | `test_returns_true_on_longest_name_with_trailing_dot` |
+| BUG-EMAIL-7 | `email('user@' + N + '.', rfc_1034=True)` with `N` a legal 253-character name | valid: `rfc_1034` allows the root dot (docstring), the dot adds no octet to the 255 on the wire (RFC 1035 2.3.4 and 3.1), and the same name without the dot is accepted | `ValidationError`; the dot is counted against 253, which `domain()` and `hostname()` do not do | `test_returns_true_on_longest_name_with_trailing_dot` |
 | BUG-EMAIL-8 | `email('user@' + 'a' * 63, simple_host=True)` | valid: a label has at most 63 octets (RFC 1035 2.3.4; RFC 1123 2.1) | `ValidationError` for 62 and 63 characters | `test_returns_true_on_longest_simple_host_label` |
 
 #### Open questions
 - `ipv4_address` / `ipv6_address` with an ordinary domain (`user@example.com`): the docstring does not say whether the flag adds the literal form or requires it. The implementation requires brackets; not asserted.
-- Untagged IPv6 literal (`user@[2001:db8::1]`): RFC 5321 4.1.3 requires the `IPv6:` tag, while RFC 5322 3.4.1 (`domain-literal`) and Django accept it without. The tests follow the docstring and accept it; strict rejection is not asserted.
+- Untagged IPv6 literal (`user@[2001:db8::1]`): RFC 5321 4.1.3 requires the `IPv6:` tag, while RFC 5322 3.4.1 (`domain-literal`) and Django accept it without, and the docstring does not say which form the flag enables. **Decided in the second review (2026-11-24):** RFC 5321 is the reference of this design, so no test asserts that the untagged form is valid. The valid cases of EM-EP-21, EM-DT-08 and EM-BV-10 use the tagged form and are expected failures of BUG-EMAIL-4; that the library accepts the untagged form is recorded there and not asserted as an error.
 - Non-ASCII local parts: upstream accepts Latin letters (`Łókaść@email.com`), outside RFC 5321 and only covered by RFC 6531, which is not cited. Left unasserted: 33 × `ł` (66 octets) passes the 64-octet limit, U+00A0 is accepted, CJK is rejected.
 - RFC 5322-only forms: comments (`user(comment)@example.com`), `obs-local-part` (`a."b"@example.com`), `obs-qtext` controls in a quoted-string (`"a\x01b"` is accepted, HTAB is not). EM-EP-17 rejects surrounding whitespace although RFC 5322 would read it as CFWS.
-- Total length: RFC 5321 4.5.3.1.3 limits a path to 256 octets (an address of 254), yet a 64-octet local part with a 253-character domain is accepted. Unclear whether a syntax validator must enforce it.
+- Total length: RFC 5321 4.5.3.1.3 limits a path to 256 octets (an address of 254), yet a 64-octet local part with a 253-character domain is accepted. **Decided in the second review:** section 4.5.3.1 calls its sizes minimums that every implementation must be able to receive and asks implementations to impose no limits where possible, so a longer address is not invalid for that reason, and the library does not implement the size. The boundary values of EM-BV-05 and EM-BV-06 are therefore addresses of 257 to 259 characters, and no test asserts a verdict because of total length.
 - Left to the other validators: leading zero in an IPv4 literal (`[127.0.0.01]`, allowed by `Snum`, rejected), IPv6 zone id (`[::1%eth0]`, accepted), one-letter TLD (`user@example.c`, rejected), all-numeric simple host (`user@127`, accepted).
 
 ### url
@@ -412,7 +428,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 #### Open questions
 - Port `0` and ports with leading zeros (`:080`): `port = *DIGIT` admits both, the IANA registry marks 0 as reserved, the implementation rejects both. Not asserted.
 - `#` inside a fragment (`/#a#b`) is excluded by RFC 3986 3.5 but accepted on purpose (upstream issue 403). Not asserted.
-- `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874) are accepted; the docstring mentions neither.
+- `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874, obsoleted by RFC 9844 in 2025) are accepted; the docstring mentions neither.
 - Non-ASCII characters are accepted in host, path and query (IRI style, RFC 3987) but rejected in a fragment; the docstring does not say whether IRIs are in scope.
 - With `simple_host=True`, `consider_tld=True` still accepts `http://localhost`, and an all-digit host (`http://2130706433/`) is accepted although RFC 1123 2.1 expects an alphabetic top label.
 - `file://LOCALHOST/x` is rejected while `file://localhost/x` is accepted, and `file://localhost` without a path is accepted (invalid in RFC 8089, valid for WHATWG). `strict_query` inherits `parse_qs` rules such as rejecting `?a=1&`; no standard defines them.
@@ -592,7 +608,7 @@ Tests: `tests/spec/test_spec_domain.py` (25 functions, 124 cases). Classes marke
 | DM-EP-25 | SRV owner name `_service._proto.name` with `rfc_2782` | valid | `_sip._tcp.example.com` | partly (no SRV form) |
 | DM-EP-26 | `consider_tld`: listed TLD in lower case | valid | `example.com` | yes |
 | DM-EP-27 | `consider_tld`: listed TLD in upper or mixed case, ASCII or A-label | valid | `example.COM` | no |
-| DM-EP-28 | `consider_tld`: listed IDN TLD given as U-label (upper case, RTL, Han) | valid | `ПРИМЕР.РФ` | partly (lower case) |
+| DM-EP-28 | `consider_tld`: listed IDN TLD given as U-label (Cyrillic, RTL, Han) | valid | `пример.рф` | partly (lower case) |
 | DM-EP-29 | `consider_tld`: well-formed TLD not listed (RFC 2606 §2 names, prefix or suffix of a listed TLD) | invalid | `example.test` | partly |
 | DM-EP-30 | Same TLD while `consider_tld` is off | valid | `example.test` | partly |
 
@@ -645,10 +661,10 @@ A = `www.example.org`; B = `_sip._tcp.example.com.`; C = `_sip._tcp.example.test
 #### Open questions
 - Single-label names (`localhost`, `com`) and the root `.` are rejected. RFC 1034 §3.1 allows them, the docstring is silent, upstream expects `example` to fail.
 - TLD shape: `example.a` (one letter) and `example.a1` (digit last) are rejected while `example.1a` and `example.c0m` pass. RFC 3696 §2 only excludes all-numeric TLDs, RFC 1123 §2.1 says the TLD "will be alphabetic"; not asserted either way.
-- IDNA edition: `♥.com`, emoji labels, a label starting with a combining mark, fake A-labels (`xn--a.com`) and reserved `ab--cd.com` are accepted (IDNA 2003 codec) but are not valid under IDNA 2008 (RFC 5892, RFC 5891 §4.2.3, RFC 5890 §2.3).
+- IDNA edition: `♥.com`, emoji labels, a label starting with a combining mark, fake A-labels (`xn--a.com`) and reserved `ab--cd.com` are accepted (IDNA 2003 codec) but are not valid under IDNA 2008 (RFC 5892, RFC 5891 §4.2.3, RFC 5890 §2.3). An upper-case U-label (`ПРИМЕР.РФ`) is valid only through the case mapping of IDNA 2003; since the second review (2026-11-24) it is not asserted, and DM-EP-28 uses lower case.
 - `rfc_2782`: a lone `_` label and underscores anywhere in a label are accepted and `__` is rejected; RFC 2782 only defines one leading underscore on the service and protocol labels.
 - The docstring says `UnicodeError` is raised; the `@validator` decorator returns a `ValidationError` instead (upstream tests rely on it).
-- `consider_tld` accepts `.onion` (RFC 7686, not in the IANA list); `PYVLD_CACHE_TLD` is undocumented. Neither is tested.
+- `consider_tld` accepts `.onion` (RFC 7686, not in the IANA list); `.onion` is not tested. `PYVLD_CACHE_TLD` is undocumented; a follow-up test of the review (`tests/review/`) checks that switching it on changes no verdict.
 
 ### ip_address
 
@@ -774,7 +790,7 @@ Every rule is exercised for both functions, except IP-DT-04 for ipv4, which upst
 ### card
 
 **Functions under test:** `card_number(value: str, /)`, `visa(value: str, /)`, `mastercard(value: str, /)`, `amex(value: str, /)`, `unionpay(value: str, /)`, `diners(value: str, /)`, `jcb(value: str, /)`, `discover(value: str, /)`, `mir(value: str, /)` (one positional string, no flags)
-**Specification sources:** docstrings ("valid generic card number ... based on Luhn's algorithm", "valid <brand> card number"); ISO/IEC 7812-1:2017 clause 4.1 (PAN = IIN + individual account number + check digit), clause 4.4 and Annex B (normative, Luhn formula), Foreword ("minimum length of a PAN to 10 digits (from 8 digits)"); ISO/IEC 7812-1:2015 clause 3.8 (PAN: "number consisting of a maximum of 19 digits"); published issuer prefixes / lengths: Visa 4 / 16; Mastercard 51-55, 2221-2720 / 16; Amex 34, 37 / 15; UnionPay 62 / 16; Diners 30, 36, 38, 39 / 14 or 16; JCB 3528-3589 / 16; Discover 6011, 644-649, 65 / 16; Mir 2200-2204 / 16.
+**Specification sources:** docstrings ("valid generic card number ... based on Luhn's algorithm", "valid <brand> card number"); ISO/IEC 7812-1:2017 clause 4.1 (PAN = IIN + individual account number + check digit), clause 4.4 and Annex B (normative, Luhn formula), Foreword ("minimum length of a PAN to 10 digits (from 8 digits)"); ISO/IEC 7812-1:2015 clause 3.8 (PAN: "number consisting of a maximum of 19 digits"); published issuer prefixes / lengths: Visa 4 / 16; Mastercard 51-55, 2221-2720 / 16; Amex 34, 37 / 15; UnionPay 62 / 16; Diners 30, 36, 38, 39 / 14 or 16; JCB 3528-3589 / 16; Discover 6011, 644-649, 65 / 16; Mir 2200-2204 / 16. The library itself cites only the Luhn algorithm; ISO/IEC 7812-1 is the reference the team chose. The standard is not freely available: its clause numbers and quotations here come from the publisher's preview and from secondary sources and were not checked against the full text.
 
 #### Input model
 | Characteristic | Partitions |

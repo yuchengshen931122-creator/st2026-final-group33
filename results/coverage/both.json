@@ -1,11 +1,11 @@
 {
  "test_set": "both",
- "pytest": "2429 passed, 66 xfailed in 67.48s (0:01:07)",
+ "pytest": "2426 passed, 72 xfailed in 43.15s",
  "totals": {
   "statements": 828,
-  "covered_statements": 783,
+  "covered_statements": 785,
   "branches": 306,
-  "covered_branches": 268
+  "covered_branches": 270
  },
  "modules": {
   "__init__": {
@@ -183,23 +183,11 @@
   },
   "domain": {
    "statements": 47,
-   "covered_statements": 45,
+   "covered_statements": 47,
    "branches": 18,
-   "covered_branches": 16,
-   "missing_lines": [
-    36,
-    39
-   ],
-   "missing_branches": [
-    [
-     34,
-     39
-    ],
-    [
-     35,
-     36
-    ]
-   ]
+   "covered_branches": 18,
+   "missing_lines": [],
+   "missing_branches": []
   },
   "email": {
    "statements": 15,

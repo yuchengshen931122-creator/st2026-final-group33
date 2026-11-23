@@ -219,12 +219,6 @@ def test_returns_failed_validation_on_length_beyond_limit(value: str, flags: dic
             {"ipv4_address": True, "ipv6_address": True},
             id="EM-DT-07-ipv4+ipv6",
         ),
-        pytest.param("user@[2001:db8::1]", {"ipv6_address": True}, id="EM-DT-08-ipv6"),
-        pytest.param(
-            "user@[2001:db8::1]",
-            {"ipv4_address": True, "ipv6_address": True},
-            id="EM-DT-08-ipv4+ipv6",
-        ),
     ],
 )
 def test_returns_true_on_domain_form_enabled_by_flags(value: str, flags: dict[str, bool]):
@@ -273,16 +267,8 @@ def test_returns_failed_validation_on_domain_form_not_enabled_by_flags(
 @pytest.mark.parametrize(
     ("value", "flags"),
     [
-        pytest.param(
-            "user@[2001:0db8:0000:0000:0000:0000:0000:0001]",
-            {"ipv6_address": True},
-            id="EM-EP-21a",
-        ),
-        pytest.param("user@[2001:DB8::1]", {"ipv6_address": True}, id="EM-EP-21b"),
-        pytest.param("user@[::ffff:192.0.2.1]", {"ipv6_address": True}, id="EM-EP-21c"),
         pytest.param("user@[0.0.0.0]", {"ipv4_address": True}, id="EM-BV-09a"),
         pytest.param("user@[255.255.255.255]", {"ipv4_address": True}, id="EM-BV-09b"),
-        pytest.param("user@[1:2:3:4:5:6:7:8]", {"ipv6_address": True}, id="EM-BV-10a"),
     ],
 )
 def test_returns_true_on_address_literal(value: str, flags: dict[str, bool]):
@@ -355,15 +341,29 @@ def test_returns_true_on_at_sign_in_quoted_string(value: str):
     strict=True, reason="BUG-EMAIL-4: RFC 5321 IPv6 literal with its 'IPv6:' tag is rejected"
 )
 @pytest.mark.parametrize(
-    "value",
+    ("value", "flags"),
     [
-        pytest.param("user@[IPv6:2001:db8::1]", id="EM-EP-22a"),
-        pytest.param("user@[IPv6:::1]", id="EM-EP-22b"),
+        pytest.param("user@[IPv6:2001:db8::1]", {"ipv6_address": True}, id="EM-DT-08-ipv6"),
+        pytest.param(
+            "user@[IPv6:2001:db8::1]",
+            {"ipv4_address": True, "ipv6_address": True},
+            id="EM-DT-08-ipv4+ipv6",
+        ),
+        pytest.param(
+            "user@[IPv6:2001:0db8:0000:0000:0000:0000:0000:0001]",
+            {"ipv6_address": True},
+            id="EM-EP-21a",
+        ),
+        pytest.param("user@[IPv6:2001:DB8::1]", {"ipv6_address": True}, id="EM-EP-21b"),
+        pytest.param("user@[IPv6:::ffff:192.0.2.1]", {"ipv6_address": True}, id="EM-EP-21c"),
+        pytest.param("user@[IPv6:2001:db8::1]", {"ipv6_address": True}, id="EM-EP-22a"),
+        pytest.param("user@[IPv6:::1]", {"ipv6_address": True}, id="EM-EP-22b"),
+        pytest.param("user@[IPv6:1:2:3:4:5:6:7:8]", {"ipv6_address": True}, id="EM-BV-10a"),
     ],
 )
-def test_returns_true_on_tagged_ipv6_address_literal(value: str):
+def test_returns_true_on_tagged_ipv6_address_literal(value: str, flags: dict[str, bool]):
     """Test returns true on an IPv6 address literal written as RFC 5321 requires."""
-    assert email(value, ipv6_address=True)
+    assert email(value, **flags)
 
 
 @pytest.mark.xfail(
@@ -462,9 +462,8 @@ def test_property_ipv4_literal_agrees_with_ipaddress(numbers: list[int]):
 @settings(max_examples=200)
 @given(st.ip_addresses(v=6))
 def test_property_ipv6_literal_needs_its_flag(address: ipaddress.IPv6Address):
-    """Test a bracketed IPv6 address is valid with `ipv6_address` and with no other flag."""
+    """Test a bracketed IPv6 address is rejected unless `ipv6_address` is set."""
     for literal in (address.compressed, address.exploded):
-        assert email(f"user@[{literal}]", ipv6_address=True)
         assert isinstance(email(f"user@[{literal}]"), ValidationError)
         assert isinstance(email(f"user@[{literal}]", ipv4_address=True), ValidationError)
 

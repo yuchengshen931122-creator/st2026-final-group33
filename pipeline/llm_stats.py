@@ -108,7 +108,12 @@ def main() -> None:
         ["F2  stable over 10 runs", count(a1, F2=True)],
         ["F3  kills a survivor", kept1],
         ["After one repair round", kept1 + kept2],
-        ["Accepted in review", accepted],
+        [
+            "Accepted in the first review",
+            accepted
+            + sum(bool(v.get("second_review")) and v["verdict"] == "reject" for v in verdicts),
+        ],
+        ["Accepted after the second review", accepted],
     ]
     (RESULTS / "llm" / "funnel.json").write_text(
         json.dumps({"run": args.run, "stages": stages}, indent=1) + "\n",
@@ -122,12 +127,14 @@ def main() -> None:
     )
     spec = [v for k, v in inv.items() if "/spec/" in k]
     llm = [v for k, v in inv.items() if "/llm/" in k]
+    follow_up = [v for k, v in inv.items() if "/review/" in k]
     findings = load(ROOT / "docs" / "findings.json")["findings"]
 
     def codes(code: str) -> int:
         return sum(v.get("code") == code for v in verdicts)
 
     eq = [c for c in claims if c["claim"] == "equivalent"]
+    nospec = [c for c in claims if c["claim"] != "equivalent"]
     numbers = {
         "llm_prompts": len(a1),
         "llm_tests_a1": count(a1, kind="test"),
@@ -148,6 +155,10 @@ def main() -> None:
         "llm_kept": kept1 + kept2,
         "llm_accepted": accepted,
         "llm_rejected": len(verdicts) - accepted,
+        "llm_rejected_pct": f"{round(100 * (len(verdicts) - accepted) / len(verdicts))}%",
+        "llm_rejected_first_review": len(verdicts)
+        - accepted
+        - sum(bool(v.get("second_review")) for v in verdicts),
         "llm_r1": codes("R1"),
         "llm_r2": codes("R2"),
         "llm_r4": codes("R4"),
@@ -155,7 +166,16 @@ def main() -> None:
         "llm_equiv_claims": len(eq),
         "llm_equiv_confirmed": sum(c["verdict"] == "confirmed" for c in eq),
         "llm_equiv_refuted": sum(c["verdict"] == "refuted" for c in eq),
-        "llm_nospec_claims": len(claims) - len(eq),
+        "llm_nospec_claims": len(nospec),
+        "llm_nospec_confirmed": sum(c["verdict"] == "confirmed" for c in nospec),
+        "llm_nospec_refuted": sum(c["verdict"] == "refuted" for c in nospec),
+        "llm_second_review_tests": sum(bool(v.get("second_review")) for v in verdicts),
+        "llm_second_review_claims": sum(bool(c.get("second_review")) for c in claims),
+        "llm_accepted_first_review": accepted
+        + sum(bool(v.get("second_review")) and v["verdict"] == "reject" for v in verdicts),
+        "review_functions": sum(v["functions"] for v in follow_up),
+        "review_cases": sum(v["cases"] for v in follow_up),
+        "our_cases": sum(v["cases"] for v in inv.values()),
         "spec_functions": sum(v["functions"] for v in spec),
         "spec_cases": sum(v["cases"] for v in spec),
         "spec_passed": sum(v["passed"] for v in spec),
@@ -165,7 +185,9 @@ def main() -> None:
         "findings_defects": sum(f["class"] == "defect" for f in findings),
         "findings_deviations": sum(f["class"] == "deviation" for f in findings),
         "findings_raw": sum(len(f["raw"]) for f in findings),
-        "findings_reported": sum("issue #" in f["upstream"] for f in findings),
+        "findings_reported": sum(bool(f.get("reported")) for f in findings),
+        "findings_known_upstream": sum(bool(f.get("known_upstream")) for f in findings),
+        "findings_new_upstream": sum(not f.get("known_upstream") for f in findings),
     }
     numbers = {k: f"{v:,}" if isinstance(v, int) else v for k, v in numbers.items()}
     (RESULTS / "report_numbers.json").write_text(

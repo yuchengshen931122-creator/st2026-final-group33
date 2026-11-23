@@ -37,7 +37,7 @@ jobs:
         # folder is left out because docs/conf.py needs the package to be installed.
         working-directory: target/validators
         run: python -m pytest -q -p no:cacheprovider src tests
-      - name: Our tests (specification track and LLM track)
+      - name: Our tests (specification track, LLM track, review follow-up)
         run: |
           if ls tests/*/test_*.py >/dev/null 2>&1; then
             python -m pytest -q -p no:cacheprovider tests
@@ -47,7 +47,7 @@ jobs:
       - name: Every registered finding still reproduces
         run: |
           if [ -f docs/findings.json ]; then python -m pipeline.findings; fi
-      - name: Branch coverage for the four test sets
+      - name: Branch coverage for the five test sets
         run: |
           python -m pipeline.coverage_report
           python -m pipeline.evaluate --coverage-table >> "$GITHUB_STEP_SUMMARY"
@@ -78,13 +78,12 @@ jobs:
       - name: Which baseline survivors do our tests kill?
         run: |
           if ls tests/*/test_*.py >/dev/null 2>&1; then
-            cp results/summary.json recorded-summary.json 2>/dev/null || true
             python -m pipeline.killmatrix --workers 4
             python -m pipeline.evaluate --mutation-table >> "$GITHUB_STEP_SUMMARY"
           else
             echo "no tests in this revision yet"
           fi
-      - name: Fail if fewer survivors are killed than the committed result
+      - name: Fail if a survivor recorded as killed is no longer killed
         run: |
           if [ -f results/summary.json ] && [ -f results/killmatrix.json ]; then
             python -m pipeline.evaluate --check-regression

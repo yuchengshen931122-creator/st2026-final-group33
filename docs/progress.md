@@ -14,6 +14,9 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-11-23 | Evaluation: kill matrix (69 of 119 survivors killed), coverage for the four test sets, triage of the 50 remaining survivors, findings register with 21 findings | PR #30, `results/`, `docs/findings.md`, `docs/survivor-triage.json` |
 | 2026-11-23 | Final report, assembled Test Strategy Document, slides, demo | PRs #31, #32, `report/`, `slides/`, `demo/` |
 | 2026-11-24 | Finding F-09 (`private=False` ignored for IPv6 hosts) raised upstream through the channel named in the project's security policy | upstream discussion [#591](https://github.com/python-validators/validators/discussions/591) |
+| 2026-11-24 | Reproduction from a fresh clone in a fresh virtual environment: lint, 921 test cases, 21 findings, kill matrix (69 of 119), coverage, cross-check with `mutmut run` and the full baseline (2,778 of 2,778 verdicts identical) | `python -m pipeline.*` as listed in the README; CI run on `main` |
+| 2026-11-24 | Second, independent review by two fresh AI agent sessions (measurement and survivors; findings, upstream reports, LLM test review, test design): 188 items checked, 20 disagreements, 3 unsure | `docs/review/mutation-review.md`, `docs/review/findings-and-llm-review.md` |
+| 2026-11-24 | Follow-up of the review: 4 more LLM tests rejected and the same assertions removed from the specification track; 7 follow-up tests (`tests/review/`) kill 8 more survivors; 4 equivalence verdicts limited to current CPython; findings F-01, F-02, F-06, F-21 corrected; 8 findings marked as known upstream; three duplicate drafts deleted; cross-check made mutant by mutant and re-run (140 of 140 identical); report and slides rebuilt | `docs/review/summary.json`, `llm/REVIEW.md`, `docs/findings.md`, `docs/upstream/README.md`, `results/crosscheck.json` |
 
 ## Test results over time
 
@@ -21,16 +24,24 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 |---|---|---|---|
 | upstream suite (baseline) | 304 | 71.9% | 258/306 |
 | + specification track | 355 | 83.9% | 268/306 |
-| + LLM track | 369 | 87.2% | 266/306 |
-| + both | 373 | 88.2% (95.6% without 33 equivalent mutants) | 268/306 |
+| + LLM track | 365 | 86.3% | 266/306 |
+| + both tracks | 371 | 87.7% | 268/306 |
+| + all our tests (with the review follow-up tests) | 379 | 89.6% (96.2% without the 29 equivalent mutants) | 270/306 |
 
-CI on `main` re-runs the kill matrix on Linux and fails if fewer survivors are killed than
-recorded; the run after the last merge reproduced 69 of 119.
+Before the second review the figures were 369 for the LLM track and 373 for both tracks
+(88.2%): four LLM tests have since been rejected, and the follow-up tests were added.
+
+CI on `main` re-runs the kill matrix on Linux and fails if a survivor that is recorded as
+killed is not killed any more.
 
 ## Open
 
-- Team review and sign-off of the review decisions, findings and equivalence verdicts: issue #19, guide in [`docs/TEAM_REVIEW.zh-TW.md`](TEAM_REVIEW.zh-TW.md).
-- Upstream: the three pull requests and discussion #591 are waiting for a maintainer. The
-  remaining findings are in `docs/findings.md`, ready to be reported in small batches.
+- Upstream: the corrections in [`docs/upstream/pending-corrections.md`](upstream/pending-corrections.md)
+  (close our three duplicate issue and pull-request pairs in favour of the older items, add
+  the history to discussion #591) and the draft about the length of card numbers are public
+  posts under a team member's account and wait for that person's decision.
+- No review decision has been confirmed by hand by a team member. The second review was
+  made by AI agents (`docs/review/`); [`docs/TEAM_REVIEW.zh-TW.md`](TEAM_REVIEW.zh-TW.md)
+  says how a member can spot-check and record it under their own name (issue #19).
 - The GitHub token used for this work has no `project` scope, so the plan is kept as
   issues and milestones instead of a Projects board.

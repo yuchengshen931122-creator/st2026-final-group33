@@ -19,16 +19,18 @@ the RFCs with equivalence partitioning, boundary value analysis, decision tables
 property-based testing ({{spec_cases}} test cases). The **LLM track** gives a language
 model one surviving mutant at a time and keeps a generated test only if it passes four
 automatic filters and a review against the specification ({{llm_accepted}} tests).
-Together they raise the mutation score of the six modules from {{t_score_baseline}} to
-{{t_score_both}} ({{t_adjusted}} without the {{t_equivalent}} equivalent mutants) and kill
-{{t_killed_both}} of the {{t_non_equivalent}} non-equivalent survivors. The two tracks
-turned out to be good at different things. The LLM track killed more mutants with far
-fewer tests, and judged {{llm_equiv_confirmed}} of {{llm_equiv_claims}} claimed-equivalent
+With {{review_cases}} follow-up tests from an independent second review they raise the
+mutation score of the six modules from {{t_score_baseline}} to {{t_score_both}}
+({{t_adjusted}} without equivalent mutants) and kill {{t_killed_both}} of the
+{{t_non_equivalent}} non-equivalent survivors. The LLM track killed more mutants with far
+fewer tests and judged {{llm_equiv_confirmed}} of {{llm_equiv_claims}} claimed-equivalent
 mutants correctly. The specification track found all {{findings}} places where the
-library contradicts its own documentation or the standards it cites, among them a
-security filter that any IPv6 address passes. Three of the findings sit in `card`,
-the module with the best mutation score of the six (98.8%): they are checks the code
-does not have, and no mutant can stand for code that was never written.
+library contradicts its documentation or the standards, among them a security filter
+that any IPv6 address passes; {{findings_known_upstream}} of them were already known
+upstream. Three sit in `card`, the module with the best mutation score (98.8%): they are
+checks the code does not have, and no mutant can stand for code that was never written.
+An independent second review by two AI agent sessions disagreed with 20 of 188 recorded
+decisions; all were corrected.
 
 </div>
 
@@ -106,8 +108,9 @@ the run exceeds 90 seconds; it *survives* if all 1,574 tests pass. The whole lib
 Two safeguards keep the runner honest. Before any measurement it proves that a worker
 really imports its own copy: a deliberately broken module must fail and the clean copy
 must pass. And `pipeline/crosscheck.py` runs the unmodified `mutmut run` on three
-modules (`email`, `hostname`, `ip_address`, 140 mutants) and compares the verdict of
-every single mutant with ours; they are identical.
+modules (`email`, `hostname`, `ip_address`, 140 mutants) and compares the two verdicts
+mutant by mutant, identifying a mutant by the line it changes and the text before and
+after the change. All 140 agree; the pairs are listed in `results/crosscheck.json`.
 
 ### Specification track
 
@@ -156,6 +159,12 @@ duplicate of an accepted test, R4 asserts something the standards leave open. Ev
 input might tell the versions apart, by running it on both (`pipeline/probe.py`). All
 decisions are recorded with their reason in `llm/review_decisions.py`.
 
+The first pass of this review was made by the AI assistant that had built the pipeline. A
+reviewer who built the thing under review is a weak check, so a second pass was made by
+two fresh AI agent sessions that were given the repository but not the reasoning behind
+it, and were asked to re-derive every decision from the standards and from their own runs
+(Section 4.8).
+
 ### Evaluation
 
 A mutant that survived the upstream suite can only be killed by the tests we added, so
@@ -163,8 +172,17 @@ each of the 119 survivors is run once against our tests with a JUnit report. The
 is a *kill matrix* (`results/killmatrix.json`): which test kills which mutant. From it
 come the scores for the upstream suite alone, with the specification track, with the LLM
 track and with both, the number of survivors each test kills, and the overlap between
-the tracks. Survivors that nobody kills are triaged by hand (Section 4.5), and we report
-the raw mutation score and the score without the mutants shown to be equivalent.
+the tracks. Survivors that nobody kills are triaged (Section 4.5), and we report the raw
+mutation score and the score without the mutants shown to be equivalent. A third, small
+set of tests (`tests/review/`) was added after the second review. It belongs to neither
+track and is reported separately wherever the tracks are compared.
+
+**Reproducibility.** Nothing in this report depends on the machine it was first measured
+on. The whole chain was run again from a fresh clone of the repository in a fresh virtual
+environment: all {{lib_mutants}} baseline verdicts, the cross-check against `mutmut run`,
+the kill matrix, the coverage figures and the reproductions of all findings came out
+identical. Independently, CI repeats the kill matrix on Linux on every push to `main` and
+fails if a survivor that is recorded as killed is not killed any more.
 
 ## Test Strategy Document {.newpage}
 
@@ -204,22 +222,31 @@ yardstick for everything that follows.
 
 [[block:coverage]]
 
-`email`, `hostname`, `ip_address` and `card` reach 100% branch coverage. The branches
-that remain are not reachable through documented behaviour. In `url` (18 of 20) the two
-missing branches sit in an `except TypeError` fallback for Python versions before 3.9.2,
-which the project no longer supports. In `domain` (16 of 18) they belong to the
-`PYVLD_CACHE_TLD` cache switch, an environment variable that appears nowhere in the
-documentation. We take goal G1a as met with these two documented exceptions.
+`email`, `hostname`, `ip_address` and `card` reach 100% branch coverage with the two
+tracks. In `domain` ({{domain_branches_tracks}} with the two tracks) the two missing
+branches belong to the `PYVLD_CACHE_TLD` cache switch, an environment variable that
+appears nowhere in the documentation; a follow-up test of the second review sets the
+variable and reaches them ({{domain_branches_both}}). In `url` ({{url_branches_both}}) the
+two missing branches sit in an `except TypeError` fallback that cannot run when
+`strict_query` is a `bool`, as documented. We take goal G1a as met with this one
+documented exception.
 
 [[block:scores_fig]]
 
 [[block:mutation]]
 
-Both tracks together kill {{t_killed_both}} of the 119 survivors, which raises the
-mutation score of the six modules from {{t_score_baseline}} to {{t_score_both}}. Of the
-{{t_remaining}} survivors that are left, {{t_equivalent}} are equivalent (Section 4.5);
-without them the score is {{t_adjusted}}, and the share of non-equivalent survivors
-killed is {{t_share_killed}}, against a goal of 50%.
+The two tracks together kill {{t_killed_tracks}} of the 119 survivors, and the follow-up
+tests of the second review (Section 4.8) kill {{t_review_only}} more. With all our tests
+the mutation score of the six modules rises from {{t_score_baseline}} to
+{{t_score_both}}. Of the {{t_remaining}} survivors that are left, {{t_equivalent}} are
+equivalent on every supported Python version (Section 4.5); without them the score is
+{{t_adjusted}}, and the share of the other survivors that is killed is
+{{t_share_killed}}, against a goal of 50%. If the {{t_equivalent_here}} mutants that are
+equivalent on the interpreter we used are left out as well, the figures are
+{{t_adjusted_here}} and {{t_share_killed_here}}. Of the kills, {{xfail_flip_kills}} rest
+on a strict-xfail test that unexpectedly passes (Section 4.3); counting only tests that
+pass on the original code, {{t_killed_passing}} survivors are killed and the score is
+{{t_score_passing}}.
 
 ### Specification track vs. LLM track (RQ2)
 
@@ -242,19 +269,22 @@ of `rfc_1034`, `cidr=False` passed on inside `hostname` (so that `192.168.0.0/24
 a host name), `&=` turned into `=` (so that a valid query hides an invalid path). Five
 sit in the `url` code that strips the brackets of an IPv6 literal; killing them needs one
 particular combination (user info, a bracketed address, no port) that no partition of
-ours singled out. The remaining four can only be told apart by an input with a capital
+ours singled out. The remaining two can only be told apart by an input with a capital
 `X` in the right place, because mutmut marks a changed string with `XX`; a test for
 them is aimed at the tool more than at a plausible fault. A tester who works from RFC 3986
 partitions the URL into scheme, authority, path and so on and has no reason to write
 "the default of `rfc_1034` is off" as a test case. The mutant diff tells the model
 exactly that.
 
-The {{t_spec_only}} mutants that only the specification track kills are a curiosity.
-None is killed by a passing test: each one happens to *remove* a defect that a
-strict-xfail test documents (for example, raising the length limit from 253 to 254
-repairs finding F-06), so that test unexpectedly passes and the run fails. In total
-{{spec_kills_xfail_only}} of the specification track's {{t_killed_spec}} kills are of this
-kind; {{spec_kills_passing_tests}} survivors are killed by ordinary passing tests.
+Of the {{t_spec_only}} mutants that only the specification track kills,
+{{xfail_flip_kills}} are a curiosity. None of them is killed by a passing test: each one
+happens to *remove* a defect that a strict-xfail test documents (for example, raising the
+length limit from 253 to 254 repairs finding F-06), so that test unexpectedly passes and
+the run fails. In total {{spec_kills_xfail_only}} of the specification track's
+{{t_killed_spec}} kills are of this kind; {{spec_kills_passing_tests}} survivors are
+killed by ordinary passing tests. The other two, `email:78.0` and `domain:116.4`, were
+also killed by a generated test until the second review rejected those tests for what
+else they assert (Section 4.4).
 
 <div class="label">Example: surviving mutant hostname:62.0 and the test the model wrote for it (accepted, verbatim)</div>
 
@@ -289,7 +319,8 @@ a perfectly reasonable expectation. The test failed on the original code, becaus
 library accepts that address (finding F-07), and filter F1 threw it away. The pipeline
 treats "fails on the original" as "the test is wrong"; here the test was right and the
 code was wrong. In the repair round the model, told that its test fails, switched to a
-different input that passes.
+different input that passes. (The second review later rejected that test as well: its
+other assertion relies on an IPv6 address literal without the `IPv6:` tag.)
 
 ### Inside the LLM pipeline (RQ3)
 
@@ -312,7 +343,8 @@ another path (a port after the bracket) or were rejected earlier by Python's own
 **Repair.** The {{llm_repair_prompts}} failed candidates were sent back once with the
 filter's verdict. {{llm_repair_kept}} came back as tests that pass all filters; for the
 other five the model changed its answer to `EQUIVALENT` ({{llm_repair_equiv}}) or
-`NO_SPEC_TEST` ({{llm_repair_nospec}}), and all five claims held up in review. Feedback
+`NO_SPEC_TEST` ({{llm_repair_nospec}}). All five claims were confirmed in review, the
+four `EQUIVALENT` ones with a restriction to current CPython releases (Section 4.5). Feedback
 from running the test is thus useful in both directions: it repairs tests, and it stops
 the model from insisting on a test that cannot exist.
 
@@ -322,22 +354,33 @@ the model from insisting on a test that cannot exist.
 - **{{llm_r2}} duplicates (R2).** Different mutants on the same line often get the same
   test: `email("user@[192.168.0.1]", ipv4_address=True)` was written four times. A
   duplicate kills nothing new and only adds maintenance cost.
-- **{{llm_r1}} contradict the standard (R1).** Both assert that raw non-ASCII characters in
-  the user name or password of a URL are valid (`http://user:pässwort@example.com/`).
-  The library accepts them, RFC 3986 §3.2.1 requires percent-encoding. Kept, these tests
+- **{{llm_r1}} contradict the standard (R1).** Two assert that raw non-ASCII characters in
+  the user name or password of a URL are valid (`http://user:pässwort@example.com/`);
+  the library accepts them, RFC 3986 §3.2.1 requires percent-encoding. Two assert that
+  `user@[2001:db8::1]` is a valid address; the library accepts it, RFC 5321 §4.1.3
+  requires the tag `IPv6:` in front of the address (finding F-04). Kept, these tests
   would have frozen a leniency into the test suite.
-- **{{llm_r4}} asserts an open question (R4).** `domain("example.1X")` is asserted valid;
-  RFC 1123 and RFC 3696 disagree on whether a top-level label may start with a digit.
+- **{{llm_r4}} assert an open question (R4).** `domain("example.1X")` is asserted valid,
+  but RFC 1123 and RFC 3696 disagree on whether a top-level label may start with a digit.
+  `domain("EXÄMPLE.COM")` is asserted valid, which holds under IDNA 2003 and not under
+  IDNA 2008. And the single label `com` is asserted to be no domain, although RFC 1034
+  allows a name of one label.
 
-Without the review, {{llm_rejected}} of {{llm_kept}} filtered tests (19%) would have
-been merged although they are redundant or wrong. The filters check that a test is
-*executable and useful against mutants*; only a reader who knows the specification can
-check that it is *right*.
+Without the review, {{llm_rejected}} of {{llm_kept}} filtered tests ({{llm_rejected_pct}})
+would have been merged although they are redundant or wrong. The filters check that a
+test is *executable and useful against mutants*; only a reader who knows the
+specification can check that it is *right*.
+
+The two reviews did not find the same things. The first, by the assistant that had built
+the pipeline, rejected {{llm_rejected_first_review}} tests. The second, independent one
+rejected {{llm_second_review_tests}} more, the two IPv6 literals and two of the three
+open questions above. In all four the first reviewer had accepted an assertion because
+the library behaves that way, which is exactly what the review is there to catch.
 
 **Review of the equivalence claims.** The model answered {{llm_equiv_claims}} mutants
-with `EQUIVALENT`. {{llm_equiv_confirmed}} claims are correct, with reasons such as "this
-branch only runs on Python older than 3.9.2" or "the value contains exactly one `@` at
-this point, so splitting at most once or at most twice gives the same parts".
+with `EQUIVALENT`. {{llm_equiv_confirmed}} claims hold, with reasons such as "the value
+contains exactly one `@` at this point, so splitting at most once or at most twice gives
+the same parts"; four of them hold only on current CPython releases (Section 4.5).
 {{llm_equiv_refuted}} claims are wrong, and all ten are the same mistake. mutmut changed
 entries of a set of popular top-level domains in `domain`, for example `"COM"` to
 `"XXCOMXX"`. The model argued that `COM` is still found in the full IANA list, so
@@ -355,20 +398,37 @@ An equivalence claim from a language model therefore needs the same scepticism a
 generated test. Here 77% were right, which saves real triage work, but the wrong ones
 were stated with the same confidence as the right ones.
 
+The same goes for the {{llm_nospec_claims}} `NO_SPEC_TEST` answers, of which
+{{llm_nospec_refuted}} were refuted in the second review. For two mutants in the bracket
+handling of `hostname` the model, and the first reviewer with it, saw only inputs that
+the original wrongly accepts. The reviewer found the other direction:
+`hostname('[X::1]:80')` is rejected by the original, as RFC 3986 requires, and accepted
+by the mutant.
+
 ### The survivors that remain
 
 [[block:triage]]
 
-{{t_remaining}} of the 119 survivors are killed by neither track. {{t_equivalent}} are
-equivalent: dead code for old Python versions, removal of `@lru_cache` (performance
+{{t_remaining}} of the 119 survivors are killed by none of our tests. {{t_equivalent}} are
+equivalent on every supported Python version: removal of `@lru_cache` (performance
 only), `rsplit(x, 2)` where the text contains `x` exactly once, a character added to a
-regular-expression class that already contains it. The ten *marker-only* mutants are the
-refuted claims from the previous section; they are not equivalent, but the only input
-that separates them contains mutmut's own `XX` marker, and we chose not to write tests
-against an artefact of the tool. The remaining seven differ from the original only
-outside the specification: behind the undocumented cache switch, in the wording of an
-error text, on inputs where the original itself is wrong, or where the only test found
-was rejected in review.
+regular-expression class that already contains it, a fallback branch that cannot run
+when its argument is a `bool`, as documented. The second review did not take these
+verdicts on trust. It compared the original and the mutant on generated inputs (1,100 to
+6,000 per public function that reaches the mutated line, and every Unicode code point
+for the regular-expression classes) and found no difference.
+
+Another {{t_equivalent_here}} are equivalent only on current CPython releases. They sit
+behind a check of bracketed hosts that `urlsplit` gained in 3.11.12, 3.12.9 and 3.13.2;
+on the earlier releases that the library's `requires-python >= 3.11` admits,
+`url('http://[::1]]/')` tells them apart. No test can kill them on the interpreter we
+used (3.13.9) or in CI. We list them separately and do not treat them as equivalent in
+the adjusted score.
+
+The ten *marker-only* mutants are the refuted claims from the previous section; they are
+not equivalent, but the only input that separates them is a made-up top-level domain
+built from mutmut's own `XX` marker, and we chose not to write tests against an artefact
+of the tool. The last survivor changes only the wording of an error text.
 
 ### Defects found
 
@@ -376,9 +436,17 @@ was rejected in review.
 
 The specification track produced {{findings_raw}} raw findings; merged by root cause
 they are {{findings}}: {{findings_defects}} defects and {{findings_deviations}} deviations
-(places where the library is deliberately or by inheritance stricter or looser than the
-standard). Every one is reproduced by `python -m pipeline.findings`, which executes the
-expressions of the register against the pinned commit. Four deserve a closer look.
+(places where the library is stricter or looser than the standard and there is evidence
+of a choice: an upstream test pins the behaviour, a maintainer has confirmed it, or the
+code delegates on purpose). Every one is reproduced by `python -m pipeline.findings`,
+which executes the expressions of the register against the pinned commit.
+
+Not all of them are new. When the second review searched the upstream tracker,
+{{findings_known_upstream}} of the {{findings}} findings were already the subject of an
+issue or pull request there (column *Upstream* of the table). For those, this project
+confirms a known problem and adds tests that pin it down; it did not discover it. For
+the other {{findings_new_upstream}} we found no open upstream item. Four findings deserve
+a closer look.
 
 **F-09: `private=False` lets every IPv6 address through.** The docstrings of `hostname`
 and `url` say about the `private` flag: "Embedded IP address is public if `False`,
@@ -395,9 +463,13 @@ url("http://[fd00::1]/", private=False)            True              (unique loc
 ```
 
 It was found by the decision table of `hostname` (rule HN-DT-17: kind of host IPv6 ×
-`private`), a combination the flag's author evidently never tried. Because it weakens a
-security filter we have not opened a public issue; it will be raised through the
-channel named in the project's security policy.
+`private`). The gap was not unknown upstream: three pull requests of April 2026, #451 to
+\#453, proposed a `private` parameter for `ipv6()` and were closed in October with a
+request for a single reworked one. What our report adds is the consequence for
+`hostname()` and `url()`, whose documentation promises the filter for every embedded
+address. Because it weakens a security filter we raised it through the channel named in
+the project's security policy (GitHub Discussions, category Security, #591) instead of
+the ordinary issue tracker.
 
 **F-10 to F-12: three missing checks in `card`.** `card_number` accepts fullwidth and
 Arabic-Indic digits (`int("４")` is 4 in Python), a single `"0"`, and numbers longer
@@ -407,34 +479,95 @@ most clear-cut defects. The explanation is that all three are *faults of omissio
 code that would check the character set and the length does not exist, so there is
 nothing for a mutation tool to mutate and nothing for a mutant-guided LLM to be pointed
 at. Mutation score measures how well the tests check the code that is there; it says
-nothing about code that should be there.
+nothing about code that should be there. (The digits, F-10, had been reported upstream
+ten days before our run, as issue #567; the two length checks have not been reported.)
 
 **F-08: a 63-character host name is rejected.** The regular expression for single-label
 host names allows 61 characters, and the comment next to it says so. RFC 1035 allows 63.
 This is the classic off-by-N at a boundary, found by the boundary value `HN-BV` rows for
-label lengths 61 / 62 / 63 / 64; it surfaces in `hostname`, `email` and `url`.
+label lengths 61 / 62 / 63 / 64; it surfaces in `hostname`, `email` and `url`. An
+upstream pull request for it (#544) has been open since October.
 
 **F-01 and F-05** (quoted pairs in e-mail local parts; repeated brackets around address
 literals) were found in an earlier exploratory run of this project on 21 November and
-reported upstream then; this run found them again independently.
+reported upstream then; this run found them again independently. Both were already
+known upstream when we reported them (next section).
 
 ### Upstream contributions
 
-Three issues with fix pull requests are open in `python-validators/validators`, opened
-on 21 November 2026 from the group leader's account:
+Three issues with fix pull requests were opened in `python-validators/validators` on 21
+November 2026 from the group leader's account, and one security report on 24 November:
 
-| Finding | Issue | Pull request | Change |
-|---|---|---|---|
-| F-01 quoted pairs | #582 | #585 | restore the character class of the quoted pair in `email` and `url`; regression test |
-| F-05 repeated brackets (e-mail part) | #583 | #586 | strip exactly one bracket pair; regression test |
-| scheme of a URI compared case-sensitively (module `uri`, outside the six targets) | #584 | #587 | lower-case the scheme before dispatch; regression test |
+| Finding | Ours | Older upstream item on the same subject |
+|---|---|---|
+| F-01 quoted pairs | issue #582, PR #585 | issue #580 and PR #581 by another contributor, opened 19 minutes earlier |
+| F-05 repeated brackets (e-mail part) | issue #583, PR #586 | PR #535 by a maintainer, 22 October; covers `email` and `hostname` |
+| scheme of a URI compared case-sensitively (module `uri`, outside the six targets) | issue #584, PR #587 | PR #538, 22 October |
+| F-09 `private` ignored for IPv6 hosts | Security discussion #591 | PRs #451 to #453, closed unmerged on 10 October |
 
-Each pull request contains the fix and a regression test that fails before and passes
+Each pull request contains a fix and a regression test that fails before and passes
 after it, passes the project's own checks (pytest, ruff, pyright), and states that an AI
-assistant was used. None has been reviewed by a maintainer yet, so goal G2 ("at least
-one merged") is not met at the time of writing. The other findings are documented with
-reproductions in `docs/findings.md`; we will report them in small batches rather than
-flood a volunteer project with eighteen issues at once.
+assistant was used. None has been reviewed by a maintainer, so goal G2 ("at least one
+merged") is not met.
+
+The second review showed that this part of the project was done poorly. The three pairs
+of 21 November were sent without a search of the tracker, and each repeats an item that
+was already open. Two of the pull requests are also wrong in a detail. #585 changes the
+same pattern in `url.py`, which would make `url()` accept a backslash and a double quote
+in the user name, against RFC 3986. #586 would newly accept `user@[2001:db8::1%]]`. A
+duplicate costs volunteer maintainers time, and a duplicate with a fault costs more.
+
+What follows from this is written out in `docs/upstream/pending-corrections.md`: close
+the three pairs in favour of the older items, with the two faults named, and add the
+history to #591. These are public comments under a team member's account; they had not
+been posted when this report was built. Three further reports that had been drafted
+(F-04, F-08 and the `hostname` part of F-05) were deleted when the search found open
+pull requests for them. One draft remains, the missing length checks of `card_number`
+(F-11, F-12), for which we found no upstream item.
+
+### Independent second review
+
+The review decisions of Sections 4.4 to 4.6 were first made by the AI assistant that
+also built the pipeline and drafted the tests. To check them, two fresh AI agent sessions
+(Claude Fable 5.2) were started without the project's conversation history. One was
+given the measurement and the surviving mutants, the other the findings, the upstream
+reports and the generated tests. Both were told to assume that there are mistakes, to
+decide each item themselves from the text of the standards and from commands they ran,
+and only then to compare with the recorded decision. Their reports are in `docs/review/`.
+
+[[block:second_review]]
+
+The measurements held. The kill matrix reproduced byte for byte, a runner that the
+reviewer wrote from scratch gave the recorded verdict for all 423 mutants of the six
+modules, and none of ten ways in which our runner could give a wrong verdict turned out
+to be real. The judgements held less well: in 20 of 188 items the reviewers disagreed
+with the recorded decision, and in three more they were unsure. All 23 were followed up.
+
+- **Tests that assert too much.** Four accepted LLM tests assert verdicts that the
+  standards do not support (Section 4.4). The specification track asserted the same in
+  eight places: six cases now use the tagged literal and are expected failures of F-04,
+  one assertion of a property test was removed, and one case uses lower case.
+- **Survivors written off too early.** Four survivors filed under "outside the
+  specification" can be told apart by inputs that conform to the standard, for example
+  `hostname('[X::1]:80')`, which must be rejected, and `domain('123.XXX')`, which must be
+  accepted. We added {{review_cases}} follow-up tests in `tests/review/`, which also cover
+  the undocumented cache switch of `domain` and the two mutants that lost their LLM test.
+  They kill {{t_review_only}} survivors that neither track kills. They were written after
+  the fact and with the mutants in view, so they are counted separately and take no part
+  in the comparison of the two tracks.
+- **Equivalence that depends on the interpreter.** Four mutants are equivalent only on
+  current CPython releases (Section 4.5).
+- **Findings.** One finding listed a module it does not affect, one named the wrong
+  cause, and two with the same origin had different classes (Section 4.6). The upstream
+  reports had not been checked against the tracker at all (Section 4.7).
+- **A claim stronger than its check.** The cross-check with `mutmut run` compared, per
+  verdict, the list of changes, which fixes 131 of the 140 verdicts individually. It now
+  compares mutant by mutant (Section 2.1).
+
+The second review is the work of a language model too, of the same family as the first,
+and it is a second opinion, not a sign-off by a person. What it shows is how much a
+review by the author of the work lets through: every one of the 20 disagreements was a
+decision the first reviewer had recorded with a reason and with confidence.
 
 ## Discussion
 
@@ -455,10 +588,21 @@ few seconds per test.
 
 **An LLM in this role needs a reviewer who knows the specification.** The filters made
 the output reliable in the narrow sense, since every kept test runs, is stable and kills
-a mutant. They cannot make it correct. One in five filtered tests was redundant or
-asserted behaviour the standard forbids, and one in four equivalence claims was wrong.
-Reviewing 70 three-line tests and 49 one-paragraph claims is nevertheless much less work
-than writing them.
+a mutant. They cannot make it correct. One in four filtered tests was redundant or
+asserted behaviour that the standard forbids or leaves open, and one in four equivalence
+claims was wrong. Reviewing 70 three-line tests and 49 one-paragraph claims is
+nevertheless much less work than writing them.
+
+**A review needs a reviewer who did not do the work.** The first review of the generated
+tests was made by the same assistant that built the pipeline, and it let four tests pass
+that assert what the library does instead of what the standard says. A second reviewer
+that started from the standards found them, along with four survivors that had been
+written off and eight findings that upstream already knew (Section 4.8). An independent
+pass costs a fraction of the original work and changed about one decision in nine.
+
+**Search before you report.** All three pull requests we sent upstream repeat items that
+were already open (Section 4.7). A search of the tracker takes minutes and belongs
+before the report, not in a review afterwards.
 
 **"Fails on the original code" is not the same as "wrong test".** The one test the
 filter F1 discarded pointed at a real defect. A pipeline that wants to find bugs, not
@@ -476,8 +620,13 @@ only to raise a score, should hand such tests to a human instead of deleting the
   strictly independent, and tokens and latency per call could not be recorded.
 - **Reviewer judgement.** Accept/reject decisions, equivalence verdicts and the class of
   each finding are judgements. All are recorded with a reason so that they can be
-  checked, and a first pass was made by the AI assistant; the team's sign-off is tracked
-  in the repository (issue #19).
+  checked. A first pass was made by the AI assistant that built the pipeline, a second by
+  two independent AI agent sessions (Section 4.8); both are language models of the same
+  family and may share blind spots. No team member has checked the decisions by hand.
+- **Interpreter.** Four equivalence verdicts hold only from certain CPython patch
+  releases on (Section 4.5); we give the adjusted score both ways.
+- **Card standard.** ISO/IEC 7812-1 is not freely available. The limits used for `card`
+  (digits only, 8 or 10 to 19 digits) come from public summaries, not from the text.
 - **Tool dependence.** mutmut 2.5.1 has few operators and marks strings with `XX`;
   another tool would produce other mutants (ten of our survivors are artefacts of the
   marker). Scores are comparable between our test sets, not with other tools.
@@ -492,9 +641,10 @@ five milestones (baseline and tooling; test strategy and specification track; LL
 track; evaluation and upstream; report and presentation); each piece of work was done on
 a branch and merged through a pull request that closes its issues. GitHub Actions runs
 on every pull request and on `main`: lint with the upstream ruff rules, the upstream
-suite on the pinned commit, our tests, branch coverage for the four test sets, and, on
-`main`, the mutation re-check, which fails if our tests kill fewer survivors than the
-committed result.
+suite on the pinned commit, our tests, branch coverage for the five test sets, and, on
+`main`, the mutation re-check, which fails if a survivor that the committed result
+records as killed is no longer killed. A dated progress log is kept in
+`docs/progress.md`.
 
 [[block:commits]]
 
@@ -502,13 +652,18 @@ committed result.
 
 The proposal assigned coordination and the LLM pipeline to 沈昱成, baseline, mutation
 analysis and CI to 謝宜宸, and the Test Strategy Document, the specification-based tests
-and upstream communication to 曾彥熹. In the event the implementation was carried out in
-one concentrated effort from the group leader's account with heavy use of an AI coding
-assistant, which the commit history shows. The remaining work is review by people:
-checking the review decisions, the findings and the equivalence verdicts by hand,
-following the upstream pull requests, and preparing the presentation. It is assigned in
-issue #19 and will be done through pull requests so that each member's contribution is
-visible in the history.
+and upstream communication to 曾彥熹. That is not how the work was done, and the
+repository should not be read as if it were. The implementation was carried out in one
+concentrated effort from the group leader's account with heavy use of an AI coding
+assistant; every commit comes from that account. The manual review that the plan left to
+the other two members (issue #19: re-checking the review decisions, the findings and the
+equivalence verdicts) was, at the group leader's direction, carried out by two
+independent AI agent sessions instead, one for each member's part. It is recorded as an
+AI review (Section 4.8 and `docs/review/`), not as the members' own work, and nothing in
+the repository is committed or signed in their names. What remains for the members
+themselves is to read the two review reports, to decide about the upstream corrections
+(Section 4.7) and to present the work; `docs/TEAM_REVIEW.zh-TW.md` is a guide to the
+material.
 
 ### Use of AI tools
 
@@ -522,10 +677,14 @@ This project used AI tools extensively, in three roles that should be kept apart
   text, under the direction of the group leader. The specification-based tests and the
   per-module test designs were drafted by six separate Claude Code agent sessions, one
   per module, which worked from the docstrings and standards and were not given access
-  to mutation results.
-- **As a first-pass reviewer.** The review of the generated tests, the equivalence
-  verdicts and the classification of findings were proposed by Claude Code with a written
-  reason for each decision. They are not yet independently confirmed by a team member.
+  to mutation results. The follow-up tests in `tests/review/` were written by Claude Code
+  from inputs the second review found.
+- **As reviewers.** The review of the generated tests, the equivalence verdicts and the
+  classification of findings were first proposed by Claude Code, with a written reason
+  for each decision, and then re-checked from scratch by two independent Claude Fable 5.2
+  agent sessions (Section 4.8). Where the two passes disagreed the stricter reading was
+  taken and the reason recorded. None of these decisions has been confirmed by hand by a
+  team member.
 
 Every number in this report is produced by running the scripts in the repository, not by
 a model's statement about them.
@@ -533,16 +692,20 @@ a model's statement about them.
 ## Conclusion
 
 On six modules of `validators`, specification-based tests and mutation-guided LLM tests
-together raise the mutation score from {{t_score_baseline}} to {{t_score_both}}
-({{t_adjusted}} without equivalent mutants) and kill {{t_share_killed}} of the
-non-equivalent survivors. The LLM was the cheaper and more effective mutant killer and a
-mostly reliable judge of equivalent mutants, but it found no defect, and a fifth of its
-filtered tests and a quarter of its equivalence claims did not survive review. The
-{{findings}} findings, including a bypass of the library's private-address filter and
-three missing checks in its best-covered module, came from equivalence classes, boundary
-values and decision tables derived from the standards. Mutation testing told us where the
-existing code was unchecked; only the specification could tell us where the code itself
-was wrong or missing.
+together with a few follow-up tests raise the mutation score from {{t_score_baseline}} to
+{{t_score_both}} ({{t_adjusted}} without equivalent mutants) and kill {{t_share_killed}}
+of the non-equivalent survivors. The LLM was the cheaper and more effective mutant
+killer and a mostly reliable judge of equivalent mutants, but it found no defect, and a
+quarter of its filtered tests and a quarter of its equivalence claims did not survive
+review. The {{findings}} findings, including a bypass of the library's private-address
+filter and three missing checks in its best-covered module, came from equivalence
+classes, boundary values and decision tables derived from the standards;
+{{findings_known_upstream}} of them were already known upstream. Mutation testing told
+us where the existing code was unchecked, and only the specification could tell us where
+the code itself was wrong or missing. An independent second review then told us where
+our own judgement had been too generous: it changed 20 of 188 recorded decisions, and it
+is the reason this report states what was already known upstream and what was not done
+by hand.
 
 ## References {.nonum}
 
@@ -580,10 +743,10 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 git clone --recurse-submodules <repository>
 pip install -r requirements.txt
 
-python -m pytest tests                      # our 921 test cases
+python -m pytest tests                      # our {{our_cases}} test cases
 python -m pipeline.baseline                 # every mutant against the upstream suite (~20 min)
 python -m pipeline.crosscheck               # compare with `mutmut run` on three modules
-python -m pipeline.coverage_report          # branch coverage for the four test sets
+python -m pipeline.coverage_report          # branch coverage for the five test sets
 python -m pipeline.llm_generate --run NAME  # build prompts; calls the model if a key is set
 python -m pipeline.llm_filter --run NAME    # filters F0-F3 on the saved answers
 python llm/review_decisions.py              # write llm/review.json from the recorded decisions

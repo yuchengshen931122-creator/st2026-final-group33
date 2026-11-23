@@ -28,7 +28,13 @@ PREFIX = {
     "ip_address": "IP",
     "card": "CD",
 }
-SETS = [("baseline", "Upstream"), ("spec", "+ spec"), ("llm", "+ LLM"), ("both", "+ both")]
+SETS = [
+    ("baseline", "Upstream"),
+    ("spec", "+ spec"),
+    ("llm", "+ LLM"),
+    ("tracks", "+ both tracks"),
+    ("both", "+ all our tests"),
+]
 COUNT = {"table": 0, "figure": 0}
 
 
@@ -187,7 +193,7 @@ def b_keybox() -> str:
         ),
         (
             f"{n['llm_accepted']} / {n['llm_tests_a1']}",
-            "LLM-written tests kept after four filters, one repair round and review",
+            "LLM-written tests kept after four filters, one repair round and two reviews",
         ),
     ]
     return (
@@ -211,7 +217,7 @@ def b_goals() -> str:
             "G1a",
             "≥ 95% branch coverage in each target module",
             f"{len(full)} of 6 modules at 100%; {rest} (unreachable branches, Section 4.2)",
-            "met, two documented exceptions",
+            "met, one documented exception" if len(full) == 5 else "met, documented exceptions",
         ],
         [
             "G1b",
@@ -223,9 +229,9 @@ def b_goals() -> str:
         [
             "G2",
             "≥ 3 upstream pull requests, ≥ 1 merged",
-            "3 issues and 3 fix pull requests with regression tests are open upstream "
-            "(Section 4.7); none reviewed yet",
-            "opened, not merged",
+            "3 issues with fix pull requests and 1 security report were sent; each repeats or "
+            "follows an older upstream item, none is merged (Section 4.7)",
+            "not met",
         ],
         [
             "G3",
@@ -423,8 +429,10 @@ def b_coverage() -> str:
         + [pct(lib[k]["covered_statements"] / lib[k]["statements"]) for k, _ in SETS]
     )
     return captioned(
-        "Branch coverage (covered / all branches) for the four test sets.",
-        table(["Module"] + [n for _, n in SETS], rows, {1, 2, 3, 4}),
+        "Branch coverage (covered / all branches) for the five test sets. "
+        '"All our tests" adds the follow-up tests of the second review (Section 4.8) to the '
+        "two tracks.",
+        table(["Module"] + [n for _, n in SETS], rows, {1, 2, 3, 4, 5}),
     )
 
 
@@ -438,14 +446,16 @@ def b_mutation() -> str:
             + [str(row["remaining"].get("equivalent", 0)), pct(row["adjusted_both"])]
         )
     return captioned(
-        'Mutation score (killed / all mutants) for the four test sets. "Adjusted" leaves out '
-        "the mutants shown to be equivalent.",
+        'Mutation score (killed / all mutants) for the five test sets. "Adjusted" is the score '
+        "with all our tests, leaving out the mutants that are equivalent on every supported "
+        "Python version.",
         table(
             ["Module", "Mutants", "Survive upstream"]
             + [n for _, n in SETS]
             + ["Equivalent", "Adjusted"],
             rows,
-            set(range(1, 9)),
+            set(range(1, 10)),
+            "compact",
             total_last=True,
         ),
     )
@@ -455,7 +465,7 @@ def b_scores_fig() -> str:
     return figure(
         "scores",
         "Mutation score per target module: upstream suite (grey), with the "
-        "specification track (blue), with the LLM track (orange), with both (dark).",
+        "specification track (blue), with the LLM track (orange), with all our tests (dark).",
         "90%",
     )
 
@@ -503,7 +513,8 @@ def b_compare() -> str:
         ],
     ]
     return captioned(
-        "The two tracks side by side (each added to the upstream suite).",
+        "The two tracks side by side (each added to the upstream suite; the follow-up tests of "
+        "the second review belong to neither).",
         table(
             [
                 "",
@@ -519,7 +530,9 @@ def b_compare() -> str:
 def b_fate_fig() -> str:
     return figure(
         "survivor_fate",
-        "What happened to the 119 mutants that survive the upstream suite, per module.",
+        "What happened to the 119 mutants that survive the upstream suite, per module. "
+        '"Equivalent" includes the four mutants in <code>url</code> that are equivalent only '
+        "on current CPython releases.",
         "90%",
     )
 
@@ -597,7 +610,7 @@ def b_triage() -> str:
         rows.append([cat, str(len(ids)), esc(text), per])
     rows.append(["total", str(sum(len(v) for v in cats.values())), "", ""])
     return captioned(
-        "The baseline survivors that neither track kills, by reason.",
+        "The baseline survivors that none of our tests kills, by reason.",
         table(
             ["Category", "Mutants", "Meaning", "Per module"],
             rows,
@@ -622,20 +635,70 @@ def b_findings() -> str:
                 ", ".join(f["modules"]),
                 title,
                 f"{code(shown)}<br>should be {verdict}",
-                esc(f["reference"].split(";")[0].split(":")[0]),
+                re.sub(
+                    r"`([^`]+)`",
+                    r"<code>\g<1></code>",
+                    esc(f["reference"].split(";")[0].split(":")[0]),
+                ),
                 f["class"],
                 f["severity"],
+                ("reported, " if f["reported"] else "") + ("known" if f["known_upstream"] else "")
+                or "–",
             ]
         )
     return captioned(
-        "Findings: behaviour that contradicts the documentation or the cited standard. Each "
-        "has a strict-xfail test; the register with all reproductions is "
-        "<code>docs/findings.md</code>.",
+        "Findings: behaviour that contradicts the documentation or the standard. Each has a "
+        "strict-xfail test; the register with all reproductions is "
+        "<code>docs/findings.md</code>. Upstream: <i>known</i> = an upstream issue or pull "
+        "request about it existed on 24 November 2026; <i>reported</i> = this team sent a "
+        "report.",
         table(
-            ["ID", "Module", "Finding", "Shortest reproduction", "Reference", "Class", "Severity"],
+            [
+                "ID",
+                "Module",
+                "Finding",
+                "Shortest reproduction",
+                "Reference",
+                "Class",
+                "Severity",
+                "Upstream",
+            ],
             rows,
             cls="compact",
-            widths=[6, 10, 27, 27, 14, 8, 8],
+            widths=[5, 9, 25, 25, 12, 8, 7, 9],
+        ),
+        keep=False,
+    )
+
+
+def b_second_review() -> str:
+    parts = load(DOCS / "review" / "summary.json")["parts"]
+    rows = [
+        [
+            esc(p["part"]),
+            str(p["items"]),
+            str(p["agree"]),
+            str(p["disagree"]),
+            str(p["unsure"]),
+            esc(p["consequence"]),
+        ]
+        for p in parts
+    ]
+    rows.append(
+        ["total"]
+        + [str(sum(p[k] for p in parts)) for k in ("items", "agree", "disagree", "unsure")]
+        + [""]
+    )
+    return captioned(
+        "The second, independent review: what was re-checked, how often the reviewers "
+        "disagreed with the recorded decision, and what was changed as a result.",
+        table(
+            ["Part", "Items", "Agree", "Disagree", "Unsure", "What changed"],
+            rows,
+            {1, 2, 3, 4},
+            "compact wrapfirst",
+            total_last=True,
+            widths=[27, 6, 6, 8, 6, 47],
         ),
         keep=False,
     )
@@ -654,7 +717,7 @@ def b_commits() -> str:
         for h, d, a, s in (line.split("|", 3) for line in log.splitlines() if line)
     ]
     return captioned(
-        f"Commit history of the team repository ({len(rows)} commits).",
+        f"Commit history of the team repository when this report was built ({len(rows)} commits).",
         table(["Commit", "Date", "Author", "Subject"], rows, cls="compact", widths=[9, 11, 10, 70]),
         keep=False,
     )
