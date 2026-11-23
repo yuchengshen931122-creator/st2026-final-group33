@@ -17,7 +17,8 @@ two independent ways:
 **Deliverables:** [final report (PDF)](report/Group33_final_report.pdf) ·
 [slides](slides/Group33_final_presentation.pptx) ·
 [Test Strategy Document](docs/test-strategy.md) · [findings](docs/findings.md) ·
-[review of the LLM output](llm/REVIEW.md) · [demo](demo/README.md)
+[review of the LLM output](llm/REVIEW.md) · [demo](demo/README.md) ·
+[progress log](docs/progress.md) · [組員複核指南](docs/TEAM_REVIEW.zh-TW.md)
 
 ## Results at a glance
 
@@ -129,5 +130,6 @@ team's manual sign-off of the review decisions is tracked in issue #19.
 ## Upstream
 
 Three issues with fix pull requests are open in python-validators/validators
-(#582/#585, #583/#586, #584/#587). The other findings are documented in
+(#582/#585, #583/#586, #584/#587), and finding F-09 was raised in its Security
+discussions (#591). The other findings are documented in
 [`docs/findings.md`](docs/findings.md) and will be reported in small batches.

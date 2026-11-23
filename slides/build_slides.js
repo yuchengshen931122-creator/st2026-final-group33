@@ -399,7 +399,7 @@ pres.addSection({ title: section });
 // ====================================================================== 14 F-09
 {
   const s = slide("F-09: private=False lets every IPv6 address through",
-    `最嚴重的一個。文件說 private 這個參數：False 表示嵌入的 IP 必須是公開位址。伺服器端程式可以用 url(u, private=False) 來拒絕指向內部網路的網址，這是防 SSRF 的常見做法。IPv4 沒問題，127.0.0.1 會被拒絕。但是 IPv6 完全沒檢查：::1 loopback、IPv4-mapped 的 loopback、fd00 開頭的內網位址，全部回傳合法。原因是 private 只傳給 ipv4 函式。這是 hostname 的決策表第 17 條規則找到的：主機種類是 IPv6，乘上 private 旗標，這個組合原作者顯然沒試過。因為它會削弱安全過濾，我們沒有開公開 issue，會依照專案的 security policy 回報。`);
+    `最嚴重的一個。文件說 private 這個參數：False 表示嵌入的 IP 必須是公開位址。伺服器端程式可以用 url(u, private=False) 來拒絕指向內部網路的網址，這是防 SSRF 的常見做法。IPv4 沒問題，127.0.0.1 會被拒絕。但是 IPv6 完全沒檢查：::1 loopback、IPv4-mapped 的 loopback、fd00 開頭的內網位址，全部回傳合法。原因是 private 只傳給 ipv4 函式。這是 hostname 的決策表第 17 條規則找到的：主機種類是 IPv6，乘上 private 旗標，這個組合原作者顯然沒試過。因為它會削弱安全過濾，我們依照專案的 security policy，回報在它的 Security 討論區（#591）。`);
   text(s, "Docstring: “Embedded IP address is public if False, private/local if True.”  A server can use it to refuse URLs that point into its own network (SSRF guard).", { x: MX, y: 1.7, w: 11.9, h: 0.95, fontSize: 20 });
   codeBox(s, [
     ['url("http://127.0.0.1/", private=False)             ValidationError   # correct', HEX.accent5],
@@ -411,7 +411,7 @@ pres.addSection({ title: section });
     "Cause: the flag is passed to ipv4() only; ipv6() has no such parameter",
     "Found by a decision table: kind of host (IPv6) × flag private (rule HN-DT-17)",
     "No mutant can show it: there is no code to mutate",
-    "Not reported publicly yet; it goes through the project's security channel",
+    "Reported through the channel in the project's security policy (discussion #591)",
   ], { x: MX, y: 5.0, w: 11.9, h: 1.9, fontSize: 19 });
 }
 
@@ -456,7 +456,7 @@ pres.addSection({ title: section });
 // ====================================================================== 17 project
 {
   const s = slide("Project management, upstream, and use of AI",
-    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 已經開出，還在等維護者審查。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；另外 Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，以及第一輪審查。所有數字都是執行 repo 裡的腳本產生的。組員的人工複核列在 issue 19。`);
+    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 已經開出，F-09 也回報在 Security 討論區，都還在等維護者審查。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；另外 Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，以及第一輪審查。所有數字都是執行 repo 裡的腳本產生的。組員的人工複核列在 issue 19。`);
   bullets(s, [
     "One GitHub repository: 19 issues in 5 milestones, work merged through pull requests",
     "CI on every pull request: lint (upstream rules), upstream suite, our 921 test cases, coverage; mutation re-check on main",
@@ -464,7 +464,7 @@ pres.addSection({ title: section });
   ], { x: MX, y: 1.75, w: 5.7, h: 3.0, fontSize: 18 });
   text(s, "Upstream (python-validators/validators)", { x: 6.9, y: 1.75, w: 5.75, h: 0.4, fontSize: 19, bold: true });
   bullets(s, [
-    "3 issues with fix pull requests and regression tests are open: #582/#585, #583/#586, #584/#587; none reviewed yet",
+    "3 issues with fix pull requests and regression tests (#582/#585, #583/#586, #584/#587) and security report #591 are open; none reviewed yet",
     "The other findings are documented with reproductions and will be reported in small batches",
   ], { x: 6.9, y: 2.3, w: 5.75, h: 2.4, fontSize: 17 });
   text(s, "Use of AI, stated plainly", { x: MX, y: 4.9, w: 11.9, h: 0.4, fontSize: 19, bold: true });

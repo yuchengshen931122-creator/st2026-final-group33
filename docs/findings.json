@@ -58,7 +58,7 @@
    "repro": [["url('http://127.0.0.1/', private=False)", false], ["url('http://[::1]/', private=False)", false],
              ["url('http://[::ffff:127.0.0.1]/', private=False)", false], ["hostname('::1', private=False)", false]],
    "cause": "`private` is only passed to ipv4(); ipv6() has no such parameter, so every IPv6 literal passes. A caller that uses `private=False` to keep requests away from internal hosts (SSRF guard) can be bypassed with an IPv6 literal.",
-   "raw": ["BUG-HOSTNAME-4", "BUG-URL-7"], "upstream": "not reported (security relevant; to be raised through the project's security channel)"},
+   "raw": ["BUG-HOSTNAME-4", "BUG-URL-7"], "upstream": "security discussion #591 (open, raised 2026-11-24)"},
   {"id": "F-10", "modules": ["card"], "class": "defect", "severity": "medium",
    "title": "Non-ASCII digits are accepted in card numbers",
    "reference": "ISO/IEC 7812-1: a PAN consists of decimal digits 0-9",
