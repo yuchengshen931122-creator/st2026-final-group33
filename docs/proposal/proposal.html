@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Group33 Final Project Proposal</title>
+<style>
+  @page { size: A4; margin: 14mm 16mm 13mm 16mm; }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Calibri", "Microsoft JhengHei", sans-serif;
+    font-size: 10.2pt;
+    line-height: 1.28;
+    color: #111;
+    margin: 0;
+  }
+  h1 { font-size: 15.5pt; margin: 0 0 3pt 0; line-height: 1.2; }
+  .meta { font-size: 10pt; margin: 0 0 2pt 0; }
+  .meta b { font-weight: 700; }
+  hr { border: 0; border-top: 1px solid #444; margin: 6pt 0 2pt 0; }
+  h2 { font-size: 12pt; margin: 9pt 0 3pt 0; }
+  h3 { font-size: 10.4pt; margin: 6pt 0 2pt 0; }
+  p { margin: 0 0 4pt 0; text-align: justify; }
+  ul, ol { margin: 0 0 4pt 0; padding-left: 16pt; }
+  li { margin: 0 0 1.5pt 0; }
+  table { border-collapse: collapse; width: 100%; margin: 3pt 0 4pt 0; font-size: 9.8pt; }
+  th, td { border: 1px solid #888; padding: 2.5pt 5pt; vertical-align: top; text-align: left; }
+  th { background: #eee; font-weight: 700; }
+  td.nw, th.nw { white-space: nowrap; }
+  .small { font-size: 9pt; }
+  .refs p { font-size: 9pt; margin: 0 0 1.5pt 0; text-align: left; }
+  code { font-family: "Consolas", monospace; font-size: 9.4pt; }
+</style>
+</head>
+<body>
+
+<h1>Mutation-Guided LLM Test Generation for the <code style="font-size:14pt">validators</code> Python Library</h1>
+<p class="meta"><b>Software Testing Final Project Proposal</b> &nbsp;|&nbsp; <b>Group33</b> &nbsp;|&nbsp; Members: 沈昱成 (leader), 謝宜宸, 曾彥熹</p>
+<p class="meta"><b>Category:</b> Category 1 &ndash; Open Source Testing Contribution, with the optional AI-Assisted Software Testing theme</p>
+<hr>
+
+<h2>1. Introduction</h2>
+<p><b>Motivation.</b> In this course&rsquo;s coverage and mutation-testing labs we saw that a test suite can reach full branch coverage and still let many mutants survive, because the tests execute the code without checking its results closely. Large language models (LLMs) can now write unit tests quickly, but they have the same weakness: a generated test that passes is not necessarily a useful test. Recent industrial work at Meta (TestGen-LLM [1], ACH [2]) handles this by keeping only the generated tests that pass a set of filters: the test must run, pass reliably, and add coverage or kill a mutant. We want to apply this idea, at course-project scale, to a real open-source library and contribute the useful tests back to the project.</p>
+<p><b>Target project.</b> <code>validators</code> [3] is an MIT-licensed Python library (about 1.1k GitHub stars) that checks whether a string is a valid email, URL, domain, IP address, card number, IBAN, and so on. It has about 20 validator modules and a pytest suite of 23 test files that runs in GitHub Actions, but the project measures neither coverage nor mutation score. It is actively maintained: more than 50 pull requests have been merged since July 2026, most from outside contributors, and some of them added tests only. The library also suits input-space testing well. Each function maps a string to valid/invalid, with clear partitions and boundaries such as RFC length limits, allowed character sets, and checksum digits. Our backup target is <code>humanize</code> (python-humanize/humanize).</p>
+<p><b>Goals.</b></p>
+<ul>
+  <li><b>G1 &ndash; Measurable improvement:</b> in 4&ndash;6 chosen modules, reach &ge; 95% branch coverage and kill at least half of the non-equivalent mutants that survive the current suite.</li>
+  <li><b>G2 &ndash; Upstream impact:</b> open at least three small test PRs to <code>validators</code> and get at least one merged.</li>
+  <li><b>G3 &ndash; AI analysis:</b> compare LLM-generated tests with tests we design by hand using equivalence partitioning (EP) and boundary value analysis (BVA). We will measure how many LLM candidates survive the filters, how many mutants each kept test kills, and how much human editing each kept test needed.</li>
+</ul>
+<p><b>Scope.</b> In scope: unit tests for the chosen modules, a coverage and mutation job in our fork&rsquo;s CI, and bug reports for any real defects we find. Out of scope: changing library features, performance or load testing, and code that needs network access.</p>
+
+<h2>2. Implementation Plan</h2>
+<h3>Workflow (repeated for each chosen module)</h3>
+<ol>
+  <li><b>Baseline.</b> Run the existing suite with coverage.py (branch mode) and mutmut. Record uncovered branches and surviving mutants, and open one GitHub Issue per module to track its gaps.</li>
+  <li><b>Manual track.</b> Write the module&rsquo;s part of the Test Strategy Document (input partitions, boundary values, and a risk ranking based on how widely each validator is used and how error-prone its logic is), then derive hand-written pytest cases from it.</li>
+  <li><b>LLM track.</b> For each gap, prompt the LLM with the function source, the existing tests, and the surviving mutant&rsquo;s diff, and ask for a pytest test that fails on the mutant. Every run uses the same prompt template. The model name, prompts, and raw outputs are saved in our repository so the results can be reproduced.</li>
+  <li><b>Filter.</b> An LLM test is kept only if it (a) runs, (b) passes 10 times in a row on the unmodified code, and (c) kills at least one surviving mutant or covers a new branch. A team member then checks each assertion against the documentation or the relevant RFC, so that we do not lock in wrong behavior.</li>
+  <li><b>Upstream.</b> Group the kept tests into small per-module PRs that pass the project&rsquo;s <code>tox</code> checks (format, lint, type check), follow its CONTRIBUTING.md, and state how AI was used.</li>
+</ol>
+<h3>Tools</h3>
+<p>Python 3.11+, uv, pytest and tox (the project&rsquo;s own toolchain); coverage.py for branch coverage; mutmut for mutation testing, run on Linux through WSL and GitHub Actions; Hypothesis for property-based tests of checksum validators such as card numbers and IBAN; an LLM API (Claude) for test generation, driven by scripts we write to run the filter steps automatically; GitHub Issues, Projects, Pull Requests, and Actions for planning, code review, and CI.</p>
+<h3>Evaluation</h3>
+<p>Branch coverage and mutation score before and after, reported both with and without equivalent mutants; the share of LLM candidates kept at each filter stage; mutants killed per kept test for the LLM and manual tracks; lines edited by hand before an LLM test is kept; upstream PRs opened and merged; and real bugs found.</p>
+<h3>Key risks and mitigation</h3>
+<table>
+  <tr><th style="width:34%">Risk</th><th>Mitigation</th></tr>
+  <tr><td>Maintainers are slow to review or reject our PRs.</td><td>Ask in the project&rsquo;s GitHub Discussions before the first PR, keep PRs small, and use the project&rsquo;s own tooling. All improvements are measured on our fork regardless, and <code>humanize</code> is the backup target.</td></tr>
+  <tr><td>LLM tests assert current behavior that is actually wrong.</td><td>A person checks every assertion against the spec. A mismatch is filed as a bug report, not encoded as a test.</td></tr>
+  <tr><td>Equivalent mutants distort the mutation score.</td><td>Triage surviving mutants by hand and report both the raw and the adjusted score.</td></tr>
+  <tr><td>Mutation runs are slow, and mutmut has no native Windows support.</td><td>Run mutation testing only on the target modules, on Linux (WSL locally, GitHub Actions in CI).</td></tr>
+  <tr><td>The project may restrict AI-generated contributions.</td><td>Its CONTRIBUTING.md has no such rule today. We still disclose AI use in every PR and re-check the policy before each submission.</td></tr>
+</table>
+
+<h2>3. Division of Work</h2>
+<table>
+  <tr><th class="nw">Member</th><th>Main responsibility</th><th>Deliverables</th></tr>
+  <tr><td class="nw">沈昱成 (leader)</td><td>Coordination; LLM pipeline (prompt template, generation and filter scripts)</td><td>GitHub Project board, pipeline code, weekly progress reports</td></tr>
+  <tr><td class="nw">謝宜宸</td><td>Baseline and mutation analysis; CI</td><td>Coverage and mutmut baselines, surviving-mutant triage, GitHub Actions job</td></tr>
+  <tr><td class="nw">曾彥熹</td><td>Test Strategy Document; manual EP/BVA tests; upstream communication</td><td>Strategy document, hand-written tests, upstream issues and PRs</td></tr>
+</table>
+<p>Shared rules: each member also owns at least one module end to end (tests and upstream PR). Every PR in our team repository is reviewed by another member before merging, and all members commit regularly so the history shows everyone&rsquo;s work. The final report and presentation are split along the same roles.</p>
+
+<h2>4. Timeline</h2>
+<p>All project work, including the final report and presentation materials, is planned to be finished by <b>December 20, 2026</b>.</p>
+<table>
+  <tr><th class="nw">Dates</th><th>Milestone</th><th>Done when</th></tr>
+  <tr><td class="nw">Nov 9&ndash;15</td><td>Proposal; team repository, Project board, issue templates; set up <code>validators</code> locally; baseline coverage and mutation score</td><td>Proposal submitted; baseline table in repository</td></tr>
+  <tr><td class="nw">Nov 16&ndash;22</td><td>Choose 4&ndash;6 modules; Test Strategy Document v1; LLM pipeline prototype; coverage/mutation job in fork CI; contact maintainers</td><td>One issue per module; pipeline runs end to end on one module</td></tr>
+  <tr><td class="nw">Nov 23&ndash;29</td><td>Round 1: manual and LLM tests for the first 2&ndash;3 modules</td><td>First upstream PR opened</td></tr>
+  <tr><td class="nw">Nov 30&ndash;Dec 6</td><td>Round 2: remaining modules; Hypothesis property tests</td><td>All target modules covered; second and third PRs opened</td></tr>
+  <tr><td class="nw">Dec 7&ndash;13</td><td>Evaluation: LLM vs. manual comparison; respond to upstream reviews; code freeze on Dec 13</td><td>Result tables and charts in repository</td></tr>
+  <tr><td class="nw">Dec 14&ndash;20</td><td>Final measurements; final report with Test Strategy Document; demo and slides</td><td>Report, repository link and slides finished by Dec 20</td></tr>
+</table>
+<p class="small">Weekly progress reports (GitHub link, test results, team communication, logs) are submitted every week, following the course schedule.</p>
+
+<div class="refs">
+<h3>References</h3>
+<p>[1] N. Alshahwan et al., &ldquo;Automated Unit Test Improvement using Large Language Models at Meta,&rdquo; in <i>Proc. FSE Companion</i>, 2024.</p>
+<p>[2] C. Foster et al., &ldquo;Mutation-Guided LLM-based Test Generation at Meta,&rdquo; arXiv preprint, 2025.</p>
+<p>[3] python-validators/validators, GitHub repository: https://github.com/python-validators/validators</p>
+</div>
+
+</body>
+</html>

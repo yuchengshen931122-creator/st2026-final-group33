@@ -1,0 +1,3 @@
+[submodule "target/validators"]
+	path = target/validators
+	url = https://github.com/python-validators/validators.git

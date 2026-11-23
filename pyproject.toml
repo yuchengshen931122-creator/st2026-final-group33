@@ -1,0 +1,37 @@
+[project]
+name = "st2026-group33"
+version = "1.0.0"
+description = "NYCU Software Testing 2026 final project, Group33: mutation-guided LLM test generation for python-validators/validators"
+requires-python = ">=3.11"
+
+# Our tests import the library straight from the pinned submodule.
+[tool.pytest.ini_options]
+minversion = "9.0"
+pythonpath = ["target/validators/src"]
+testpaths = ["tests"]
+
+# Same lint rules as upstream (target/validators/pyproject.toml), so that our
+# tests can be offered upstream without reformatting.
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["target", "**/__pycache__", ".pytest_cache"]
+
+[tool.ruff.lint]
+select = ["F", "W", "E", "I", "N", "D"]
+
+[tool.ruff.lint.per-file-ignores]
+"pipeline/*" = ["D"]
+"report/*" = ["D", "E501"]
+"llm/*" = ["D"]
+"demo/*" = ["D"]
+# The LLM tests are kept exactly as the model wrote them, including long docstrings.
+"tests/llm/*" = ["E501"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-sort-within-sections = true
+force-wrap-aliases = true
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
