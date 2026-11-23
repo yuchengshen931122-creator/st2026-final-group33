@@ -1,0 +1,33 @@
+{
+ "run": "opus-5-5",
+ "stages": [
+  [
+   "Surviving mutants (one prompt each)",
+   119
+  ],
+  [
+   "Answered with a test",
+   75
+  ],
+  [
+   "F1  passes on the original code",
+   74
+  ],
+  [
+   "F2  stable over 10 runs",
+   74
+  ],
+  [
+   "F3  kills a survivor",
+   66
+  ],
+  [
+   "After one repair round",
+   70
+  ],
+  [
+   "Accepted in review",
+   57
+  ]
+ ]
+}

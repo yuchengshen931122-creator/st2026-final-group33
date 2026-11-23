@@ -1,0 +1,260 @@
+{
+ "_comment": "Every baseline survivor of the target modules that our tests do not kill, with the reason. Categories are assigned from the reviewed LLM claims (llm/review.json); first pass by Claude Code, team sign-off pending (issue #19).",
+ "categories": {
+  "equivalent": "No input changes any verdict on a supported Python version (dead code, memoisation only, a split that cannot yield more parts, a character already allowed).",
+  "marker-only": "Not equivalent, but the only inputs that tell the mutant apart contain mutmut's own XX marker (e.g. the made-up TLD 'xxcomxx').",
+  "outside the specification": "The versions differ only in undocumented behaviour (a hidden cache switch, the wording of an error text), on inputs where the original already contradicts its specification, or where the standards leave the verdict open."
+ },
+ "mutants": {
+  "email:61.1": {
+   "category": "equivalent",
+   "reason": "the preceding check guarantees the value contains exactly one \"@\", so rsplit(\"@\", 1) and rsplit(\"@\", 2) always produce the same two parts.",
+   "llm_answer": "email:61.1#a1"
+  },
+  "url:14.0": {
+   "category": "equivalent",
+   "reason": "removing @lru_cache from _username_regex only drops memoization of a compiled regex; every call still returns an equivalent pattern, so validation results are identical for all inputs.",
+   "llm_answer": "url:14.0#a1"
+  },
+  "url:20.1": {
+   "category": "outside the specification",
+   "reason": "the only test found was rejected in review (R1): asserts that a raw non-ASCII user name is valid; RFC 3986 3.2.1 requires percent-encoding in userinfo",
+   "llm_answer": "url:20.1#a1"
+  },
+  "url:27.0": {
+   "category": "equivalent",
+   "reason": "removing @lru_cache from _path_regex only drops memoization of a compiled regex; every call still returns an equivalent pattern, so validation results are identical for all inputs.",
+   "llm_answer": "url:27.0#a1"
+  },
+  "url:33.1": {
+   "category": "equivalent",
+   "reason": "inside the character class the mutation only adds the literal \"X\", which is already allowed by a-z under re.IGNORECASE, and the U+1F300-U+1F5FF range is still parsed intact, so the path regex accepts exactly the same strings.",
+   "llm_answer": "url:33.1#a1"
+  },
+  "url:35.1": {
+   "category": "equivalent",
+   "reason": "inside the character class the mutation only adds the literal \"X\", which is already allowed by a-z under re.IGNORECASE, and the U+1F600-U+1F64F range is still parsed intact, so the path regex accepts exactly the same strings.",
+   "llm_answer": "url:35.1#a1"
+  },
+  "url:84.1": {
+   "category": "equivalent",
+   "reason": "this line is only reached when the auth segment contains exactly one colon, so rsplit(\":\", 1) and rsplit(\":\", 2) both yield the same two parts.",
+   "llm_answer": "url:84.1#a1"
+  },
+  "url:86.1": {
+   "category": "equivalent",
+   "reason": "urlsplit ends the netloc at the first \"/\", so the password taken from the netloc can never contain \"/\" (nor \"XX/XX\"); the check is never triggered either way.",
+   "llm_answer": "url:86.1#a1"
+  },
+  "url:86.2": {
+   "category": "equivalent",
+   "reason": "urlsplit ends the netloc at the first \"?\", so the password taken from the netloc can never contain \"?\" (nor \"XX?XX\"); the check is never triggered either way.",
+   "llm_answer": "url:86.2#a1"
+  },
+  "url:86.3": {
+   "category": "equivalent",
+   "reason": "urlsplit ends the netloc at the first \"#\", so the password taken from the netloc can never contain \"#\" (nor \"XX#XX\"); the check is never triggered either way.",
+   "llm_answer": "url:86.3#a1"
+  },
+  "url:86.4": {
+   "category": "equivalent",
+   "reason": "the auth segment is taken with netloc.rsplit(\"@\", 1) after rejecting netlocs with more than one \"@\", so the password can never contain \"@\" (nor \"XX@XX\"); the check is never triggered either way.",
+   "llm_answer": "url:86.4#a1"
+  },
+  "url:109.0": {
+   "category": "equivalent",
+   "reason": "the mutant only differs when the bracketed host begins with \"[\" followed by \"X\" (or a second \"[\"), but urlsplit already rejects any bracketed host that is not a valid IP literal with ValueError, so such inputs return a ValidationError in both versions before line 109 is reached.",
+   "llm_answer": "url:109.0#a2"
+  },
+  "url:109.3": {
+   "category": "equivalent",
+   "reason": "replacing a second \"]\" only matters if the netloc has two \"]\" and no \"]:\", but urlsplit rejects with ValueError any bracketed host followed by anything other than nothing or \":port\", so such input is rejected identically in both versions before line 109 runs.",
+   "llm_answer": "url:109.3#a2"
+  },
+  "url:120.1": {
+   "category": "equivalent",
+   "reason": "this line is only reached when the netloc contains exactly one \"@\" (zero or more than one return earlier), so rsplit(\"@\", 2) and rsplit(\"@\", 1) always produce the same two parts.",
+   "llm_answer": "url:120.1#a1"
+  },
+  "url:125.0": {
+   "category": "equivalent",
+   "reason": "the mutant only differs when the host after \"@\" starts with \"[X\" (or \"[[\"), but urlsplit validates the bracketed host after the last \"@\" as an IP literal and raises ValueError for such input, so both versions return a ValidationError before line 125 is reached.",
+   "llm_answer": "url:125.0#a2"
+  },
+  "url:125.3": {
+   "category": "equivalent",
+   "reason": "a second \"]\" in the host after \"@\" without a following \":port\" is rejected by urlsplit with ValueError (only nothing or \":port\" may follow the closing bracket), and with \"]:\" present the else branch is not taken, so the two versions never receive different hosts.",
+   "llm_answer": "url:125.3#a2"
+  },
+  "url:142.0": {
+   "category": "equivalent",
+   "reason": "optional_segments is always True immediately before this line, so `True & x` and plain assignment of `x` yield the same boolean.",
+   "llm_answer": "url:142.0#a1"
+  },
+  "url:153.0": {
+   "category": "equivalent",
+   "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` lacks `separator`); on supported Pythons it is unreachable, and its body `optional_segments &= True` is a no-op anyway.",
+   "llm_answer": "url:153.0#a1"
+  },
+  "url:154.0": {
+   "category": "equivalent",
+   "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions.",
+   "llm_answer": "url:154.0#a1"
+  },
+  "url:154.1": {
+   "category": "equivalent",
+   "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions.",
+   "llm_answer": "url:154.1#a1"
+  },
+  "url:154.2": {
+   "category": "equivalent",
+   "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions.",
+   "llm_answer": "url:154.2#a1"
+  },
+  "hostname:15.0": {
+   "category": "equivalent",
+   "reason": "removing `@lru_cache` from `_port_regex` only drops memoization; each call still returns an equivalent compiled pattern (and `re` caches compiled patterns itself), so every input gets the same verdict.",
+   "llm_answer": "hostname:15.0#a1"
+  },
+  "hostname:24.0": {
+   "category": "equivalent",
+   "reason": "removing `@lru_cache` from `_simple_hostname_regex` only drops memoization; each call still returns an equivalent compiled pattern (and `re` caches compiled patterns itself), so every input gets the same verdict.",
+   "llm_answer": "hostname:24.0#a1"
+  },
+  "hostname:40.0": {
+   "category": "outside the specification",
+   "reason": "the mutant additionally strips leading uppercase \"X\" characters after the \"]:\" split; an IPv6 literal never contains \"X\", so the versions differ only on bracketed non-IPv6 inputs like \"[X]:80\" or \"X-host]:80\", which are not valid hostnames under RFC 3986/1123 and whose acceptance by the original is an implementation accident.",
+   "llm_answer": "hostname:40.0#a1"
+  },
+  "hostname:40.1": {
+   "category": "outside the specification",
+   "reason": "the mutant additionally strips trailing uppercase \"X\" characters from the host segment; an IPv6 literal never contains \"X\", so the versions differ only on bracketed non-IPv6 inputs like \"[X]:80\", which are not valid hostnames under RFC 3986/1123 and whose acceptance by the original is an implementation accident.",
+   "llm_answer": "hostname:40.1#a1"
+  },
+  "hostname:44.1": {
+   "category": "equivalent",
+   "reason": "this branch runs only when the value contains exactly one \":\", so `rsplit(\":\", 2)` produces the same two parts as `rsplit(\":\", 1)` for every input.",
+   "llm_answer": "hostname:44.1#a1"
+  },
+  "domain:20.0": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXCOMXX' to the popular-TLD set, so domain('example.xxcomxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.0#a1"
+  },
+  "domain:20.1": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXORGXX' to the popular-TLD set, so domain('example.xxorgxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.1#a1"
+  },
+  "domain:20.2": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXRUXX' to the popular-TLD set, so domain('example.xxruxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.2#a1"
+  },
+  "domain:20.3": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXDEXX' to the popular-TLD set, so domain('example.xxdexx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.3#a1"
+  },
+  "domain:20.4": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXNETXX' to the popular-TLD set, so domain('example.xxnetxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.4#a1"
+  },
+  "domain:20.5": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXBRXX' to the popular-TLD set, so domain('example.xxbrxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.5#a1"
+  },
+  "domain:20.6": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXUKXX' to the popular-TLD set, so domain('example.xxukxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.6#a1"
+  },
+  "domain:20.7": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXJPXX' to the popular-TLD set, so domain('example.xxjpxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.7#a1"
+  },
+  "domain:20.8": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXFRXX' to the popular-TLD set, so domain('example.xxfrxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.8#a1"
+  },
+  "domain:20.9": {
+   "category": "marker-only",
+   "reason": "not equivalent: the mutant adds 'XXITXX' to the popular-TLD set, so domain('example.xxitxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart.",
+   "llm_answer": "domain:20.9#a1"
+  },
+  "domain:26.0": {
+   "category": "equivalent",
+   "reason": "the only extra entry the mutant adds is the TLD file's header comment line (mixed case, with \"#\", spaces and commas); lookups use an upper-cased encoded label, and any label with such characters is rejected by the regex anyway, so no input changes the verdict.",
+   "llm_answer": "domain:26.0#a1"
+  },
+  "domain:35.0": {
+   "category": "equivalent",
+   "reason": "the environment variable only chooses between caching the TLD list in a set or scanning the same file each call; both paths return the same membership result, so validation verdicts are identical.",
+   "llm_answer": "domain:35.0#a1"
+  },
+  "domain:35.1": {
+   "category": "equivalent",
+   "reason": "inverting the condition only swaps whether the TLD list is cached in a set or re-read from the same file; both give the same membership answer, so every domain() verdict is unchanged.",
+   "llm_answer": "domain:35.1#a1"
+  },
+  "domain:35.2": {
+   "category": "equivalent",
+   "reason": "the changed comparison only disables the optional in-memory cache; the uncached path reads the same TLD file and returns the same membership result, so no input changes the verdict.",
+   "llm_answer": "domain:35.2#a1"
+  },
+  "domain:36.0": {
+   "category": "outside the specification",
+   "reason": "the mutated line only runs when the undocumented PYVLD_CACHE_TLD environment variable is \"True\", which a test can only arrange by altering the process environment (monkeypatching); with the default environment both versions behave identically.",
+   "llm_answer": "domain:36.0#a1"
+  },
+  "domain:39.0": {
+   "category": "outside the specification",
+   "reason": "the mutated line is reached only after the TLD set has been cached, which happens only when the undocumented PYVLD_CACHE_TLD environment variable is \"True\"; arranging that requires altering the process environment (monkeypatching), and with the default environment both versions behave identically.",
+   "llm_answer": "domain:39.0#a1"
+  },
+  "domain:101.0": {
+   "category": "outside the specification",
+   "reason": "the only test found was rejected in review (R4): asserts that the TLD '1X' is valid; RFC 1123 2.1 says a TLD 'will be alphabetic', RFC 3696 2 only says 'not all-numeric'",
+   "llm_answer": "domain:101.0#a1"
+  },
+  "domain:101.2": {
+   "category": "equivalent",
+   "reason": "rsplit(\".\", 2)[-1] and rsplit(\".\", 1)[-1] always return the same last segment (the text after the final dot), so the all-numeric TLD check is unchanged for every input.",
+   "llm_answer": "domain:101.2#a1"
+  },
+  "domain:106.0": {
+   "category": "equivalent",
+   "reason": "the extra \"X\" characters only land inside regex character classes that already contain a-z under re.IGNORECASE (and \"-X\" after the 0-9 range is a literal hyphen, not a range), so every class matches exactly the same set of characters.",
+   "llm_answer": "domain:106.0#a1"
+  },
+  "domain:106.1": {
+   "category": "equivalent",
+   "reason": "\"XXXX\" is only inserted into regex character classes that already contain a-z under re.IGNORECASE (and the \"-X\" after 0-9 is a literal hyphen followed by X, not a range), so the label pattern matches exactly the same strings when rfc_2782 is False.",
+   "llm_answer": "domain:106.1#a1"
+  },
+  "domain:116.3": {
+   "category": "equivalent",
+   "reason": "rsplit(\".\", 2)[-1] and rsplit(\".\", 1)[-1] both return the text after the last dot, so the TLD passed to the IANA lookup is identical for every input.",
+   "llm_answer": "domain:116.3#a1"
+  },
+  "domain:135.0": {
+   "category": "outside the specification",
+   "reason": "the mutant only changes the wording of the internal UnicodeError message; the docstring documents only that a UnicodeError occurs (and the validator turns it into a ValidationError), not its exact text, so no documented behaviour distinguishes the two versions.",
+   "llm_answer": "domain:135.0#a1"
+  },
+  "ip_address:90.0": {
+   "category": "equivalent",
+   "reason": "the ValueError raised for missing CIDR notation is caught inside ipv4 and turned into False, so its message text is never observable through the public API.",
+   "llm_answer": "ip_address:90.0#a1"
+  },
+  "ip_address:135.0": {
+   "category": "equivalent",
+   "reason": "the ValueError raised for missing CIDR notation is caught inside ipv6 and turned into False, so its message text is never observable through the public API.",
+   "llm_answer": "ip_address:135.0#a1"
+  }
+ }
+}
