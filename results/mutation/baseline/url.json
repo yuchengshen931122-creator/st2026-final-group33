@@ -1,0 +1,1143 @@
+{
+ "module": "url",
+ "total": 120,
+ "killed": 67,
+ "survived": 53,
+ "timeouts": 0,
+ "score": 0.5583,
+ "mutants": [
+  {
+   "id": "url:14.0",
+   "line": 14,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.8,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -10,8 +10,6 @@\n from .hostname import hostname\n from .utils import validator\n \n-\n-@lru_cache\n def _username_regex():\n     return re.compile(\n         # extended latin\n"
+  },
+  {
+   "id": "url:18.0",
+   "line": 18,
+   "old": "r\"(^[\\u0100-\\u017F\\u0180-\\u024F]\"",
+   "new": "r\"XX(^[\\u0100-\\u017F\\u0180-\\u024F]XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.69
+  },
+  {
+   "id": "url:20.0",
+   "line": 20,
+   "old": "+ r\"|[-!#$%&'*+/=?^_`{}|~0-9a-z]+(\\.[-!#$%&'*+/=?^_`{}|~0-9a-z]+)*$\"",
+   "new": "- r\"|[-!#$%&'*+/=?^_`{}|~0-9a-z]+(\\.[-!#$%&'*+/=?^_`{}|~0-9a-z]+)*$\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.3
+  },
+  {
+   "id": "url:20.1",
+   "line": 20,
+   "old": "+ r\"|[-!#$%&'*+/=?^_`{}|~0-9a-z]+(\\.[-!#$%&'*+/=?^_`{}|~0-9a-z]+)*$\"",
+   "new": "+ r\"XX|[-!#$%&'*+/=?^_`{}|~0-9a-z]+(\\.[-!#$%&'*+/=?^_`{}|~0-9a-z]+)*$XX\"",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.04,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -17,7 +17,7 @@\n         # extended latin\n         r\"(^[\\u0100-\\u017F\\u0180-\\u024F]\"\n         # dot-atom\n-        + r\"|[-!#$%&'*+/=?^_`{}|~0-9a-z]+(\\.[-!#$%&'*+/=?^_`{}|~0-9a-z]+)*$\"\n+        + r\"XX|[-!#$%&'*+/=?^_`{}|~0-9a-z]+(\\.[-!#$%&'*+/=?^_`{}|~0-9a-z]+)*$XX\"\n         # non-quoted-string\n         + r\"|^([\\001-\\010\\013\\014\\016-\\037!#-\\[\\]-\\177]|\\\\[\\011.])*$)\",\n         re.IGNORECASE,\n"
+  },
+  {
+   "id": "url:22.0",
+   "line": 22,
+   "old": "+ r\"|^([\\001-\\010\\013\\014\\016-\\037!#-\\[\\]-\\177]|\\\\[\\011.])*$)\",",
+   "new": "- r\"|^([\\001-\\010\\013\\014\\016-\\037!#-\\[\\]-\\177]|\\\\[\\011.])*$)\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.05
+  },
+  {
+   "id": "url:22.1",
+   "line": 22,
+   "old": "+ r\"|^([\\001-\\010\\013\\014\\016-\\037!#-\\[\\]-\\177]|\\\\[\\011.])*$)\",",
+   "new": "+ r\"XX|^([\\001-\\010\\013\\014\\016-\\037!#-\\[\\]-\\177]|\\\\[\\011.])*$)XX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.78
+  },
+  {
+   "id": "url:27.0",
+   "line": 27,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.79,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -23,8 +23,6 @@\n         re.IGNORECASE,\n     )\n \n-\n-@lru_cache\n def _path_regex():\n     return re.compile(\n         # allowed symbols\n"
+  },
+  {
+   "id": "url:31.0",
+   "line": 31,
+   "old": "r\"^[\\/a-z0-9\\-\\.\\_\\~\\!\\$\\&\\'\\(\\)\\*\\+\\,\\;\\=\\:\\@\\%\"",
+   "new": "r\"XX^[\\/a-z0-9\\-\\.\\_\\~\\!\\$\\&\\'\\(\\)\\*\\+\\,\\;\\=\\:\\@\\%XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.14
+  },
+  {
+   "id": "url:33.0",
+   "line": 33,
+   "old": "+ r\"\\U0001F300-\\U0001F5FF\"",
+   "new": "- r\"\\U0001F300-\\U0001F5FF\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.5
+  },
+  {
+   "id": "url:33.1",
+   "line": 33,
+   "old": "+ r\"\\U0001F300-\\U0001F5FF\"",
+   "new": "+ r\"XX\\U0001F300-\\U0001F5FFXX\"",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.69,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -30,7 +30,7 @@\n         # allowed symbols\n         r\"^[\\/a-z0-9\\-\\.\\_\\~\\!\\$\\&\\'\\(\\)\\*\\+\\,\\;\\=\\:\\@\\%\"\n         # symbols / pictographs\n-        + r\"\\U0001F300-\\U0001F5FF\"\n+        + r\"XX\\U0001F300-\\U0001F5FFXX\"\n         # emoticons / emoji\n         + r\"\\U0001F600-\\U0001F64F\"\n         # multilingual unicode ranges\n"
+  },
+  {
+   "id": "url:35.0",
+   "line": 35,
+   "old": "+ r\"\\U0001F600-\\U0001F64F\"",
+   "new": "- r\"\\U0001F600-\\U0001F64F\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.83
+  },
+  {
+   "id": "url:35.1",
+   "line": 35,
+   "old": "+ r\"\\U0001F600-\\U0001F64F\"",
+   "new": "+ r\"XX\\U0001F600-\\U0001F64FXX\"",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.34,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -32,7 +32,7 @@\n         # symbols / pictographs\n         + r\"\\U0001F300-\\U0001F5FF\"\n         # emoticons / emoji\n-        + r\"\\U0001F600-\\U0001F64F\"\n+        + r\"XX\\U0001F600-\\U0001F64FXX\"\n         # multilingual unicode ranges\n         + r\"\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF]+$\",\n         re.IGNORECASE,\n"
+  },
+  {
+   "id": "url:37.0",
+   "line": 37,
+   "old": "+ r\"\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF]+$\",",
+   "new": "- r\"\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF]+$\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.2
+  },
+  {
+   "id": "url:37.1",
+   "line": 37,
+   "old": "+ r\"\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF]+$\",",
+   "new": "+ r\"XX\\u00A0-\\uD7FF\\uF900-\\uFDCF\\uFDF0-\\uFFEF]+$XX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.87
+  },
+  {
+   "id": "url:48.0",
+   "line": 48,
+   "old": "in {",
+   "new": "not in {",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.06
+  },
+  {
+   "id": "url:49.0",
+   "line": 49,
+   "old": "\"file\",",
+   "new": "\"XXfileXX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.88
+  },
+  {
+   "id": "url:50.0",
+   "line": 50,
+   "old": "\"ftp\",",
+   "new": "\"XXftpXX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.8
+  },
+  {
+   "id": "url:51.0",
+   "line": 51,
+   "old": "\"ftps\",",
+   "new": "\"XXftpsXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.09,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -48,7 +48,7 @@\n         in {\n             \"file\",\n             \"ftp\",\n-            \"ftps\",\n+            \"XXftpsXX\",\n             \"git\",\n             \"http\",\n             \"https\",\n"
+  },
+  {
+   "id": "url:52.0",
+   "line": 52,
+   "old": "\"git\",",
+   "new": "\"XXgitXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.47,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -49,7 +49,7 @@\n             \"file\",\n             \"ftp\",\n             \"ftps\",\n-            \"git\",\n+            \"XXgitXX\",\n             \"http\",\n             \"https\",\n             \"irc\",\n"
+  },
+  {
+   "id": "url:53.0",
+   "line": 53,
+   "old": "\"http\",",
+   "new": "\"XXhttpXX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.84
+  },
+  {
+   "id": "url:54.0",
+   "line": 54,
+   "old": "\"https\",",
+   "new": "\"XXhttpsXX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.62
+  },
+  {
+   "id": "url:55.0",
+   "line": 55,
+   "old": "\"irc\",",
+   "new": "\"XXircXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.58,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -52,7 +52,7 @@\n             \"git\",\n             \"http\",\n             \"https\",\n-            \"irc\",\n+            \"XXircXX\",\n             \"rtmp\",\n             \"rtmps\",\n             \"rtsp\",\n"
+  },
+  {
+   "id": "url:56.0",
+   "line": 56,
+   "old": "\"rtmp\",",
+   "new": "\"XXrtmpXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.59,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -53,7 +53,7 @@\n             \"http\",\n             \"https\",\n             \"irc\",\n-            \"rtmp\",\n+            \"XXrtmpXX\",\n             \"rtmps\",\n             \"rtsp\",\n             \"sftp\",\n"
+  },
+  {
+   "id": "url:57.0",
+   "line": 57,
+   "old": "\"rtmps\",",
+   "new": "\"XXrtmpsXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 12.14,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -54,7 +54,7 @@\n             \"https\",\n             \"irc\",\n             \"rtmp\",\n-            \"rtmps\",\n+            \"XXrtmpsXX\",\n             \"rtsp\",\n             \"sftp\",\n             \"ssh\",\n"
+  },
+  {
+   "id": "url:58.0",
+   "line": 58,
+   "old": "\"rtsp\",",
+   "new": "\"XXrtspXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.51,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -55,7 +55,7 @@\n             \"irc\",\n             \"rtmp\",\n             \"rtmps\",\n-            \"rtsp\",\n+            \"XXrtspXX\",\n             \"sftp\",\n             \"ssh\",\n             \"telnet\",\n"
+  },
+  {
+   "id": "url:59.0",
+   "line": 59,
+   "old": "\"sftp\",",
+   "new": "\"XXsftpXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.93,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -56,7 +56,7 @@\n             \"rtmp\",\n             \"rtmps\",\n             \"rtsp\",\n-            \"sftp\",\n+            \"XXsftpXX\",\n             \"ssh\",\n             \"telnet\",\n         }\n"
+  },
+  {
+   "id": "url:60.0",
+   "line": 60,
+   "old": "\"ssh\",",
+   "new": "\"XXsshXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 12.28,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -57,7 +57,7 @@\n             \"rtmps\",\n             \"rtsp\",\n             \"sftp\",\n-            \"ssh\",\n+            \"XXsshXX\",\n             \"telnet\",\n         }\n         # fmt: on\n"
+  },
+  {
+   "id": "url:61.0",
+   "line": 61,
+   "old": "\"telnet\",",
+   "new": "\"XXtelnetXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.76,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -58,7 +58,7 @@\n             \"rtsp\",\n             \"sftp\",\n             \"ssh\",\n-            \"telnet\",\n+            \"XXtelnetXX\",\n         }\n         # fmt: on\n         if value\n"
+  },
+  {
+   "id": "url:65.0",
+   "line": 65,
+   "old": "else False",
+   "new": "else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.02,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -62,7 +62,7 @@\n         }\n         # fmt: on\n         if value\n-        else False\n+        else True\n     )\n \n \n"
+  },
+  {
+   "id": "url:71.0",
+   "line": 71,
+   "old": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "new": "return skip_ipv6_addr or value.count(\"XX:XX\") < 2 or not value.startswith(\"[\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.04
+  },
+  {
+   "id": "url:71.1",
+   "line": 71,
+   "old": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "new": "return skip_ipv6_addr or value.count(\":\") <= 2 or not value.startswith(\"[\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.95
+  },
+  {
+   "id": "url:71.2",
+   "line": 71,
+   "old": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "new": "return skip_ipv6_addr or value.count(\":\") < 3 or not value.startswith(\"[\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.31
+  },
+  {
+   "id": "url:71.3",
+   "line": 71,
+   "old": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "new": "return skip_ipv6_addr or value.count(\":\") < 2 or  value.startswith(\"[\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.26
+  },
+  {
+   "id": "url:71.4",
+   "line": 71,
+   "old": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "new": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"XX[XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.16
+  },
+  {
+   "id": "url:71.5",
+   "line": 71,
+   "old": "return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "new": "return skip_ipv6_addr and value.count(\":\") < 2 or not value.startswith(\"[\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.57,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -68,7 +68,7 @@\n \n def _confirm_ipv6_skip(value: str, skip_ipv6_addr: bool):\n     \"\"\"Confirm skip IPv6 check.\"\"\"\n-    return skip_ipv6_addr or value.count(\":\") < 2 or not value.startswith(\"[\")\n+    return skip_ipv6_addr and value.count(\":\") < 2 or not value.startswith(\"[\")\n \n \n def _validate_auth_segment(value: str):\n"
+  },
+  {
+   "id": "url:76.0",
+   "line": 76,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.36,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -73,7 +73,7 @@\n \n def _validate_auth_segment(value: str):\n     \"\"\"Validate authentication segment.\"\"\"\n-    if not value:\n+    if  value:\n         return True\n     if (colon_count := value.count(\":\")) > 1:\n         # everything before @ is then considered as a username\n"
+  },
+  {
+   "id": "url:77.0",
+   "line": 77,
+   "old": "return True",
+   "new": "return False",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.49,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -74,7 +74,7 @@\n def _validate_auth_segment(value: str):\n     \"\"\"Validate authentication segment.\"\"\"\n     if not value:\n-        return True\n+        return False\n     if (colon_count := value.count(\":\")) > 1:\n         # everything before @ is then considered as a username\n         # this is a bad practice, but syntactically valid URL\n"
+  },
+  {
+   "id": "url:78.0",
+   "line": 78,
+   "old": "if (colon_count := value.count(\":\")) > 1:",
+   "new": "if (colon_count := value.count(\"XX:XX\")) > 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.33,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -75,7 +75,7 @@\n     \"\"\"Validate authentication segment.\"\"\"\n     if not value:\n         return True\n-    if (colon_count := value.count(\":\")) > 1:\n+    if (colon_count := value.count(\"XX:XX\")) > 1:\n         # everything before @ is then considered as a username\n         # this is a bad practice, but syntactically valid URL\n         return _username_regex().match(unquote(value))\n"
+  },
+  {
+   "id": "url:78.1",
+   "line": 78,
+   "old": "if (colon_count := value.count(\":\")) > 1:",
+   "new": "if (colon_count := value.count(\":\")) >= 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.86,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -75,7 +75,7 @@\n     \"\"\"Validate authentication segment.\"\"\"\n     if not value:\n         return True\n-    if (colon_count := value.count(\":\")) > 1:\n+    if (colon_count := value.count(\":\")) >= 1:\n         # everything before @ is then considered as a username\n         # this is a bad practice, but syntactically valid URL\n         return _username_regex().match(unquote(value))\n"
+  },
+  {
+   "id": "url:78.2",
+   "line": 78,
+   "old": "if (colon_count := value.count(\":\")) > 1:",
+   "new": "if (colon_count := value.count(\":\")) > 2:",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.3,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -75,7 +75,7 @@\n     \"\"\"Validate authentication segment.\"\"\"\n     if not value:\n         return True\n-    if (colon_count := value.count(\":\")) > 1:\n+    if (colon_count := value.count(\":\")) > 2:\n         # everything before @ is then considered as a username\n         # this is a bad practice, but syntactically valid URL\n         return _username_regex().match(unquote(value))\n"
+  },
+  {
+   "id": "url:82.0",
+   "line": 82,
+   "old": "if colon_count < 1:",
+   "new": "if colon_count <= 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.04,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -79,7 +79,7 @@\n         # everything before @ is then considered as a username\n         # this is a bad practice, but syntactically valid URL\n         return _username_regex().match(unquote(value))\n-    if colon_count < 1:\n+    if colon_count <= 1:\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n     return _username_regex().match(username) and all(\n"
+  },
+  {
+   "id": "url:82.1",
+   "line": 82,
+   "old": "if colon_count < 1:",
+   "new": "if colon_count < 2:",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.59,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -79,7 +79,7 @@\n         # everything before @ is then considered as a username\n         # this is a bad practice, but syntactically valid URL\n         return _username_regex().match(unquote(value))\n-    if colon_count < 1:\n+    if colon_count < 2:\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n     return _username_regex().match(username) and all(\n"
+  },
+  {
+   "id": "url:84.0",
+   "line": 84,
+   "old": "username, password = value.rsplit(\":\", 1)",
+   "new": "username, password = value.rsplit(\"XX:XX\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.1
+  },
+  {
+   "id": "url:84.1",
+   "line": 84,
+   "old": "username, password = value.rsplit(\":\", 1)",
+   "new": "username, password = value.rsplit(\":\", 2)",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.94,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -81,7 +81,7 @@\n         return _username_regex().match(unquote(value))\n     if colon_count < 1:\n         return _username_regex().match(value)\n-    username, password = value.rsplit(\":\", 1)\n+    username, password = value.rsplit(\":\", 2)\n     return _username_regex().match(username) and all(\n         char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")\n     )\n"
+  },
+  {
+   "id": "url:84.2",
+   "line": 84,
+   "old": "username, password = value.rsplit(\":\", 1)",
+   "new": "username, password = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.34
+  },
+  {
+   "id": "url:86.0",
+   "line": 86,
+   "old": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")",
+   "new": "char_to_avoid  in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.04
+  },
+  {
+   "id": "url:86.1",
+   "line": 86,
+   "old": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")",
+   "new": "char_to_avoid not in password for char_to_avoid in (\"XX/XX\", \"?\", \"#\", \"@\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.36,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -83,7 +83,7 @@\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n     return _username_regex().match(username) and all(\n-        char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")\n+        char_to_avoid not in password for char_to_avoid in (\"XX/XX\", \"?\", \"#\", \"@\")\n     )\n \n \n"
+  },
+  {
+   "id": "url:86.2",
+   "line": 86,
+   "old": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")",
+   "new": "char_to_avoid not in password for char_to_avoid in (\"/\", \"XX?XX\", \"#\", \"@\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.54,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -83,7 +83,7 @@\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n     return _username_regex().match(username) and all(\n-        char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")\n+        char_to_avoid not in password for char_to_avoid in (\"/\", \"XX?XX\", \"#\", \"@\")\n     )\n \n \n"
+  },
+  {
+   "id": "url:86.3",
+   "line": 86,
+   "old": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")",
+   "new": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"XX#XX\", \"@\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.42,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -83,7 +83,7 @@\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n     return _username_regex().match(username) and all(\n-        char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")\n+        char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"XX#XX\", \"@\")\n     )\n \n \n"
+  },
+  {
+   "id": "url:86.4",
+   "line": 86,
+   "old": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")",
+   "new": "char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"XX@XX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.67,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -83,7 +83,7 @@\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n     return _username_regex().match(username) and all(\n-        char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")\n+        char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"XX@XX\")\n     )\n \n \n"
+  },
+  {
+   "id": "url:87.0",
+   "line": 87,
+   "old": "return _username_regex().match(username) and all(",
+   "new": "return _username_regex().match(username) or all(",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.69,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -82,7 +82,7 @@\n     if colon_count < 1:\n         return _username_regex().match(value)\n     username, password = value.rsplit(\":\", 1)\n-    return _username_regex().match(username) and all(\n+    return _username_regex().match(username) or all(\n         char_to_avoid not in password for char_to_avoid in (\"/\", \"?\", \"#\", \"@\")\n     )\n \n"
+  },
+  {
+   "id": "url:102.0",
+   "line": 102,
+   "old": "if not value or value.count(\"@\") > 1:",
+   "new": "if  value or value.count(\"@\") > 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.85
+  },
+  {
+   "id": "url:102.1",
+   "line": 102,
+   "old": "if not value or value.count(\"@\") > 1:",
+   "new": "if not value or value.count(\"XX@XX\") > 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.62,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -99,7 +99,7 @@\n     rfc_2782: bool,\n ):\n     \"\"\"Validate netloc.\"\"\"\n-    if not value or value.count(\"@\") > 1:\n+    if not value or value.count(\"XX@XX\") > 1:\n         return False\n     if value.count(\"@\") < 1:\n         return hostname(\n"
+  },
+  {
+   "id": "url:102.2",
+   "line": 102,
+   "old": "if not value or value.count(\"@\") > 1:",
+   "new": "if not value or value.count(\"@\") >= 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.01
+  },
+  {
+   "id": "url:102.3",
+   "line": 102,
+   "old": "if not value or value.count(\"@\") > 1:",
+   "new": "if not value or value.count(\"@\") > 2:",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.51,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -99,7 +99,7 @@\n     rfc_2782: bool,\n ):\n     \"\"\"Validate netloc.\"\"\"\n-    if not value or value.count(\"@\") > 1:\n+    if not value or value.count(\"@\") > 2:\n         return False\n     if value.count(\"@\") < 1:\n         return hostname(\n"
+  },
+  {
+   "id": "url:102.4",
+   "line": 102,
+   "old": "if not value or value.count(\"@\") > 1:",
+   "new": "if not value and value.count(\"@\") > 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 13.37,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -99,7 +99,7 @@\n     rfc_2782: bool,\n ):\n     \"\"\"Validate netloc.\"\"\"\n-    if not value or value.count(\"@\") > 1:\n+    if not value and value.count(\"@\") > 1:\n         return False\n     if value.count(\"@\") < 1:\n         return hostname(\n"
+  },
+  {
+   "id": "url:103.0",
+   "line": 103,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 13.42
+  },
+  {
+   "id": "url:104.0",
+   "line": 104,
+   "old": "if value.count(\"@\") < 1:",
+   "new": "if value.count(\"XX@XX\") < 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 12.95
+  },
+  {
+   "id": "url:104.1",
+   "line": 104,
+   "old": "if value.count(\"@\") < 1:",
+   "new": "if value.count(\"@\") <= 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 12.49
+  },
+  {
+   "id": "url:104.2",
+   "line": 104,
+   "old": "if value.count(\"@\") < 1:",
+   "new": "if value.count(\"@\") < 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 13.0
+  },
+  {
+   "id": "url:108.0",
+   "line": 108,
+   "old": "if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"]:\" in value",
+   "new": "if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"XX]:XX\" in value",
+   "status": "killed",
+   "how": "test",
+   "seconds": 13.56
+  },
+  {
+   "id": "url:108.1",
+   "line": 108,
+   "old": "if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"]:\" in value",
+   "new": "if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"]:\" not in value",
+   "status": "killed",
+   "how": "test",
+   "seconds": 13.8
+  },
+  {
+   "id": "url:108.2",
+   "line": 108,
+   "old": "if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"]:\" in value",
+   "new": "if _confirm_ipv6_skip(value, skip_ipv6_addr) and \"]:\" in value",
+   "status": "killed",
+   "how": "test",
+   "seconds": 13.92
+  },
+  {
+   "id": "url:109.0",
+   "line": 109,
+   "old": "else value.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else value.lstrip(\"XX[XX\").replace(\"]\", \"\", 1)",
+   "status": "survived",
+   "how": "",
+   "seconds": 13.54,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -106,7 +106,7 @@\n             (\n                 value\n                 if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"]:\" in value\n-                else value.lstrip(\"[\").replace(\"]\", \"\", 1)\n+                else value.lstrip(\"XX[XX\").replace(\"]\", \"\", 1)\n             ),\n             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),\n             skip_ipv4_addr=skip_ipv4_addr,\n"
+  },
+  {
+   "id": "url:109.1",
+   "line": 109,
+   "old": "else value.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else value.lstrip(\"[\").replace(\"XX]XX\", \"\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 13.47
+  },
+  {
+   "id": "url:109.2",
+   "line": 109,
+   "old": "else value.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else value.lstrip(\"[\").replace(\"]\", \"XXXX\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 12.74
+  },
+  {
+   "id": "url:109.3",
+   "line": 109,
+   "old": "else value.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else value.lstrip(\"[\").replace(\"]\", \"\", 2)",
+   "status": "survived",
+   "how": "",
+   "seconds": 12.88,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -106,7 +106,7 @@\n             (\n                 value\n                 if _confirm_ipv6_skip(value, skip_ipv6_addr) or \"]:\" in value\n-                else value.lstrip(\"[\").replace(\"]\", \"\", 1)\n+                else value.lstrip(\"[\").replace(\"]\", \"\", 2)\n             ),\n             skip_ipv6_addr=_confirm_ipv6_skip(value, skip_ipv6_addr),\n             skip_ipv4_addr=skip_ipv4_addr,\n"
+  },
+  {
+   "id": "url:120.0",
+   "line": 120,
+   "old": "basic_auth, host = value.rsplit(\"@\", 1)",
+   "new": "basic_auth, host = value.rsplit(\"XX@XX\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 12.72
+  },
+  {
+   "id": "url:120.1",
+   "line": 120,
+   "old": "basic_auth, host = value.rsplit(\"@\", 1)",
+   "new": "basic_auth, host = value.rsplit(\"@\", 2)",
+   "status": "survived",
+   "how": "",
+   "seconds": 13.29,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -117,7 +117,7 @@\n             rfc_1034=rfc_1034,\n             rfc_2782=rfc_2782,\n         )\n-    basic_auth, host = value.rsplit(\"@\", 1)\n+    basic_auth, host = value.rsplit(\"@\", 2)\n     return hostname(\n         (\n             host\n"
+  },
+  {
+   "id": "url:120.2",
+   "line": 120,
+   "old": "basic_auth, host = value.rsplit(\"@\", 1)",
+   "new": "basic_auth, host = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 12.33
+  },
+  {
+   "id": "url:124.0",
+   "line": 124,
+   "old": "if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value",
+   "new": "if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"XX]:XX\" in value",
+   "status": "survived",
+   "how": "",
+   "seconds": 14.01,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -121,7 +121,7 @@\n     return hostname(\n         (\n             host\n-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n+            if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"XX]:XX\" in value\n             else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n"
+  },
+  {
+   "id": "url:124.1",
+   "line": 124,
+   "old": "if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value",
+   "new": "if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" not in value",
+   "status": "survived",
+   "how": "",
+   "seconds": 13.91,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -121,7 +121,7 @@\n     return hostname(\n         (\n             host\n-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n+            if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" not in value\n             else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n"
+  },
+  {
+   "id": "url:124.2",
+   "line": 124,
+   "old": "if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value",
+   "new": "if _confirm_ipv6_skip(host, skip_ipv6_addr) and \"]:\" in value",
+   "status": "survived",
+   "how": "",
+   "seconds": 12.96,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -121,7 +121,7 @@\n     return hostname(\n         (\n             host\n-            if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n+            if _confirm_ipv6_skip(host, skip_ipv6_addr) and \"]:\" in value\n             else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n"
+  },
+  {
+   "id": "url:125.0",
+   "line": 125,
+   "old": "else host.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else host.lstrip(\"XX[XX\").replace(\"]\", \"\", 1)",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.55,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -122,7 +122,7 @@\n         (\n             host\n             if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n-            else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n+            else host.lstrip(\"XX[XX\").replace(\"]\", \"\", 1)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n         skip_ipv4_addr=skip_ipv4_addr,\n"
+  },
+  {
+   "id": "url:125.1",
+   "line": 125,
+   "old": "else host.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else host.lstrip(\"[\").replace(\"XX]XX\", \"\", 1)",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.15,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -122,7 +122,7 @@\n         (\n             host\n             if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n-            else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n+            else host.lstrip(\"[\").replace(\"XX]XX\", \"\", 1)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n         skip_ipv4_addr=skip_ipv4_addr,\n"
+  },
+  {
+   "id": "url:125.2",
+   "line": 125,
+   "old": "else host.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else host.lstrip(\"[\").replace(\"]\", \"XXXX\", 1)",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.65,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -122,7 +122,7 @@\n         (\n             host\n             if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n-            else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n+            else host.lstrip(\"[\").replace(\"]\", \"XXXX\", 1)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n         skip_ipv4_addr=skip_ipv4_addr,\n"
+  },
+  {
+   "id": "url:125.3",
+   "line": 125,
+   "old": "else host.lstrip(\"[\").replace(\"]\", \"\", 1)",
+   "new": "else host.lstrip(\"[\").replace(\"]\", \"\", 2)",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.98,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -122,7 +122,7 @@\n         (\n             host\n             if _confirm_ipv6_skip(host, skip_ipv6_addr) or \"]:\" in value\n-            else host.lstrip(\"[\").replace(\"]\", \"\", 1)\n+            else host.lstrip(\"[\").replace(\"]\", \"\", 2)\n         ),\n         skip_ipv6_addr=_confirm_ipv6_skip(host, skip_ipv6_addr),\n         skip_ipv4_addr=skip_ipv4_addr,\n"
+  },
+  {
+   "id": "url:135.0",
+   "line": 135,
+   "old": ") and _validate_auth_segment(basic_auth)",
+   "new": ") or _validate_auth_segment(basic_auth)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 11.29
+  },
+  {
+   "id": "url:140.0",
+   "line": 140,
+   "old": "optional_segments = True",
+   "new": "optional_segments = False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.85
+  },
+  {
+   "id": "url:140.1",
+   "line": 140,
+   "old": "optional_segments = True",
+   "new": "optional_segments = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.96
+  },
+  {
+   "id": "url:142.0",
+   "line": 142,
+   "old": "optional_segments &= bool(_path_regex().match(path))",
+   "new": "optional_segments = bool(_path_regex().match(path))",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.08,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -139,7 +139,7 @@\n     \"\"\"Validate path query and fragments.\"\"\"\n     optional_segments = True\n     if path:\n-        optional_segments &= bool(_path_regex().match(path))\n+        optional_segments = bool(_path_regex().match(path))\n     try:\n         if (\n             query\n"
+  },
+  {
+   "id": "url:142.1",
+   "line": 142,
+   "old": "optional_segments &= bool(_path_regex().match(path))",
+   "new": "optional_segments |= bool(_path_regex().match(path))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.95
+  },
+  {
+   "id": "url:147.0",
+   "line": 147,
+   "old": "and parse_qs(query, strict_parsing=strict_query, separator=\"&\")",
+   "new": "and parse_qs(query, strict_parsing=strict_query, separator=\"XX&XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 11.45
+  },
+  {
+   "id": "url:148.0",
+   "line": 148,
+   "old": "and parse_qs(query, strict_parsing=strict_query, separator=\";\")",
+   "new": "and parse_qs(query, strict_parsing=strict_query, separator=\"XX;XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.87
+  },
+  {
+   "id": "url:148.1",
+   "line": 148,
+   "old": "query\n# ref: https://github.com/python/cpython/issues/117109\nand parse_qs(query, strict_parsing=strict_query, separator=\"&\")",
+   "new": "query or parse_qs(query, strict_parsing=strict_query, separator=\"&\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.22
+  },
+  {
+   "id": "url:150.0",
+   "line": 150,
+   "old": "optional_segments &= True",
+   "new": "optional_segments = True",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.35,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -147,7 +147,7 @@\n             and parse_qs(query, strict_parsing=strict_query, separator=\"&\")\n             and parse_qs(query, strict_parsing=strict_query, separator=\";\")\n         ):\n-            optional_segments &= True\n+            optional_segments = True\n     except TypeError:\n         # for Python < v3.9.2 (official v3.10)\n         if query and parse_qs(query, strict_parsing=strict_query):\n"
+  },
+  {
+   "id": "url:150.1",
+   "line": 150,
+   "old": "optional_segments &= True",
+   "new": "optional_segments |= True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.91,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -147,7 +147,7 @@\n             and parse_qs(query, strict_parsing=strict_query, separator=\"&\")\n             and parse_qs(query, strict_parsing=strict_query, separator=\";\")\n         ):\n-            optional_segments &= True\n+            optional_segments |= True\n     except TypeError:\n         # for Python < v3.9.2 (official v3.10)\n         if query and parse_qs(query, strict_parsing=strict_query):\n"
+  },
+  {
+   "id": "url:150.2",
+   "line": 150,
+   "old": "optional_segments &= True",
+   "new": "optional_segments &= False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.02
+  },
+  {
+   "id": "url:153.0",
+   "line": 153,
+   "old": "if query and parse_qs(query, strict_parsing=strict_query):",
+   "new": "if query or parse_qs(query, strict_parsing=strict_query):",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.87,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -150,7 +150,7 @@\n             optional_segments &= True\n     except TypeError:\n         # for Python < v3.9.2 (official v3.10)\n-        if query and parse_qs(query, strict_parsing=strict_query):\n+        if query or parse_qs(query, strict_parsing=strict_query):\n             optional_segments &= True\n     if fragment:\n         # See RFC3986 Section 3.5 Fragment for allowed characters\n"
+  },
+  {
+   "id": "url:154.0",
+   "line": 154,
+   "old": "optional_segments &= True",
+   "new": "optional_segments = True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.29,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -151,7 +151,7 @@\n     except TypeError:\n         # for Python < v3.9.2 (official v3.10)\n         if query and parse_qs(query, strict_parsing=strict_query):\n-            optional_segments &= True\n+            optional_segments = True\n     if fragment:\n         # See RFC3986 Section 3.5 Fragment for allowed characters\n         # Adding \"#\", see https://github.com/python-validators/validators/issues/403\n"
+  },
+  {
+   "id": "url:154.1",
+   "line": 154,
+   "old": "optional_segments &= True",
+   "new": "optional_segments |= True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.18,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -151,7 +151,7 @@\n     except TypeError:\n         # for Python < v3.9.2 (official v3.10)\n         if query and parse_qs(query, strict_parsing=strict_query):\n-            optional_segments &= True\n+            optional_segments |= True\n     if fragment:\n         # See RFC3986 Section 3.5 Fragment for allowed characters\n         # Adding \"#\", see https://github.com/python-validators/validators/issues/403\n"
+  },
+  {
+   "id": "url:154.2",
+   "line": 154,
+   "old": "optional_segments &= True",
+   "new": "optional_segments &= False",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.1,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -151,7 +151,7 @@\n     except TypeError:\n         # for Python < v3.9.2 (official v3.10)\n         if query and parse_qs(query, strict_parsing=strict_query):\n-            optional_segments &= True\n+            optional_segments &= False\n     if fragment:\n         # See RFC3986 Section 3.5 Fragment for allowed characters\n         # Adding \"#\", see https://github.com/python-validators/validators/issues/403\n"
+  },
+  {
+   "id": "url:158.0",
+   "line": 158,
+   "old": "optional_segments &= bool(",
+   "new": "optional_segments = bool(",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.38,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -155,7 +155,7 @@\n     if fragment:\n         # See RFC3986 Section 3.5 Fragment for allowed characters\n         # Adding \"#\", see https://github.com/python-validators/validators/issues/403\n-        optional_segments &= bool(\n+        optional_segments = bool(\n             re.fullmatch(r\"[0-9a-z?/:@\\-._~%!$&'()*+,;=#]*\", fragment, re.IGNORECASE)\n         )\n     return optional_segments\n"
+  },
+  {
+   "id": "url:158.1",
+   "line": 158,
+   "old": "optional_segments &= bool(",
+   "new": "optional_segments |= bool(",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.65,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -155,7 +155,7 @@\n     if fragment:\n         # See RFC3986 Section 3.5 Fragment for allowed characters\n         # Adding \"#\", see https://github.com/python-validators/validators/issues/403\n-        optional_segments &= bool(\n+        optional_segments |= bool(\n             re.fullmatch(r\"[0-9a-z?/:@\\-._~%!$&'()*+,;=#]*\", fragment, re.IGNORECASE)\n         )\n     return optional_segments\n"
+  },
+  {
+   "id": "url:159.0",
+   "line": 159,
+   "old": "re.fullmatch(r\"[0-9a-z?/:@\\-._~%!$&'()*+,;=#]*\", fragment, re.IGNORECASE)",
+   "new": "re.fullmatch(r\"XX[0-9a-z?/:@\\-._~%!$&'()*+,;=#]*XX\", fragment, re.IGNORECASE)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.33
+  },
+  {
+   "id": "url:164.0",
+   "line": 164,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.93
+  },
+  {
+   "id": "url:167.0",
+   "line": 167,
+   "old": "/,",
+   "new": "*,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.76
+  },
+  {
+   "id": "url:169.0",
+   "line": 169,
+   "old": "skip_ipv6_addr: bool = False,",
+   "new": "skip_ipv6_addr: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 11.12
+  },
+  {
+   "id": "url:170.0",
+   "line": 170,
+   "old": "skip_ipv4_addr: bool = False,",
+   "new": "skip_ipv4_addr: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.01
+  },
+  {
+   "id": "url:171.0",
+   "line": 171,
+   "old": "may_have_port: bool = True,",
+   "new": "may_have_port: bool = False,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.55
+  },
+  {
+   "id": "url:172.0",
+   "line": 172,
+   "old": "simple_host: bool = False,",
+   "new": "simple_host: bool = True,",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.3,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -169,7 +169,7 @@\n     skip_ipv6_addr: bool = False,\n     skip_ipv4_addr: bool = False,\n     may_have_port: bool = True,\n-    simple_host: bool = False,\n+    simple_host: bool = True,\n     strict_query: bool = True,\n     consider_tld: bool = False,\n     private: Optional[bool] = None,  # only for ip-addresses\n"
+  },
+  {
+   "id": "url:173.0",
+   "line": 173,
+   "old": "strict_query: bool = True,",
+   "new": "strict_query: bool = False,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.22
+  },
+  {
+   "id": "url:174.0",
+   "line": 174,
+   "old": "consider_tld: bool = False,",
+   "new": "consider_tld: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.86
+  },
+  {
+   "id": "url:176.0",
+   "line": 176,
+   "old": "rfc_1034: bool = False,",
+   "new": "rfc_1034: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 11.13
+  },
+  {
+   "id": "url:177.0",
+   "line": 177,
+   "old": "rfc_2782: bool = False,",
+   "new": "rfc_2782: bool = True,",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.39,
+   "diff": "--- a/src/validators/url.py\n+++ b/src/validators/url.py\n@@ -174,7 +174,7 @@\n     consider_tld: bool = False,\n     private: Optional[bool] = None,  # only for ip-addresses\n     rfc_1034: bool = False,\n-    rfc_2782: bool = False,\n+    rfc_2782: bool = True,\n     validate_scheme: Callable[[str], bool] = _validate_scheme,\n ):\n     r\"\"\"Return whether or not given value is a valid URL.\n"
+  },
+  {
+   "id": "url:234.0",
+   "line": 234,
+   "old": "if not value or re.search(r\"[\\s\\x00-\\x1f\\x7f]\", value):",
+   "new": "if  value or re.search(r\"[\\s\\x00-\\x1f\\x7f]\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.99
+  },
+  {
+   "id": "url:234.1",
+   "line": 234,
+   "old": "if not value or re.search(r\"[\\s\\x00-\\x1f\\x7f]\", value):",
+   "new": "if not value or re.search(r\"XX[\\s\\x00-\\x1f\\x7f]XX\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.65
+  },
+  {
+   "id": "url:234.2",
+   "line": 234,
+   "old": "if not value or re.search(r\"[\\s\\x00-\\x1f\\x7f]\", value):",
+   "new": "if not value and re.search(r\"[\\s\\x00-\\x1f\\x7f]\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.34
+  },
+  {
+   "id": "url:237.0",
+   "line": 237,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.23
+  },
+  {
+   "id": "url:240.0",
+   "line": 240,
+   "old": "scheme, netloc, path, query, fragment = urlsplit(value)",
+   "new": "scheme, netloc, path, query, fragment = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.54
+  },
+  {
+   "id": "url:242.0",
+   "line": 242,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.52
+  },
+  {
+   "id": "url:246.0",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = scheme != \"file\" and netloc in (\"\", \"localhost\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.26
+  },
+  {
+   "id": "url:246.1",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = scheme == \"XXfileXX\" and netloc in (\"\", \"localhost\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.89
+  },
+  {
+   "id": "url:246.2",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = scheme == \"file\" and netloc not in (\"\", \"localhost\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.28
+  },
+  {
+   "id": "url:246.3",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = scheme == \"file\" and netloc in (\"XXXX\", \"localhost\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.39
+  },
+  {
+   "id": "url:246.4",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = scheme == \"file\" and netloc in (\"\", \"XXlocalhostXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.61
+  },
+  {
+   "id": "url:246.5",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = scheme == \"file\" or netloc in (\"\", \"localhost\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.39
+  },
+  {
+   "id": "url:246.6",
+   "line": 246,
+   "old": "is_local_file = scheme == \"file\" and netloc in (\"\", \"localhost\")",
+   "new": "is_local_file = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.73
+  },
+  {
+   "id": "url:262.0",
+   "line": 262,
+   "old": "is_local_file\nor _validate_netloc(",
+   "new": "is_local_file and _validate_netloc(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.49
+  },
+  {
+   "id": "url:264.0",
+   "line": 264,
+   "old": "validate_scheme(scheme)\nand (",
+   "new": "validate_scheme(scheme) or (",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.26
+  }
+ ]
+}

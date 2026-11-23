@@ -1,0 +1,46 @@
+{
+ "module": "i18n/ind",
+ "total": 4,
+ "killed": 4,
+ "survived": 0,
+ "timeouts": 0,
+ "score": 1.0,
+ "mutants": [
+  {
+   "id": "i18n/ind:10.0",
+   "line": 10,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.26
+  },
+  {
+   "id": "i18n/ind:27.0",
+   "line": 27,
+   "old": "return re.fullmatch(r\"^[2-9]{1}\\d{3}\\s\\d{4}\\s\\d{4}$\", value, re.ASCII)",
+   "new": "return re.fullmatch(r\"XX^[2-9]{1}\\d{3}\\s\\d{4}\\s\\d{4}$XX\", value, re.ASCII)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  },
+  {
+   "id": "i18n/ind:30.0",
+   "line": 30,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.05
+  },
+  {
+   "id": "i18n/ind:47.0",
+   "line": 47,
+   "old": "return re.fullmatch(r\"[A-Z]{5}\\d{4}[A-Z]{1}\", value, re.ASCII)",
+   "new": "return re.fullmatch(r\"XX[A-Z]{5}\\d{4}[A-Z]{1}XX\", value, re.ASCII)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.56
+  }
+ ]
+}

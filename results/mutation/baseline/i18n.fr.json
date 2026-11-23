@@ -1,0 +1,657 @@
+{
+ "module": "i18n/fr",
+ "total": 71,
+ "killed": 63,
+ "survived": 8,
+ "timeouts": 0,
+ "score": 0.8873,
+ "mutants": [
+  {
+   "id": "i18n/fr:12.0",
+   "line": 12,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.94,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -8,8 +8,6 @@\n # local\n from validators.utils import validator\n \n-\n-@lru_cache\n def _ssn_pattern():\n     \"\"\"SSN Pattern.\"\"\"\n     return re.compile(\n"
+  },
+  {
+   "id": "i18n/fr:16.0",
+   "line": 16,
+   "old": "r\"^([12])\"  # gender (1=M, 2=F)",
+   "new": "r\"XX^([12])XX\"  # gender (1=M, 2=F)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.3
+  },
+  {
+   "id": "i18n/fr:17.0",
+   "line": 17,
+   "old": "r\"\\s(\\d{2})\"  # year of birth",
+   "new": "r\"XX\\s(\\d{2})XX\"  # year of birth",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.46
+  },
+  {
+   "id": "i18n/fr:18.0",
+   "line": 18,
+   "old": "r\"\\s(0[1-9]|1[0-2])\"  # month of birth",
+   "new": "r\"XX\\s(0[1-9]|1[0-2])XX\"  # month of birth",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.02
+  },
+  {
+   "id": "i18n/fr:19.0",
+   "line": 19,
+   "old": "r\"\\s(\\d{2,3}|2[AB])\"  # department of birth",
+   "new": "r\"XX\\s(\\d{2,3}|2[AB])XX\"  # department of birth",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "i18n/fr:20.0",
+   "line": 20,
+   "old": "r\"\\s(\\d{2,3})\"  # town of birth",
+   "new": "r\"XX\\s(\\d{2,3})XX\"  # town of birth",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.01
+  },
+  {
+   "id": "i18n/fr:21.0",
+   "line": 21,
+   "old": "r\"\\s(\\d{3})\"  # registration number",
+   "new": "r\"XX\\s(\\d{3})XX\"  # registration number",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.94
+  },
+  {
+   "id": "i18n/fr:22.0",
+   "line": 22,
+   "old": "r\"(?:\\s(\\d{2}))?$\",  # control key (may or may not be provided)",
+   "new": "r\"XX(?:\\s(\\d{2}))?$XX\",  # control key (may or may not be provided)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.72
+  },
+  {
+   "id": "i18n/fr:23.0",
+   "line": 23,
+   "old": "re.VERBOSE | re.ASCII,",
+   "new": "re.VERBOSE & re.ASCII,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.91
+  },
+  {
+   "id": "i18n/fr:27.0",
+   "line": 27,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.8
+  },
+  {
+   "id": "i18n/fr:55.0",
+   "line": 55,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.69
+  },
+  {
+   "id": "i18n/fr:56.0",
+   "line": 56,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.06
+  },
+  {
+   "id": "i18n/fr:58.0",
+   "line": 58,
+   "old": "if value in (\"2A\", \"2B\"):  # Corsica",
+   "new": "if value not in (\"2A\", \"2B\"):  # Corsica",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.43
+  },
+  {
+   "id": "i18n/fr:58.1",
+   "line": 58,
+   "old": "if value in (\"2A\", \"2B\"):  # Corsica",
+   "new": "if value in (\"XX2AXX\", \"2B\"):  # Corsica",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.72
+  },
+  {
+   "id": "i18n/fr:58.2",
+   "line": 58,
+   "old": "if value in (\"2A\", \"2B\"):  # Corsica",
+   "new": "if value in (\"2A\", \"XX2BXX\"):  # Corsica",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.12
+  },
+  {
+   "id": "i18n/fr:59.0",
+   "line": 59,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.93
+  },
+  {
+   "id": "i18n/fr:61.0",
+   "line": 61,
+   "old": "value = int(value)",
+   "new": "value = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.78
+  },
+  {
+   "id": "i18n/fr:63.0",
+   "line": 63,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.6
+  },
+  {
+   "id": "i18n/fr:64.0",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 2 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.21
+  },
+  {
+   "id": "i18n/fr:64.1",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 < value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.56
+  },
+  {
+   "id": "i18n/fr:64.2",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value < 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.22,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -61,7 +61,7 @@\n             value = int(value)\n         except ValueError:\n             return False\n-    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n+    return 1 <= value < 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fr:64.3",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 20 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.95
+  },
+  {
+   "id": "i18n/fr:64.4",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 22 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.0,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -61,7 +61,7 @@\n             value = int(value)\n         except ValueError:\n             return False\n-    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n+    return 1 <= value <= 19 or 22 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fr:64.5",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 < value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.89,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -61,7 +61,7 @@\n             value = int(value)\n         except ValueError:\n             return False\n-    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n+    return 1 <= value <= 19 or 21 < value <= 95 or 971 <= value <= 976  # Overseas departments\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fr:64.6",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 <= value < 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.16
+  },
+  {
+   "id": "i18n/fr:64.7",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 <= value <= 96 or 971 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.47
+  },
+  {
+   "id": "i18n/fr:64.8",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 <= value <= 95 or 972 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.56
+  },
+  {
+   "id": "i18n/fr:64.9",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 < value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.47
+  },
+  {
+   "id": "i18n/fr:64.10",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value < 976  # Overseas departments",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.72,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -61,7 +61,7 @@\n             value = int(value)\n         except ValueError:\n             return False\n-    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n+    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value < 976  # Overseas departments\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fr:64.11",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 977  # Overseas departments",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.82,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -61,7 +61,7 @@\n             value = int(value)\n         except ValueError:\n             return False\n-    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments\n+    return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 977  # Overseas departments\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fr:64.12",
+   "line": 64,
+   "old": "return 1 <= value <= 19 or 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "new": "return 1 <= value <= 19 and 21 <= value <= 95 or 971 <= value <= 976  # Overseas departments",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.04
+  },
+  {
+   "id": "i18n/fr:67.0",
+   "line": 67,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.45
+  },
+  {
+   "id": "i18n/fr:94.0",
+   "line": 94,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.51
+  },
+  {
+   "id": "i18n/fr:95.0",
+   "line": 95,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.46
+  },
+  {
+   "id": "i18n/fr:96.0",
+   "line": 96,
+   "old": "matched = re.fullmatch(_ssn_pattern(), value)",
+   "new": "matched = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.84
+  },
+  {
+   "id": "i18n/fr:97.0",
+   "line": 97,
+   "old": "if not matched:",
+   "new": "if  matched:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.57
+  },
+  {
+   "id": "i18n/fr:98.0",
+   "line": 98,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.9
+  },
+  {
+   "id": "i18n/fr:99.0",
+   "line": 99,
+   "old": "groups = list(matched.groups())",
+   "new": "groups = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.09
+  },
+  {
+   "id": "i18n/fr:100.0",
+   "line": 100,
+   "old": "control_key = groups[-1]",
+   "new": "control_key = groups[+1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.75
+  },
+  {
+   "id": "i18n/fr:100.1",
+   "line": 100,
+   "old": "control_key = groups[-1]",
+   "new": "control_key = groups[-2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.47
+  },
+  {
+   "id": "i18n/fr:100.2",
+   "line": 100,
+   "old": "control_key = groups[-1]",
+   "new": "control_key = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.43
+  },
+  {
+   "id": "i18n/fr:101.0",
+   "line": 101,
+   "old": "department = groups[3]",
+   "new": "department = groups[4]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.46
+  },
+  {
+   "id": "i18n/fr:101.1",
+   "line": 101,
+   "old": "department = groups[3]",
+   "new": "department = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.65
+  },
+  {
+   "id": "i18n/fr:102.0",
+   "line": 102,
+   "old": "if department != \"99\" and not fr_department(department):",
+   "new": "if department == \"99\" and not fr_department(department):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.06
+  },
+  {
+   "id": "i18n/fr:102.1",
+   "line": 102,
+   "old": "if department != \"99\" and not fr_department(department):",
+   "new": "if department != \"XX99XX\" and not fr_department(department):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.83,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -99,7 +99,7 @@\n     groups = list(matched.groups())\n     control_key = groups[-1]\n     department = groups[3]\n-    if department != \"99\" and not fr_department(department):\n+    if department != \"XX99XX\" and not fr_department(department):\n         # 99 stands for foreign born people\n         return False\n     if control_key is None:\n"
+  },
+  {
+   "id": "i18n/fr:102.2",
+   "line": 102,
+   "old": "if department != \"99\" and not fr_department(department):",
+   "new": "if department != \"99\" and  fr_department(department):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.24
+  },
+  {
+   "id": "i18n/fr:102.3",
+   "line": 102,
+   "old": "if department != \"99\" and not fr_department(department):",
+   "new": "if department != \"99\" or not fr_department(department):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.13
+  },
+  {
+   "id": "i18n/fr:104.0",
+   "line": 104,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.74
+  },
+  {
+   "id": "i18n/fr:105.0",
+   "line": 105,
+   "old": "if control_key is None:",
+   "new": "if control_key is not None:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.16
+  },
+  {
+   "id": "i18n/fr:107.0",
+   "line": 107,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.18
+  },
+  {
+   "id": "i18n/fr:108.0",
+   "line": 108,
+   "old": "if len(department) == len(groups[4]):",
+   "new": "if len(department) != len(groups[4]):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.16
+  },
+  {
+   "id": "i18n/fr:108.1",
+   "line": 108,
+   "old": "if len(department) == len(groups[4]):",
+   "new": "if len(department) == len(groups[5]):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.54
+  },
+  {
+   "id": "i18n/fr:112.0",
+   "line": 112,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.12,
+   "diff": "--- a/src/validators/i18n/fr.py\n+++ b/src/validators/i18n/fr.py\n@@ -109,7 +109,7 @@\n         # if the department number is 3 digits long (overseas departments),\n         # the town number must be 2 digits long\n         # and vice versa\n-        return False\n+        return True\n     if department in (\"2A\", \"2B\"):\n         # Corsica's department numbers are not in the same range as the others\n         # thus 2A and 2B are replaced by 19 and 18 respectively to compute the control key\n"
+  },
+  {
+   "id": "i18n/fr:113.0",
+   "line": 113,
+   "old": "if department in (\"2A\", \"2B\"):",
+   "new": "if department not in (\"2A\", \"2B\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.2
+  },
+  {
+   "id": "i18n/fr:113.1",
+   "line": 113,
+   "old": "if department in (\"2A\", \"2B\"):",
+   "new": "if department in (\"XX2AXX\", \"2B\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.96
+  },
+  {
+   "id": "i18n/fr:113.2",
+   "line": 113,
+   "old": "if department in (\"2A\", \"2B\"):",
+   "new": "if department in (\"2A\", \"XX2BXX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.97
+  },
+  {
+   "id": "i18n/fr:116.0",
+   "line": 116,
+   "old": "groups[3] = \"19\" if department == \"2A\" else \"18\"",
+   "new": "groups[4] = \"19\" if department == \"2A\" else \"18\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.63
+  },
+  {
+   "id": "i18n/fr:116.1",
+   "line": 116,
+   "old": "groups[3] = \"19\" if department == \"2A\" else \"18\"",
+   "new": "groups[3] = \"XX19XX\" if department == \"2A\" else \"18\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.4
+  },
+  {
+   "id": "i18n/fr:116.2",
+   "line": 116,
+   "old": "groups[3] = \"19\" if department == \"2A\" else \"18\"",
+   "new": "groups[3] = \"19\" if department != \"2A\" else \"18\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.43
+  },
+  {
+   "id": "i18n/fr:116.3",
+   "line": 116,
+   "old": "groups[3] = \"19\" if department == \"2A\" else \"18\"",
+   "new": "groups[3] = \"19\" if department == \"XX2AXX\" else \"18\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.39
+  },
+  {
+   "id": "i18n/fr:116.4",
+   "line": 116,
+   "old": "groups[3] = \"19\" if department == \"2A\" else \"18\"",
+   "new": "groups[3] = \"19\" if department == \"2A\" else \"XX18XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.81
+  },
+  {
+   "id": "i18n/fr:116.5",
+   "line": 116,
+   "old": "groups[3] = \"19\" if department == \"2A\" else \"18\"",
+   "new": "groups[3] = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.68
+  },
+  {
+   "id": "i18n/fr:118.0",
+   "line": 118,
+   "old": "digits = int(\"\".join(groups[:-1]))",
+   "new": "digits = int(\"XXXX\".join(groups[:-1]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.86
+  },
+  {
+   "id": "i18n/fr:118.1",
+   "line": 118,
+   "old": "digits = int(\"\".join(groups[:-1]))",
+   "new": "digits = int(\"\".join(groups[:+1]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.09
+  },
+  {
+   "id": "i18n/fr:118.2",
+   "line": 118,
+   "old": "digits = int(\"\".join(groups[:-1]))",
+   "new": "digits = int(\"\".join(groups[:-2]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.14
+  },
+  {
+   "id": "i18n/fr:118.3",
+   "line": 118,
+   "old": "digits = int(\"\".join(groups[:-1]))",
+   "new": "digits = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.79
+  },
+  {
+   "id": "i18n/fr:119.0",
+   "line": 119,
+   "old": "return int(control_key) == (97 - (digits % 97))",
+   "new": "return int(control_key) != (97 - (digits % 97))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.85
+  },
+  {
+   "id": "i18n/fr:119.1",
+   "line": 119,
+   "old": "return int(control_key) == (97 - (digits % 97))",
+   "new": "return int(control_key) == (98 - (digits % 97))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "i18n/fr:119.2",
+   "line": 119,
+   "old": "return int(control_key) == (97 - (digits % 97))",
+   "new": "return int(control_key) == (97 + (digits % 97))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.32
+  },
+  {
+   "id": "i18n/fr:119.3",
+   "line": 119,
+   "old": "return int(control_key) == (97 - (digits % 97))",
+   "new": "return int(control_key) == (97 - (digits / 97))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.27
+  },
+  {
+   "id": "i18n/fr:119.4",
+   "line": 119,
+   "old": "return int(control_key) == (97 - (digits % 97))",
+   "new": "return int(control_key) == (97 - (digits % 98))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.0
+  }
+ ]
+}

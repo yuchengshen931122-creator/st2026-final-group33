@@ -1,0 +1,1704 @@
+{
+ "module": "finance",
+ "total": 183,
+ "killed": 136,
+ "survived": 47,
+ "timeouts": 0,
+ "score": 0.7432,
+ "mutants": [
+  {
+   "id": "finance:7.0",
+   "line": 7,
+   "old": "check, val = 0, None",
+   "new": "check, val = 1, None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.08
+  },
+  {
+   "id": "finance:7.1",
+   "line": 7,
+   "old": "check, val = 0, None",
+   "new": "check, val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.85
+  },
+  {
+   "id": "finance:9.0",
+   "line": 9,
+   "old": "for idx in range(9):",
+   "new": "for idx in range(10):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.52
+  },
+  {
+   "id": "finance:10.0",
+   "line": 10,
+   "old": "c = cusip[idx]",
+   "new": "c = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.13
+  },
+  {
+   "id": "finance:11.0",
+   "line": 11,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c > \"0\" and c <= \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.24
+  },
+  {
+   "id": "finance:11.1",
+   "line": 11,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"XX0XX\" and c <= \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.67
+  },
+  {
+   "id": "finance:11.2",
+   "line": 11,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"0\" and c < \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.79
+  },
+  {
+   "id": "finance:11.3",
+   "line": 11,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"0\" and c <= \"XX9XX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.64
+  },
+  {
+   "id": "finance:11.4",
+   "line": 11,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"0\" or c <= \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.61
+  },
+  {
+   "id": "finance:12.0",
+   "line": 12,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = ord(c) + ord(\"0\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.58
+  },
+  {
+   "id": "finance:12.1",
+   "line": 12,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = ord(c) - ord(\"XX0XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.99
+  },
+  {
+   "id": "finance:12.2",
+   "line": 12,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.96
+  },
+  {
+   "id": "finance:13.0",
+   "line": 13,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c > \"A\" and c <= \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.22,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -10,7 +10,7 @@\n         c = cusip[idx]\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c > \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n"
+  },
+  {
+   "id": "finance:13.1",
+   "line": 13,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"XXAXX\" and c <= \"Z\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.11
+  },
+  {
+   "id": "finance:13.2",
+   "line": 13,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" and c < \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.5,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -10,7 +10,7 @@\n         c = cusip[idx]\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" and c < \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n"
+  },
+  {
+   "id": "finance:13.3",
+   "line": 13,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" and c <= \"XXZXX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.71,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -10,7 +10,7 @@\n         c = cusip[idx]\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" and c <= \"XXZXX\":\n             val = 10 + ord(c) - ord(\"A\")\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n"
+  },
+  {
+   "id": "finance:13.4",
+   "line": 13,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" or c <= \"Z\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.45
+  },
+  {
+   "id": "finance:14.0",
+   "line": 14,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 11 + ord(c) - ord(\"A\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.0
+  },
+  {
+   "id": "finance:14.1",
+   "line": 14,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 10 - ord(c) - ord(\"A\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.76
+  },
+  {
+   "id": "finance:14.2",
+   "line": 14,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 10 + ord(c) + ord(\"A\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.27
+  },
+  {
+   "id": "finance:14.3",
+   "line": 14,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 10 + ord(c) - ord(\"XXAXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.34
+  },
+  {
+   "id": "finance:14.4",
+   "line": 14,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.16
+  },
+  {
+   "id": "finance:15.0",
+   "line": 15,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c > \"a\" and c <= \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.92,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -12,7 +12,7 @@\n             val = ord(c) - ord(\"0\")\n         elif c >= \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c > \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n             val = 36\n"
+  },
+  {
+   "id": "finance:15.1",
+   "line": 15,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"XXaXX\" and c <= \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.02,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -12,7 +12,7 @@\n             val = ord(c) - ord(\"0\")\n         elif c >= \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"XXaXX\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n             val = 36\n"
+  },
+  {
+   "id": "finance:15.2",
+   "line": 15,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"a\" and c < \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.97,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -12,7 +12,7 @@\n             val = ord(c) - ord(\"0\")\n         elif c >= \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"a\" and c < \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n             val = 36\n"
+  },
+  {
+   "id": "finance:15.3",
+   "line": 15,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"a\" and c <= \"XXzXX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.61
+  },
+  {
+   "id": "finance:15.4",
+   "line": 15,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"a\" or c <= \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.35,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -12,7 +12,7 @@\n             val = ord(c) - ord(\"0\")\n         elif c >= \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"a\" or c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n             val = 36\n"
+  },
+  {
+   "id": "finance:16.0",
+   "line": 16,
+   "old": "val = 10 + ord(c) - ord(\"a\")",
+   "new": "val = 11 + ord(c) - ord(\"a\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.39
+  },
+  {
+   "id": "finance:16.1",
+   "line": 16,
+   "old": "val = 10 + ord(c) - ord(\"a\")",
+   "new": "val = 10 - ord(c) - ord(\"a\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.19
+  },
+  {
+   "id": "finance:16.2",
+   "line": 16,
+   "old": "val = 10 + ord(c) - ord(\"a\")",
+   "new": "val = 10 + ord(c) + ord(\"a\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.72
+  },
+  {
+   "id": "finance:16.3",
+   "line": 16,
+   "old": "val = 10 + ord(c) - ord(\"a\")",
+   "new": "val = 10 + ord(c) - ord(\"XXaXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.21
+  },
+  {
+   "id": "finance:16.4",
+   "line": 16,
+   "old": "val = 10 + ord(c) - ord(\"a\")",
+   "new": "val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.85
+  },
+  {
+   "id": "finance:17.0",
+   "line": 17,
+   "old": "elif c == \"*\":",
+   "new": "elif c != \"*\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.52,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -14,7 +14,7 @@\n             val = 10 + ord(c) - ord(\"A\")\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n-        elif c == \"*\":\n+        elif c != \"*\":\n             val = 36\n         elif c == \"@\":\n             val = 37\n"
+  },
+  {
+   "id": "finance:17.1",
+   "line": 17,
+   "old": "elif c == \"*\":",
+   "new": "elif c == \"XX*XX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.27,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -14,7 +14,7 @@\n             val = 10 + ord(c) - ord(\"A\")\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n-        elif c == \"*\":\n+        elif c == \"XX*XX\":\n             val = 36\n         elif c == \"@\":\n             val = 37\n"
+  },
+  {
+   "id": "finance:18.0",
+   "line": 18,
+   "old": "val = 36",
+   "new": "val = 37",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.45,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -15,7 +15,7 @@\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n-            val = 36\n+            val = 37\n         elif c == \"@\":\n             val = 37\n         elif c == \"#\":\n"
+  },
+  {
+   "id": "finance:18.1",
+   "line": 18,
+   "old": "val = 36",
+   "new": "val = None",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.68,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -15,7 +15,7 @@\n         elif c >= \"a\" and c <= \"z\":\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n-            val = 36\n+            val = None\n         elif c == \"@\":\n             val = 37\n         elif c == \"#\":\n"
+  },
+  {
+   "id": "finance:19.0",
+   "line": 19,
+   "old": "elif c == \"@\":",
+   "new": "elif c != \"@\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.64,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -16,7 +16,7 @@\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n             val = 36\n-        elif c == \"@\":\n+        elif c != \"@\":\n             val = 37\n         elif c == \"#\":\n             val = 38\n"
+  },
+  {
+   "id": "finance:19.1",
+   "line": 19,
+   "old": "elif c == \"@\":",
+   "new": "elif c == \"XX@XX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.26,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -16,7 +16,7 @@\n             val = 10 + ord(c) - ord(\"a\")\n         elif c == \"*\":\n             val = 36\n-        elif c == \"@\":\n+        elif c == \"XX@XX\":\n             val = 37\n         elif c == \"#\":\n             val = 38\n"
+  },
+  {
+   "id": "finance:20.0",
+   "line": 20,
+   "old": "val = 37",
+   "new": "val = 38",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.51,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -17,7 +17,7 @@\n         elif c == \"*\":\n             val = 36\n         elif c == \"@\":\n-            val = 37\n+            val = 38\n         elif c == \"#\":\n             val = 38\n         else:\n"
+  },
+  {
+   "id": "finance:20.1",
+   "line": 20,
+   "old": "val = 37",
+   "new": "val = None",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.44,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -17,7 +17,7 @@\n         elif c == \"*\":\n             val = 36\n         elif c == \"@\":\n-            val = 37\n+            val = None\n         elif c == \"#\":\n             val = 38\n         else:\n"
+  },
+  {
+   "id": "finance:21.0",
+   "line": 21,
+   "old": "elif c == \"#\":",
+   "new": "elif c != \"#\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.19,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -18,7 +18,7 @@\n             val = 36\n         elif c == \"@\":\n             val = 37\n-        elif c == \"#\":\n+        elif c != \"#\":\n             val = 38\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:21.1",
+   "line": 21,
+   "old": "elif c == \"#\":",
+   "new": "elif c == \"XX#XX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.48,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -18,7 +18,7 @@\n             val = 36\n         elif c == \"@\":\n             val = 37\n-        elif c == \"#\":\n+        elif c == \"XX#XX\":\n             val = 38\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:22.0",
+   "line": 22,
+   "old": "val = 38",
+   "new": "val = 39",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.52,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -19,7 +19,7 @@\n         elif c == \"@\":\n             val = 37\n         elif c == \"#\":\n-            val = 38\n+            val = 39\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:22.1",
+   "line": 22,
+   "old": "val = 38",
+   "new": "val = None",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.45,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -19,7 +19,7 @@\n         elif c == \"@\":\n             val = 37\n         elif c == \"#\":\n-            val = 38\n+            val = None\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:24.0",
+   "line": 24,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.46
+  },
+  {
+   "id": "finance:26.0",
+   "line": 26,
+   "old": "if idx & 1:",
+   "new": "if idx | 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.24
+  },
+  {
+   "id": "finance:26.1",
+   "line": 26,
+   "old": "if idx & 1:",
+   "new": "if idx & 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.12
+  },
+  {
+   "id": "finance:27.0",
+   "line": 27,
+   "old": "val += val",
+   "new": "val = val",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.16
+  },
+  {
+   "id": "finance:27.1",
+   "line": 27,
+   "old": "val += val",
+   "new": "val -= val",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.05
+  },
+  {
+   "id": "finance:29.0",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = check - (val // 10) + (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.16
+  },
+  {
+   "id": "finance:29.1",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = check + (val / 10) + (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "finance:29.2",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = check + (val // 11) + (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.97
+  },
+  {
+   "id": "finance:29.3",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = check + (val // 10) - (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.25
+  },
+  {
+   "id": "finance:29.4",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = check + (val // 10) + (val / 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.2
+  },
+  {
+   "id": "finance:29.5",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = check + (val // 10) + (val % 11)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.36
+  },
+  {
+   "id": "finance:29.6",
+   "line": 29,
+   "old": "check = check + (val // 10) + (val % 10)",
+   "new": "check = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "finance:31.0",
+   "line": 31,
+   "old": "return (check % 10) == 0",
+   "new": "return (check / 10) == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "finance:31.1",
+   "line": 31,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 11) == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  },
+  {
+   "id": "finance:31.2",
+   "line": 31,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 10) != 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.64
+  },
+  {
+   "id": "finance:31.3",
+   "line": 31,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 10) == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.86
+  },
+  {
+   "id": "finance:36.0",
+   "line": 36,
+   "old": "if not value[-1].isdecimal():",
+   "new": "if  value[-1].isdecimal():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.45
+  },
+  {
+   "id": "finance:36.1",
+   "line": 36,
+   "old": "if not value[-1].isdecimal():",
+   "new": "if not value[+1].isdecimal():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.39
+  },
+  {
+   "id": "finance:36.2",
+   "line": 36,
+   "old": "if not value[-1].isdecimal():",
+   "new": "if not value[-2].isdecimal():",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.33,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -33,7 +33,7 @@\n \n def _isin_checksum(value: str):\n     # The check digit (last character) is always numeric.\n-    if not value[-1].isdecimal():\n+    if not value[-2].isdecimal():\n         return False\n \n     # Expand the code into a string of digits, mapping each letter to its\n"
+  },
+  {
+   "id": "finance:37.0",
+   "line": 37,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.08,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -34,7 +34,7 @@\n def _isin_checksum(value: str):\n     # The check digit (last character) is always numeric.\n     if not value[-1].isdecimal():\n-        return False\n+        return True\n \n     # Expand the code into a string of digits, mapping each letter to its\n     # two-digit value (A=10, ..., Z=35) and leaving digits unchanged.\n"
+  },
+  {
+   "id": "finance:41.0",
+   "line": 41,
+   "old": "digits = \"\"",
+   "new": "digits = \"XXXX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.67
+  },
+  {
+   "id": "finance:41.1",
+   "line": 41,
+   "old": "digits = \"\"",
+   "new": "digits = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.81
+  },
+  {
+   "id": "finance:42.0",
+   "line": 42,
+   "old": "for idx in range(12):",
+   "new": "for idx in range(13):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.29
+  },
+  {
+   "id": "finance:43.0",
+   "line": 43,
+   "old": "c = value[idx]",
+   "new": "c = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.54
+  },
+  {
+   "id": "finance:44.0",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c > \"0\" and c <= \"9\" and idx > 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.92
+  },
+  {
+   "id": "finance:44.1",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c >= \"XX0XX\" and c <= \"9\" and idx > 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.21
+  },
+  {
+   "id": "finance:44.2",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c >= \"0\" and c < \"9\" and idx > 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.53
+  },
+  {
+   "id": "finance:44.3",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c >= \"0\" and c <= \"XX9XX\" and idx > 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.46
+  },
+  {
+   "id": "finance:44.4",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c >= \"0\" and c <= \"9\" and idx >= 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.87,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -41,7 +41,7 @@\n     digits = \"\"\n     for idx in range(12):\n         c = value[idx]\n-        if c >= \"0\" and c <= \"9\" and idx > 1:\n+        if c >= \"0\" and c <= \"9\" and idx >= 1:\n             digits += c\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n"
+  },
+  {
+   "id": "finance:44.5",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c >= \"0\" and c <= \"9\" and idx > 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.28
+  },
+  {
+   "id": "finance:44.6",
+   "line": 44,
+   "old": "if c >= \"0\" and c <= \"9\" and idx > 1:",
+   "new": "if c >= \"0\" or c <= \"9\" and idx > 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.41
+  },
+  {
+   "id": "finance:45.0",
+   "line": 45,
+   "old": "digits += c",
+   "new": "digits = c",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.56
+  },
+  {
+   "id": "finance:45.1",
+   "line": 45,
+   "old": "digits += c",
+   "new": "digits -= c",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.41
+  },
+  {
+   "id": "finance:46.0",
+   "line": 46,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c > \"A\" and c <= \"Z\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.15
+  },
+  {
+   "id": "finance:46.1",
+   "line": 46,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"XXAXX\" and c <= \"Z\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.61
+  },
+  {
+   "id": "finance:46.2",
+   "line": 46,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" and c < \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.81,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -43,7 +43,7 @@\n         c = value[idx]\n         if c >= \"0\" and c <= \"9\" and idx > 1:\n             digits += c\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" and c < \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n"
+  },
+  {
+   "id": "finance:46.3",
+   "line": 46,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" and c <= \"XXZXX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.7
+  },
+  {
+   "id": "finance:46.4",
+   "line": 46,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" or c <= \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.34,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -43,7 +43,7 @@\n         c = value[idx]\n         if c >= \"0\" and c <= \"9\" and idx > 1:\n             digits += c\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" or c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n"
+  },
+  {
+   "id": "finance:47.0",
+   "line": 47,
+   "old": "digits += str(10 + ord(c) - ord(\"A\"))",
+   "new": "digits = str(10 + ord(c) - ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.2
+  },
+  {
+   "id": "finance:47.1",
+   "line": 47,
+   "old": "digits += str(10 + ord(c) - ord(\"A\"))",
+   "new": "digits -= str(10 + ord(c) - ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.08
+  },
+  {
+   "id": "finance:47.2",
+   "line": 47,
+   "old": "digits += str(10 + ord(c) - ord(\"A\"))",
+   "new": "digits += str(11 + ord(c) - ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.68
+  },
+  {
+   "id": "finance:47.3",
+   "line": 47,
+   "old": "digits += str(10 + ord(c) - ord(\"A\"))",
+   "new": "digits += str(10 - ord(c) - ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.83
+  },
+  {
+   "id": "finance:47.4",
+   "line": 47,
+   "old": "digits += str(10 + ord(c) - ord(\"A\"))",
+   "new": "digits += str(10 + ord(c) + ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.72
+  },
+  {
+   "id": "finance:47.5",
+   "line": 47,
+   "old": "digits += str(10 + ord(c) - ord(\"A\"))",
+   "new": "digits += str(10 + ord(c) - ord(\"XXAXX\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.57
+  },
+  {
+   "id": "finance:48.0",
+   "line": 48,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c > \"a\" and c <= \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.48,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -45,7 +45,7 @@\n             digits += c\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c > \"a\" and c <= \"z\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:48.1",
+   "line": 48,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"XXaXX\" and c <= \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.57,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -45,7 +45,7 @@\n             digits += c\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"XXaXX\" and c <= \"z\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:48.2",
+   "line": 48,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"a\" and c < \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.17,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -45,7 +45,7 @@\n             digits += c\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"a\" and c < \"z\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:48.3",
+   "line": 48,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"a\" and c <= \"XXzXX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.24,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -45,7 +45,7 @@\n             digits += c\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"a\" and c <= \"XXzXX\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:48.4",
+   "line": 48,
+   "old": "elif c >= \"a\" and c <= \"z\":",
+   "new": "elif c >= \"a\" or c <= \"z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.84,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -45,7 +45,7 @@\n             digits += c\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n-        elif c >= \"a\" and c <= \"z\":\n+        elif c >= \"a\" or c <= \"z\":\n             digits += str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:49.0",
+   "line": 49,
+   "old": "digits += str(10 + ord(c) - ord(\"a\"))",
+   "new": "digits = str(10 + ord(c) - ord(\"a\"))",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.11,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -46,7 +46,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n-            digits += str(10 + ord(c) - ord(\"a\"))\n+            digits = str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:49.1",
+   "line": 49,
+   "old": "digits += str(10 + ord(c) - ord(\"a\"))",
+   "new": "digits -= str(10 + ord(c) - ord(\"a\"))",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.04,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -46,7 +46,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n-            digits += str(10 + ord(c) - ord(\"a\"))\n+            digits -= str(10 + ord(c) - ord(\"a\"))\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:49.2",
+   "line": 49,
+   "old": "digits += str(10 + ord(c) - ord(\"a\"))",
+   "new": "digits += str(11 + ord(c) - ord(\"a\"))",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.93,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -46,7 +46,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n-            digits += str(10 + ord(c) - ord(\"a\"))\n+            digits += str(11 + ord(c) - ord(\"a\"))\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:49.3",
+   "line": 49,
+   "old": "digits += str(10 + ord(c) - ord(\"a\"))",
+   "new": "digits += str(10 - ord(c) - ord(\"a\"))",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.02,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -46,7 +46,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n-            digits += str(10 + ord(c) - ord(\"a\"))\n+            digits += str(10 - ord(c) - ord(\"a\"))\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:49.4",
+   "line": 49,
+   "old": "digits += str(10 + ord(c) - ord(\"a\"))",
+   "new": "digits += str(10 + ord(c) + ord(\"a\"))",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.25,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -46,7 +46,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n-            digits += str(10 + ord(c) - ord(\"a\"))\n+            digits += str(10 + ord(c) + ord(\"a\"))\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:49.5",
+   "line": 49,
+   "old": "digits += str(10 + ord(c) - ord(\"a\"))",
+   "new": "digits += str(10 + ord(c) - ord(\"XXaXX\"))",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.32,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -46,7 +46,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             digits += str(10 + ord(c) - ord(\"A\"))\n         elif c >= \"a\" and c <= \"z\":\n-            digits += str(10 + ord(c) - ord(\"a\"))\n+            digits += str(10 + ord(c) - ord(\"XXaXX\"))\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "finance:51.0",
+   "line": 51,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.18
+  },
+  {
+   "id": "finance:55.0",
+   "line": 55,
+   "old": "check = 0",
+   "new": "check = 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.62
+  },
+  {
+   "id": "finance:55.1",
+   "line": 55,
+   "old": "check = 0",
+   "new": "check = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.04
+  },
+  {
+   "id": "finance:57.0",
+   "line": 57,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = ord(c) + ord(\"0\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.67
+  },
+  {
+   "id": "finance:57.1",
+   "line": 57,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = ord(c) - ord(\"XX0XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.56
+  },
+  {
+   "id": "finance:57.2",
+   "line": 57,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.97
+  },
+  {
+   "id": "finance:58.0",
+   "line": 58,
+   "old": "if idx & 1:",
+   "new": "if idx | 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.16
+  },
+  {
+   "id": "finance:58.1",
+   "line": 58,
+   "old": "if idx & 1:",
+   "new": "if idx & 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.67
+  },
+  {
+   "id": "finance:59.0",
+   "line": 59,
+   "old": "val += val",
+   "new": "val = val",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.23
+  },
+  {
+   "id": "finance:59.1",
+   "line": 59,
+   "old": "val += val",
+   "new": "val -= val",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.06
+  },
+  {
+   "id": "finance:60.0",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check = (val // 10) + (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.03
+  },
+  {
+   "id": "finance:60.1",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check -= (val // 10) + (val % 10)",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.34,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -57,7 +57,7 @@\n         val = ord(c) - ord(\"0\")\n         if idx & 1:\n             val += val\n-        check += (val // 10) + (val % 10)\n+        check -= (val // 10) + (val % 10)\n \n     return (check % 10) == 0\n \n"
+  },
+  {
+   "id": "finance:60.2",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check += (val / 10) + (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.57
+  },
+  {
+   "id": "finance:60.3",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check += (val // 11) + (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.43
+  },
+  {
+   "id": "finance:60.4",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check += (val // 10) - (val % 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.2
+  },
+  {
+   "id": "finance:60.5",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check += (val // 10) + (val / 10)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.2
+  },
+  {
+   "id": "finance:60.6",
+   "line": 60,
+   "old": "check += (val // 10) + (val % 10)",
+   "new": "check += (val // 10) + (val % 11)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.63
+  },
+  {
+   "id": "finance:62.0",
+   "line": 62,
+   "old": "return (check % 10) == 0",
+   "new": "return (check / 10) == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.93
+  },
+  {
+   "id": "finance:62.1",
+   "line": 62,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 11) == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.08
+  },
+  {
+   "id": "finance:62.2",
+   "line": 62,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 10) != 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.96
+  },
+  {
+   "id": "finance:62.3",
+   "line": 62,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 10) == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.05
+  },
+  {
+   "id": "finance:65.0",
+   "line": 65,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.49
+  },
+  {
+   "id": "finance:85.0",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) != 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "finance:85.1",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) == 10 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.04
+  },
+  {
+   "id": "finance:85.2",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) == 9 and value[+1] in \"0123456789\" and _cusip_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.48
+  },
+  {
+   "id": "finance:85.3",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) == 9 and value[-2] in \"0123456789\" and _cusip_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.22
+  },
+  {
+   "id": "finance:85.4",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) == 9 and value[-1] not in \"0123456789\" and _cusip_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.49
+  },
+  {
+   "id": "finance:85.5",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) == 9 and value[-1] in \"XX0123456789XX\" and _cusip_checksum(value)",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.92,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -82,7 +82,7 @@\n         (Literal[True]): If `value` is a valid CUSIP string.\n         (ValidationError): If `value` is an invalid CUSIP string.\n     \"\"\"\n-    return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)\n+    return len(value) == 9 and value[-1] in \"XX0123456789XX\" and _cusip_checksum(value)\n \n \n @validator\n"
+  },
+  {
+   "id": "finance:85.6",
+   "line": 85,
+   "old": "return len(value) == 9 and value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "new": "return len(value) == 9 or value[-1] in \"0123456789\" and _cusip_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.71
+  },
+  {
+   "id": "finance:88.0",
+   "line": 88,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.84
+  },
+  {
+   "id": "finance:108.0",
+   "line": 108,
+   "old": "return len(value) == 12 and _isin_checksum(value)",
+   "new": "return len(value) != 12 and _isin_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.43
+  },
+  {
+   "id": "finance:108.1",
+   "line": 108,
+   "old": "return len(value) == 12 and _isin_checksum(value)",
+   "new": "return len(value) == 13 and _isin_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.89
+  },
+  {
+   "id": "finance:108.2",
+   "line": 108,
+   "old": "return len(value) == 12 and _isin_checksum(value)",
+   "new": "return len(value) == 12 or _isin_checksum(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.79
+  },
+  {
+   "id": "finance:111.0",
+   "line": 111,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.07
+  },
+  {
+   "id": "finance:131.0",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) == 7 or value[-1] not in \"0123456789\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.3
+  },
+  {
+   "id": "finance:131.1",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) != 8 or value[-1] not in \"0123456789\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.99
+  },
+  {
+   "id": "finance:131.2",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) != 7 or value[+1] not in \"0123456789\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.31
+  },
+  {
+   "id": "finance:131.3",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) != 7 or value[-2] not in \"0123456789\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.52
+  },
+  {
+   "id": "finance:131.4",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) != 7 or value[-1]  in \"0123456789\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "finance:131.5",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) != 7 or value[-1] not in \"XX0123456789XX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 12.05,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -128,7 +128,7 @@\n         (Literal[True]): If `value` is a valid SEDOL string.\n         (ValidationError): If `value` is an invalid SEDOL string.\n     \"\"\"\n-    if len(value) != 7 or value[-1] not in \"0123456789\":\n+    if len(value) != 7 or value[-1] not in \"XX0123456789XX\":\n         return False\n \n     weights = [1, 3, 1, 7, 3, 9, 1]\n"
+  },
+  {
+   "id": "finance:131.6",
+   "line": 131,
+   "old": "if len(value) != 7 or value[-1] not in \"0123456789\":",
+   "new": "if len(value) != 7 and value[-1] not in \"0123456789\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.17
+  },
+  {
+   "id": "finance:132.0",
+   "line": 132,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.97
+  },
+  {
+   "id": "finance:134.0",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [2, 3, 1, 7, 3, 9, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.37
+  },
+  {
+   "id": "finance:134.1",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [1, 4, 1, 7, 3, 9, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.37
+  },
+  {
+   "id": "finance:134.2",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [1, 3, 2, 7, 3, 9, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.51
+  },
+  {
+   "id": "finance:134.3",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [1, 3, 1, 8, 3, 9, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.04
+  },
+  {
+   "id": "finance:134.4",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [1, 3, 1, 7, 4, 9, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.95
+  },
+  {
+   "id": "finance:134.5",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [1, 3, 1, 7, 3, 10, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.05
+  },
+  {
+   "id": "finance:134.6",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = [1, 3, 1, 7, 3, 9, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.9
+  },
+  {
+   "id": "finance:134.7",
+   "line": 134,
+   "old": "weights = [1, 3, 1, 7, 3, 9, 1]",
+   "new": "weights = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.15
+  },
+  {
+   "id": "finance:135.0",
+   "line": 135,
+   "old": "check = 0",
+   "new": "check = 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.6
+  },
+  {
+   "id": "finance:135.1",
+   "line": 135,
+   "old": "check = 0",
+   "new": "check = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.94
+  },
+  {
+   "id": "finance:136.0",
+   "line": 136,
+   "old": "for idx in range(7):",
+   "new": "for idx in range(8):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.0
+  },
+  {
+   "id": "finance:137.0",
+   "line": 137,
+   "old": "c = value[idx]",
+   "new": "c = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.96
+  },
+  {
+   "id": "finance:138.0",
+   "line": 138,
+   "old": "if c in \"AEIOU\":",
+   "new": "if c not in \"AEIOU\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.85
+  },
+  {
+   "id": "finance:138.1",
+   "line": 138,
+   "old": "if c in \"AEIOU\":",
+   "new": "if c in \"XXAEIOUXX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.75,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -135,7 +135,7 @@\n     check = 0\n     for idx in range(7):\n         c = value[idx]\n-        if c in \"AEIOU\":\n+        if c in \"XXAEIOUXX\":\n             return False\n \n         val = None\n"
+  },
+  {
+   "id": "finance:139.0",
+   "line": 139,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.87
+  },
+  {
+   "id": "finance:141.0",
+   "line": 141,
+   "old": "val = None",
+   "new": "val = \"\"",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.4,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -138,7 +138,7 @@\n         if c in \"AEIOU\":\n             return False\n \n-        val = None\n+        val = \"\"\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n         elif c >= \"A\" and c <= \"Z\":\n"
+  },
+  {
+   "id": "finance:142.0",
+   "line": 142,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c > \"0\" and c <= \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.27
+  },
+  {
+   "id": "finance:142.1",
+   "line": 142,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"XX0XX\" and c <= \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.87
+  },
+  {
+   "id": "finance:142.2",
+   "line": 142,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"0\" and c < \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.68
+  },
+  {
+   "id": "finance:142.3",
+   "line": 142,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"0\" and c <= \"XX9XX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.81
+  },
+  {
+   "id": "finance:142.4",
+   "line": 142,
+   "old": "if c >= \"0\" and c <= \"9\":",
+   "new": "if c >= \"0\" or c <= \"9\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.94
+  },
+  {
+   "id": "finance:143.0",
+   "line": 143,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = ord(c) + ord(\"0\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.3
+  },
+  {
+   "id": "finance:143.1",
+   "line": 143,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = ord(c) - ord(\"XX0XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.32
+  },
+  {
+   "id": "finance:143.2",
+   "line": 143,
+   "old": "val = ord(c) - ord(\"0\")",
+   "new": "val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "finance:144.0",
+   "line": 144,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c > \"A\" and c <= \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.13,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -141,7 +141,7 @@\n         val = None\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c > \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:144.1",
+   "line": 144,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"XXAXX\" and c <= \"Z\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.1
+  },
+  {
+   "id": "finance:144.2",
+   "line": 144,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" and c < \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.37,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -141,7 +141,7 @@\n         val = None\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" and c < \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:144.3",
+   "line": 144,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" and c <= \"XXZXX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.22,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -141,7 +141,7 @@\n         val = None\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" and c <= \"XXZXX\":\n             val = 10 + ord(c) - ord(\"A\")\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:144.4",
+   "line": 144,
+   "old": "elif c >= \"A\" and c <= \"Z\":",
+   "new": "elif c >= \"A\" or c <= \"Z\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.03,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -141,7 +141,7 @@\n         val = None\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n-        elif c >= \"A\" and c <= \"Z\":\n+        elif c >= \"A\" or c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n         else:\n             return False\n"
+  },
+  {
+   "id": "finance:145.0",
+   "line": 145,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 11 + ord(c) - ord(\"A\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.34
+  },
+  {
+   "id": "finance:145.1",
+   "line": 145,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 10 - ord(c) - ord(\"A\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.06
+  },
+  {
+   "id": "finance:145.2",
+   "line": 145,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 10 + ord(c) + ord(\"A\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.91,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -142,7 +142,7 @@\n         if c >= \"0\" and c <= \"9\":\n             val = ord(c) - ord(\"0\")\n         elif c >= \"A\" and c <= \"Z\":\n-            val = 10 + ord(c) - ord(\"A\")\n+            val = 10 + ord(c) + ord(\"A\")\n         else:\n             return False\n         check += val * weights[idx]\n"
+  },
+  {
+   "id": "finance:145.3",
+   "line": 145,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = 10 + ord(c) - ord(\"XXAXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.12
+  },
+  {
+   "id": "finance:145.4",
+   "line": 145,
+   "old": "val = 10 + ord(c) - ord(\"A\")",
+   "new": "val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.67
+  },
+  {
+   "id": "finance:147.0",
+   "line": 147,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.34,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -144,7 +144,7 @@\n         elif c >= \"A\" and c <= \"Z\":\n             val = 10 + ord(c) - ord(\"A\")\n         else:\n-            return False\n+            return True\n         check += val * weights[idx]\n \n     return (check % 10) == 0\n"
+  },
+  {
+   "id": "finance:148.0",
+   "line": 148,
+   "old": "check += val * weights[idx]",
+   "new": "check = val * weights[idx]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.23
+  },
+  {
+   "id": "finance:148.1",
+   "line": 148,
+   "old": "check += val * weights[idx]",
+   "new": "check -= val * weights[idx]",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.28,
+   "diff": "--- a/src/validators/finance.py\n+++ b/src/validators/finance.py\n@@ -145,6 +145,6 @@\n             val = 10 + ord(c) - ord(\"A\")\n         else:\n             return False\n-        check += val * weights[idx]\n+        check -= val * weights[idx]\n \n     return (check % 10) == 0\n"
+  },
+  {
+   "id": "finance:148.2",
+   "line": 148,
+   "old": "check += val * weights[idx]",
+   "new": "check += val / weights[idx]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.28
+  },
+  {
+   "id": "finance:150.0",
+   "line": 150,
+   "old": "return (check % 10) == 0",
+   "new": "return (check / 10) == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.6
+  },
+  {
+   "id": "finance:150.1",
+   "line": 150,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 11) == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.52
+  },
+  {
+   "id": "finance:150.2",
+   "line": 150,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 10) != 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.62
+  },
+  {
+   "id": "finance:150.3",
+   "line": 150,
+   "old": "return (check % 10) == 0",
+   "new": "return (check % 10) == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.53
+  }
+ ]
+}

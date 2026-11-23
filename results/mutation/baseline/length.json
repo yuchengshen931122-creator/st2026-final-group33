@@ -1,0 +1,122 @@
+{
+ "module": "length",
+ "total": 12,
+ "killed": 8,
+ "survived": 4,
+ "timeouts": 0,
+ "score": 0.6667,
+ "mutants": [
+  {
+   "id": "length:11.0",
+   "line": 11,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.06
+  },
+  {
+   "id": "length:12.0",
+   "line": 12,
+   "old": "def length(value: str, /, *, min_val: Union[int, None] = None, max_val: Union[int, None] = None):",
+   "new": "def length(value: str, *, *, min_val: Union[int, None] = None, max_val: Union[int, None] = None):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.5
+  },
+  {
+   "id": "length:40.0",
+   "line": 40,
+   "old": "if min_val is not None and min_val < 0:",
+   "new": "if min_val is  None and min_val < 0:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.82
+  },
+  {
+   "id": "length:40.1",
+   "line": 40,
+   "old": "if min_val is not None and min_val < 0:",
+   "new": "if min_val is not None and min_val <= 0:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.56
+  },
+  {
+   "id": "length:40.2",
+   "line": 40,
+   "old": "if min_val is not None and min_val < 0:",
+   "new": "if min_val is not None and min_val < 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.35
+  },
+  {
+   "id": "length:40.3",
+   "line": 40,
+   "old": "if min_val is not None and min_val < 0:",
+   "new": "if min_val is not None or min_val < 0:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.38
+  },
+  {
+   "id": "length:41.0",
+   "line": 41,
+   "old": "raise ValueError(\"Length cannot be negative. `min_val` is less than zero.\")",
+   "new": "raise ValueError(\"XXLength cannot be negative. `min_val` is less than zero.XX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.69,
+   "diff": "--- a/src/validators/length.py\n+++ b/src/validators/length.py\n@@ -38,7 +38,7 @@\n         (ValueError): If either `min_val` or `max_val` is negative.\n     \"\"\"\n     if min_val is not None and min_val < 0:\n-        raise ValueError(\"Length cannot be negative. `min_val` is less than zero.\")\n+        raise ValueError(\"XXLength cannot be negative. `min_val` is less than zero.XX\")\n     if max_val is not None and max_val < 0:\n         raise ValueError(\"Length cannot be negative. `max_val` is less than zero.\")\n \n"
+  },
+  {
+   "id": "length:42.0",
+   "line": 42,
+   "old": "if max_val is not None and max_val < 0:",
+   "new": "if max_val is  None and max_val < 0:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.19
+  },
+  {
+   "id": "length:42.1",
+   "line": 42,
+   "old": "if max_val is not None and max_val < 0:",
+   "new": "if max_val is not None and max_val <= 0:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.71,
+   "diff": "--- a/src/validators/length.py\n+++ b/src/validators/length.py\n@@ -39,7 +39,7 @@\n     \"\"\"\n     if min_val is not None and min_val < 0:\n         raise ValueError(\"Length cannot be negative. `min_val` is less than zero.\")\n-    if max_val is not None and max_val < 0:\n+    if max_val is not None and max_val <= 0:\n         raise ValueError(\"Length cannot be negative. `max_val` is less than zero.\")\n \n     return bool(between(len(value), min_val=min_val, max_val=max_val))\n"
+  },
+  {
+   "id": "length:42.2",
+   "line": 42,
+   "old": "if max_val is not None and max_val < 0:",
+   "new": "if max_val is not None and max_val < 1:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.79,
+   "diff": "--- a/src/validators/length.py\n+++ b/src/validators/length.py\n@@ -39,7 +39,7 @@\n     \"\"\"\n     if min_val is not None and min_val < 0:\n         raise ValueError(\"Length cannot be negative. `min_val` is less than zero.\")\n-    if max_val is not None and max_val < 0:\n+    if max_val is not None and max_val < 1:\n         raise ValueError(\"Length cannot be negative. `max_val` is less than zero.\")\n \n     return bool(between(len(value), min_val=min_val, max_val=max_val))\n"
+  },
+  {
+   "id": "length:42.3",
+   "line": 42,
+   "old": "if max_val is not None and max_val < 0:",
+   "new": "if max_val is not None or max_val < 0:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "length:43.0",
+   "line": 43,
+   "old": "raise ValueError(\"Length cannot be negative. `max_val` is less than zero.\")",
+   "new": "raise ValueError(\"XXLength cannot be negative. `max_val` is less than zero.XX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.9,
+   "diff": "--- a/src/validators/length.py\n+++ b/src/validators/length.py\n@@ -40,6 +40,6 @@\n     if min_val is not None and min_val < 0:\n         raise ValueError(\"Length cannot be negative. `min_val` is less than zero.\")\n     if max_val is not None and max_val < 0:\n-        raise ValueError(\"Length cannot be negative. `max_val` is less than zero.\")\n+        raise ValueError(\"XXLength cannot be negative. `max_val` is less than zero.XX\")\n \n     return bool(between(len(value), min_val=min_val, max_val=max_val))\n"
+  }
+ ]
+}

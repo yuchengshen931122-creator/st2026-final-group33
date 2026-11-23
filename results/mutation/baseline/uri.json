@@ -1,0 +1,611 @@
+{
+ "module": "uri",
+ "total": 64,
+ "killed": 39,
+ "survived": 25,
+ "timeouts": 0,
+ "score": 0.6094,
+ "mutants": [
+  {
+   "id": "uri:18.0",
+   "line": 18,
+   "old": "if not value.startswith(\"file:///\"):",
+   "new": "if  value.startswith(\"file:///\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.18
+  },
+  {
+   "id": "uri:18.1",
+   "line": 18,
+   "old": "if not value.startswith(\"file:///\"):",
+   "new": "if not value.startswith(\"XXfile:///XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.94
+  },
+  {
+   "id": "uri:19.0",
+   "line": 19,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.0
+  },
+  {
+   "id": "uri:20.0",
+   "line": 20,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.67
+  },
+  {
+   "id": "uri:24.0",
+   "line": 24,
+   "old": "if not value.startswith(\"ipfs://\"):",
+   "new": "if  value.startswith(\"ipfs://\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.73
+  },
+  {
+   "id": "uri:24.1",
+   "line": 24,
+   "old": "if not value.startswith(\"ipfs://\"):",
+   "new": "if not value.startswith(\"XXipfs://XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.57
+  },
+  {
+   "id": "uri:25.0",
+   "line": 25,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.34,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -22,7 +22,7 @@\n \n def _ipfs_url(value: str):\n     if not value.startswith(\"ipfs://\"):\n-        return False\n+        return True\n     return True\n \n \n"
+  },
+  {
+   "id": "uri:26.0",
+   "line": 26,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.38
+  },
+  {
+   "id": "uri:51.0",
+   "line": 51,
+   "old": "if any(char.isspace() or not char.isprintable() for char in value):",
+   "new": "if any(char.isspace() or  char.isprintable() for char in value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.48
+  },
+  {
+   "id": "uri:51.1",
+   "line": 51,
+   "old": "if any(char.isspace() or not char.isprintable() for char in value):",
+   "new": "if any(char.isspace() and not char.isprintable() for char in value):",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.18,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -48,7 +48,7 @@\n         (ValidationError): If `value` is an invalid URI.\n     \"\"\"\n     # urlsplit silently strips tabs and newlines, so reject them up front\n-    if any(char.isspace() or not char.isprintable() for char in value):\n+    if any(char.isspace() and not char.isprintable() for char in value):\n         return False\n \n     try:\n"
+  },
+  {
+   "id": "uri:52.0",
+   "line": 52,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.3,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -49,7 +49,7 @@\n     \"\"\"\n     # urlsplit silently strips tabs and newlines, so reject them up front\n     if any(char.isspace() or not char.isprintable() for char in value):\n-        return False\n+        return True\n \n     try:\n         scheme, netloc, path, query, fragment = urlsplit(value)\n"
+  },
+  {
+   "id": "uri:55.0",
+   "line": 55,
+   "old": "scheme, netloc, path, query, fragment = urlsplit(value)",
+   "new": "scheme, netloc, path, query, fragment = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.58
+  },
+  {
+   "id": "uri:57.0",
+   "line": 57,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.23,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -54,7 +54,7 @@\n     try:\n         scheme, netloc, path, query, fragment = urlsplit(value)\n     except ValueError:\n-        return False\n+        return True\n \n     if scheme != \"telnet\":\n         return False\n"
+  },
+  {
+   "id": "uri:59.0",
+   "line": 59,
+   "old": "if scheme != \"telnet\":",
+   "new": "if scheme == \"telnet\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.32
+  },
+  {
+   "id": "uri:59.1",
+   "line": 59,
+   "old": "if scheme != \"telnet\":",
+   "new": "if scheme != \"XXtelnetXX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.02
+  },
+  {
+   "id": "uri:60.0",
+   "line": 60,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.37,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -57,7 +57,7 @@\n         return False\n \n     if scheme != \"telnet\":\n-        return False\n+        return True\n     if not netloc:\n         return False\n     if query or fragment:\n"
+  },
+  {
+   "id": "uri:61.0",
+   "line": 61,
+   "old": "if not netloc:",
+   "new": "if  netloc:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.95
+  },
+  {
+   "id": "uri:62.0",
+   "line": 62,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.93
+  },
+  {
+   "id": "uri:63.0",
+   "line": 63,
+   "old": "if query or fragment:",
+   "new": "if query and fragment:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.59
+  },
+  {
+   "id": "uri:64.0",
+   "line": 64,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.4
+  },
+  {
+   "id": "uri:65.0",
+   "line": 65,
+   "old": "if path and path != \"/\":",
+   "new": "if path and path == \"/\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "uri:65.1",
+   "line": 65,
+   "old": "if path and path != \"/\":",
+   "new": "if path and path != \"XX/XX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "uri:65.2",
+   "line": 65,
+   "old": "if path and path != \"/\":",
+   "new": "if path or path != \"/\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.7
+  },
+  {
+   "id": "uri:66.0",
+   "line": 66,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.47
+  },
+  {
+   "id": "uri:69.0",
+   "line": 69,
+   "old": "if \"@\" in netloc:",
+   "new": "if \"XX@XX\" in netloc:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.31
+  },
+  {
+   "id": "uri:69.1",
+   "line": 69,
+   "old": "if \"@\" in netloc:",
+   "new": "if \"@\" not in netloc:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.93
+  },
+  {
+   "id": "uri:70.0",
+   "line": 70,
+   "old": "netloc = netloc.rsplit(\"@\", 1)[1]",
+   "new": "netloc = netloc.rsplit(\"XX@XX\", 1)[1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.24
+  },
+  {
+   "id": "uri:70.1",
+   "line": 70,
+   "old": "netloc = netloc.rsplit(\"@\", 1)[1]",
+   "new": "netloc = netloc.rsplit(\"@\", 2)[1]",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.85,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -67,7 +67,7 @@\n \n     # handling any additional checks user/pass\n     if \"@\" in netloc:\n-        netloc = netloc.rsplit(\"@\", 1)[1]\n+        netloc = netloc.rsplit(\"@\", 2)[1]\n     return hostname(netloc, may_have_port=True)\n \n \n"
+  },
+  {
+   "id": "uri:70.2",
+   "line": 70,
+   "old": "netloc = netloc.rsplit(\"@\", 1)[1]",
+   "new": "netloc = netloc.rsplit(\"@\", 1)[2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.34
+  },
+  {
+   "id": "uri:70.3",
+   "line": 70,
+   "old": "netloc = netloc.rsplit(\"@\", 1)[1]",
+   "new": "netloc = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.91
+  },
+  {
+   "id": "uri:71.0",
+   "line": 71,
+   "old": "return hostname(netloc, may_have_port=True)",
+   "new": "return hostname(netloc, may_have_port=False)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.24
+  },
+  {
+   "id": "uri:74.0",
+   "line": 74,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.11
+  },
+  {
+   "id": "uri:75.0",
+   "line": 75,
+   "old": "def uri(value: str, /):",
+   "new": "def uri(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.34
+  },
+  {
+   "id": "uri:92.0",
+   "line": 92,
+   "old": "if not value or re.search(r\"[\\x00-\\x20\\x7f]\", value):",
+   "new": "if  value or re.search(r\"[\\x00-\\x20\\x7f]\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.91
+  },
+  {
+   "id": "uri:92.1",
+   "line": 92,
+   "old": "if not value or re.search(r\"[\\x00-\\x20\\x7f]\", value):",
+   "new": "if not value or re.search(r\"XX[\\x00-\\x20\\x7f]XX\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.35
+  },
+  {
+   "id": "uri:92.2",
+   "line": 92,
+   "old": "if not value or re.search(r\"[\\x00-\\x20\\x7f]\", value):",
+   "new": "if not value and re.search(r\"[\\x00-\\x20\\x7f]\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.67
+  },
+  {
+   "id": "uri:93.0",
+   "line": 93,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.74
+  },
+  {
+   "id": "uri:102.0",
+   "line": 102,
+   "old": "\"ftp\",",
+   "new": "\"XXftpXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.68,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -99,7 +99,7 @@\n         # fmt: off\n         value.startswith(item)\n         for item in {\n-            \"ftp\",\n+            \"XXftpXX\",\n             \"ftps\",\n             \"git\",\n             \"http\",\n"
+  },
+  {
+   "id": "uri:103.0",
+   "line": 103,
+   "old": "\"ftps\",",
+   "new": "\"XXftpsXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.4,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -100,7 +100,7 @@\n         value.startswith(item)\n         for item in {\n             \"ftp\",\n-            \"ftps\",\n+            \"XXftpsXX\",\n             \"git\",\n             \"http\",\n             \"https\",\n"
+  },
+  {
+   "id": "uri:104.0",
+   "line": 104,
+   "old": "\"git\",",
+   "new": "\"XXgitXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.51,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -101,7 +101,7 @@\n         for item in {\n             \"ftp\",\n             \"ftps\",\n-            \"git\",\n+            \"XXgitXX\",\n             \"http\",\n             \"https\",\n             \"irc\",\n"
+  },
+  {
+   "id": "uri:105.0",
+   "line": 105,
+   "old": "\"http\",",
+   "new": "\"XXhttpXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.29,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -102,7 +102,7 @@\n             \"ftp\",\n             \"ftps\",\n             \"git\",\n-            \"http\",\n+            \"XXhttpXX\",\n             \"https\",\n             \"irc\",\n             \"rtmp\",\n"
+  },
+  {
+   "id": "uri:106.0",
+   "line": 106,
+   "old": "\"https\",",
+   "new": "\"XXhttpsXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.37,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -103,7 +103,7 @@\n             \"ftps\",\n             \"git\",\n             \"http\",\n-            \"https\",\n+            \"XXhttpsXX\",\n             \"irc\",\n             \"rtmp\",\n             \"rtmps\",\n"
+  },
+  {
+   "id": "uri:107.0",
+   "line": 107,
+   "old": "\"irc\",",
+   "new": "\"XXircXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.25,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -104,7 +104,7 @@\n             \"git\",\n             \"http\",\n             \"https\",\n-            \"irc\",\n+            \"XXircXX\",\n             \"rtmp\",\n             \"rtmps\",\n             \"rtsp\",\n"
+  },
+  {
+   "id": "uri:108.0",
+   "line": 108,
+   "old": "\"rtmp\",",
+   "new": "\"XXrtmpXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.93,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -105,7 +105,7 @@\n             \"http\",\n             \"https\",\n             \"irc\",\n-            \"rtmp\",\n+            \"XXrtmpXX\",\n             \"rtmps\",\n             \"rtsp\",\n             \"sftp\",\n"
+  },
+  {
+   "id": "uri:109.0",
+   "line": 109,
+   "old": "\"rtmps\",",
+   "new": "\"XXrtmpsXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.53,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -106,7 +106,7 @@\n             \"https\",\n             \"irc\",\n             \"rtmp\",\n-            \"rtmps\",\n+            \"XXrtmpsXX\",\n             \"rtsp\",\n             \"sftp\",\n             \"ssh\",\n"
+  },
+  {
+   "id": "uri:110.0",
+   "line": 110,
+   "old": "\"rtsp\",",
+   "new": "\"XXrtspXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.56,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -107,7 +107,7 @@\n             \"irc\",\n             \"rtmp\",\n             \"rtmps\",\n-            \"rtsp\",\n+            \"XXrtspXX\",\n             \"sftp\",\n             \"ssh\",\n         }\n"
+  },
+  {
+   "id": "uri:111.0",
+   "line": 111,
+   "old": "\"sftp\",",
+   "new": "\"XXsftpXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.51,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -108,7 +108,7 @@\n             \"rtmp\",\n             \"rtmps\",\n             \"rtsp\",\n-            \"sftp\",\n+            \"XXsftpXX\",\n             \"ssh\",\n         }\n         # fmt: on\n"
+  },
+  {
+   "id": "uri:112.0",
+   "line": 112,
+   "old": "\"ssh\",",
+   "new": "\"XXsshXX\",",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.91,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -109,7 +109,7 @@\n             \"rtmps\",\n             \"rtsp\",\n             \"sftp\",\n-            \"ssh\",\n+            \"XXsshXX\",\n         }\n         # fmt: on\n     ):\n"
+  },
+  {
+   "id": "uri:119.0",
+   "line": 119,
+   "old": "if value.startswith(\"mailto:\"):",
+   "new": "if value.startswith(\"XXmailto:XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.71
+  },
+  {
+   "id": "uri:120.0",
+   "line": 120,
+   "old": "return email(value[len(\"mailto:\") :])",
+   "new": "return email(value[len(\"XXmailto:XX\") :])",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.83,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -117,7 +117,7 @@\n \n     # email\n     if value.startswith(\"mailto:\"):\n-        return email(value[len(\"mailto:\") :])\n+        return email(value[len(\"XXmailto:XX\") :])\n \n     # file\n     if value.startswith(\"file:\"):\n"
+  },
+  {
+   "id": "uri:123.0",
+   "line": 123,
+   "old": "if value.startswith(\"file:\"):",
+   "new": "if value.startswith(\"XXfile:XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.86
+  },
+  {
+   "id": "uri:127.0",
+   "line": 127,
+   "old": "if value.startswith(\"ipfs:\"):",
+   "new": "if value.startswith(\"XXipfs:XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.79
+  },
+  {
+   "id": "uri:131.0",
+   "line": 131,
+   "old": "if value.startswith(\"magnet:?\"):",
+   "new": "if value.startswith(\"XXmagnet:?XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.07
+  },
+  {
+   "id": "uri:132.0",
+   "line": 132,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.1
+  },
+  {
+   "id": "uri:135.0",
+   "line": 135,
+   "old": "if value.startswith(\"tel:\"):",
+   "new": "if value.startswith(\"XXtel:XX\"):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.02,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -132,7 +132,7 @@\n         return True\n \n     # telephone\n-    if value.startswith(\"tel:\"):\n+    if value.startswith(\"XXtel:XX\"):\n         return True\n \n     # data\n"
+  },
+  {
+   "id": "uri:136.0",
+   "line": 136,
+   "old": "return True",
+   "new": "return False",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.84,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -133,7 +133,7 @@\n \n     # telephone\n     if value.startswith(\"tel:\"):\n-        return True\n+        return False\n \n     # data\n     if value.startswith(\"data:\"):\n"
+  },
+  {
+   "id": "uri:139.0",
+   "line": 139,
+   "old": "if value.startswith(\"data:\"):",
+   "new": "if value.startswith(\"XXdata:XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.16
+  },
+  {
+   "id": "uri:140.0",
+   "line": 140,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.08
+  },
+  {
+   "id": "uri:143.0",
+   "line": 143,
+   "old": "if value.startswith(\"urn:\"):",
+   "new": "if value.startswith(\"XXurn:XX\"):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.85,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -140,7 +140,7 @@\n         return True\n \n     # urn\n-    if value.startswith(\"urn:\"):\n+    if value.startswith(\"XXurn:XX\"):\n         return True\n \n     # urc\n"
+  },
+  {
+   "id": "uri:144.0",
+   "line": 144,
+   "old": "return True",
+   "new": "return False",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.92,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -141,7 +141,7 @@\n \n     # urn\n     if value.startswith(\"urn:\"):\n-        return True\n+        return False\n \n     # urc\n     if value.startswith(\"urc:\"):\n"
+  },
+  {
+   "id": "uri:147.0",
+   "line": 147,
+   "old": "if value.startswith(\"urc:\"):",
+   "new": "if value.startswith(\"XXurc:XX\"):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.27,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -144,7 +144,7 @@\n         return True\n \n     # urc\n-    if value.startswith(\"urc:\"):\n+    if value.startswith(\"XXurc:XX\"):\n         return True\n \n     # telnet\n"
+  },
+  {
+   "id": "uri:148.0",
+   "line": 148,
+   "old": "return True",
+   "new": "return False",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.34,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -145,7 +145,7 @@\n \n     # urc\n     if value.startswith(\"urc:\"):\n-        return True\n+        return False\n \n     # telnet\n     if value.startswith(\"telnet:\"):\n"
+  },
+  {
+   "id": "uri:151.0",
+   "line": 151,
+   "old": "if value.startswith(\"telnet:\"):",
+   "new": "if value.startswith(\"XXtelnet:XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.3
+  },
+  {
+   "id": "uri:154.0",
+   "line": 154,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.35,
+   "diff": "--- a/src/validators/uri.py\n+++ b/src/validators/uri.py\n@@ -151,4 +151,4 @@\n     if value.startswith(\"telnet:\"):\n         return _telnet_url(value)\n \n-    return False\n+    return True\n"
+  }
+ ]
+}

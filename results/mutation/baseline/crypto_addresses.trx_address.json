@@ -1,0 +1,330 @@
+{
+ "module": "crypto_addresses/trx_address",
+ "total": 35,
+ "killed": 30,
+ "survived": 5,
+ "timeouts": 0,
+ "score": 0.8571,
+ "mutants": [
+  {
+   "id": "crypto_addresses/trx_address:13.0",
+   "line": 13,
+   "old": "alphabet = \"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz\"",
+   "new": "alphabet = \"XX123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyzXX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.64
+  },
+  {
+   "id": "crypto_addresses/trx_address:13.1",
+   "line": 13,
+   "old": "alphabet = \"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz\"",
+   "new": "alphabet = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.77
+  },
+  {
+   "id": "crypto_addresses/trx_address:14.0",
+   "line": 14,
+   "old": "num = 0",
+   "new": "num = 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.59
+  },
+  {
+   "id": "crypto_addresses/trx_address:14.1",
+   "line": 14,
+   "old": "num = 0",
+   "new": "num = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.64
+  },
+  {
+   "id": "crypto_addresses/trx_address:16.0",
+   "line": 16,
+   "old": "num = num * 58 + alphabet.index(char)",
+   "new": "num = num / 58 + alphabet.index(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.68
+  },
+  {
+   "id": "crypto_addresses/trx_address:16.1",
+   "line": 16,
+   "old": "num = num * 58 + alphabet.index(char)",
+   "new": "num = num * 59 + alphabet.index(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.68
+  },
+  {
+   "id": "crypto_addresses/trx_address:16.2",
+   "line": 16,
+   "old": "num = num * 58 + alphabet.index(char)",
+   "new": "num = num * 58 - alphabet.index(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.78
+  },
+  {
+   "id": "crypto_addresses/trx_address:16.3",
+   "line": 16,
+   "old": "num = num * 58 + alphabet.index(char)",
+   "new": "num = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.7
+  },
+  {
+   "id": "crypto_addresses/trx_address:17.0",
+   "line": 17,
+   "old": "return num.to_bytes(25, byteorder=\"big\")",
+   "new": "return num.to_bytes(26, byteorder=\"big\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.57
+  },
+  {
+   "id": "crypto_addresses/trx_address:17.1",
+   "line": 17,
+   "old": "return num.to_bytes(25, byteorder=\"big\")",
+   "new": "return num.to_bytes(25, byteorder=\"XXbigXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.78
+  },
+  {
+   "id": "crypto_addresses/trx_address:22.0",
+   "line": 22,
+   "old": "if len(addr) != 34:",
+   "new": "if len(addr) == 34:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.65
+  },
+  {
+   "id": "crypto_addresses/trx_address:22.1",
+   "line": 22,
+   "old": "if len(addr) != 34:",
+   "new": "if len(addr) != 35:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.93
+  },
+  {
+   "id": "crypto_addresses/trx_address:23.0",
+   "line": 23,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.64,
+   "diff": "--- a/src/validators/crypto_addresses/trx_address.py\n+++ b/src/validators/crypto_addresses/trx_address.py\n@@ -20,7 +20,7 @@\n def _validate_trx_checksum_address(addr: str) -> bool:\n     \"\"\"Validate TRX type checksum address.\"\"\"\n     if len(addr) != 34:\n-        return False\n+        return True\n \n     try:\n         address = _base58_decode(addr)\n"
+  },
+  {
+   "id": "crypto_addresses/trx_address:26.0",
+   "line": 26,
+   "old": "address = _base58_decode(addr)",
+   "new": "address = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.97
+  },
+  {
+   "id": "crypto_addresses/trx_address:28.0",
+   "line": 28,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.61,
+   "diff": "--- a/src/validators/crypto_addresses/trx_address.py\n+++ b/src/validators/crypto_addresses/trx_address.py\n@@ -25,7 +25,7 @@\n     try:\n         address = _base58_decode(addr)\n     except ValueError:\n-        return False\n+        return True\n \n     if len(address) != 25 or address[0] != 0x41:\n         return False\n"
+  },
+  {
+   "id": "crypto_addresses/trx_address:30.0",
+   "line": 30,
+   "old": "if len(address) != 25 or address[0] != 0x41:",
+   "new": "if len(address) == 25 or address[0] != 0x41:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.51
+  },
+  {
+   "id": "crypto_addresses/trx_address:30.1",
+   "line": 30,
+   "old": "if len(address) != 25 or address[0] != 0x41:",
+   "new": "if len(address) != 26 or address[0] != 0x41:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.45
+  },
+  {
+   "id": "crypto_addresses/trx_address:30.2",
+   "line": 30,
+   "old": "if len(address) != 25 or address[0] != 0x41:",
+   "new": "if len(address) != 25 or address[1] != 0x41:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.98
+  },
+  {
+   "id": "crypto_addresses/trx_address:30.3",
+   "line": 30,
+   "old": "if len(address) != 25 or address[0] != 0x41:",
+   "new": "if len(address) != 25 or address[0] == 0x41:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.55
+  },
+  {
+   "id": "crypto_addresses/trx_address:30.4",
+   "line": 30,
+   "old": "if len(address) != 25 or address[0] != 0x41:",
+   "new": "if len(address) != 25 or address[0] != 66:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.71
+  },
+  {
+   "id": "crypto_addresses/trx_address:30.5",
+   "line": 30,
+   "old": "if len(address) != 25 or address[0] != 0x41:",
+   "new": "if len(address) != 25 and address[0] != 0x41:",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.14,
+   "diff": "--- a/src/validators/crypto_addresses/trx_address.py\n+++ b/src/validators/crypto_addresses/trx_address.py\n@@ -27,7 +27,7 @@\n     except ValueError:\n         return False\n \n-    if len(address) != 25 or address[0] != 0x41:\n+    if len(address) != 25 and address[0] != 0x41:\n         return False\n \n     check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:4]\n"
+  },
+  {
+   "id": "crypto_addresses/trx_address:31.0",
+   "line": 31,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.23,
+   "diff": "--- a/src/validators/crypto_addresses/trx_address.py\n+++ b/src/validators/crypto_addresses/trx_address.py\n@@ -28,7 +28,7 @@\n         return False\n \n     if len(address) != 25 or address[0] != 0x41:\n-        return False\n+        return True\n \n     check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:4]\n     return address[-4:] == check_sum\n"
+  },
+  {
+   "id": "crypto_addresses/trx_address:33.0",
+   "line": 33,
+   "old": "check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:4]",
+   "new": "check_sum = hashlib.sha256(hashlib.sha256(address[:+4]).digest()).digest()[:4]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.72
+  },
+  {
+   "id": "crypto_addresses/trx_address:33.1",
+   "line": 33,
+   "old": "check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:4]",
+   "new": "check_sum = hashlib.sha256(hashlib.sha256(address[:-5]).digest()).digest()[:4]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.22
+  },
+  {
+   "id": "crypto_addresses/trx_address:33.2",
+   "line": 33,
+   "old": "check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:4]",
+   "new": "check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:5]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.57
+  },
+  {
+   "id": "crypto_addresses/trx_address:33.3",
+   "line": 33,
+   "old": "check_sum = hashlib.sha256(hashlib.sha256(address[:-4]).digest()).digest()[:4]",
+   "new": "check_sum = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.45
+  },
+  {
+   "id": "crypto_addresses/trx_address:34.0",
+   "line": 34,
+   "old": "return address[-4:] == check_sum",
+   "new": "return address[+4:] == check_sum",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.18
+  },
+  {
+   "id": "crypto_addresses/trx_address:34.1",
+   "line": 34,
+   "old": "return address[-4:] == check_sum",
+   "new": "return address[-5:] == check_sum",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.02
+  },
+  {
+   "id": "crypto_addresses/trx_address:34.2",
+   "line": 34,
+   "old": "return address[-4:] == check_sum",
+   "new": "return address[-4:] != check_sum",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.11
+  },
+  {
+   "id": "crypto_addresses/trx_address:37.0",
+   "line": 37,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.44
+  },
+  {
+   "id": "crypto_addresses/trx_address:38.0",
+   "line": 38,
+   "old": "def trx_address(value: str, /):",
+   "new": "def trx_address(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.32
+  },
+  {
+   "id": "crypto_addresses/trx_address:57.0",
+   "line": 57,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.14
+  },
+  {
+   "id": "crypto_addresses/trx_address:58.0",
+   "line": 58,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.51,
+   "diff": "--- a/src/validators/crypto_addresses/trx_address.py\n+++ b/src/validators/crypto_addresses/trx_address.py\n@@ -55,7 +55,7 @@\n         (ValidationError): If `value` is an invalid tron address.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n \n     return re.compile(r\"^[T][a-km-zA-HJ-NP-Z1-9]{33}$\").match(\n         value\n"
+  },
+  {
+   "id": "crypto_addresses/trx_address:60.0",
+   "line": 60,
+   "old": "return re.compile(r\"^[T][a-km-zA-HJ-NP-Z1-9]{33}$\").match(",
+   "new": "return re.compile(r\"XX^[T][a-km-zA-HJ-NP-Z1-9]{33}$XX\").match(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.5
+  },
+  {
+   "id": "crypto_addresses/trx_address:62.0",
+   "line": 62,
+   "old": ") and _validate_trx_checksum_address(value)",
+   "new": ") or _validate_trx_checksum_address(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.78
+  }
+ ]
+}

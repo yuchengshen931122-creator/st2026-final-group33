@@ -1,0 +1,740 @@
+{
+ "module": "card",
+ "total": 81,
+ "killed": 80,
+ "survived": 1,
+ "timeouts": 0,
+ "score": 0.9877,
+ "mutants": [
+  {
+   "id": "card:10.0",
+   "line": 10,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.75
+  },
+  {
+   "id": "card:11.0",
+   "line": 11,
+   "old": "def card_number(value: str, /):",
+   "new": "def card_number(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 2.86
+  },
+  {
+   "id": "card:32.0",
+   "line": 32,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.66
+  },
+  {
+   "id": "card:33.0",
+   "line": 33,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.11,
+   "diff": "--- a/src/validators/card.py\n+++ b/src/validators/card.py\n@@ -30,7 +30,7 @@\n         (ValidationError): If `value` is an invalid generic card number.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n     try:\n         digits = list(map(int, value))\n         odd_sum = sum(digits[-1::-2])\n"
+  },
+  {
+   "id": "card:35.0",
+   "line": 35,
+   "old": "digits = list(map(int, value))",
+   "new": "digits = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.83
+  },
+  {
+   "id": "card:36.0",
+   "line": 36,
+   "old": "odd_sum = sum(digits[-1::-2])",
+   "new": "odd_sum = sum(digits[+1::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.85
+  },
+  {
+   "id": "card:36.1",
+   "line": 36,
+   "old": "odd_sum = sum(digits[-1::-2])",
+   "new": "odd_sum = sum(digits[-2::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.21
+  },
+  {
+   "id": "card:36.2",
+   "line": 36,
+   "old": "odd_sum = sum(digits[-1::-2])",
+   "new": "odd_sum = sum(digits[-1::+2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.96
+  },
+  {
+   "id": "card:36.3",
+   "line": 36,
+   "old": "odd_sum = sum(digits[-1::-2])",
+   "new": "odd_sum = sum(digits[-1::-3])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.13
+  },
+  {
+   "id": "card:36.4",
+   "line": 36,
+   "old": "odd_sum = sum(digits[-1::-2])",
+   "new": "odd_sum = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.06
+  },
+  {
+   "id": "card:37.0",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(3 * d, 10)) for d in digits[-2::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.12
+  },
+  {
+   "id": "card:37.1",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(2 / d, 10)) for d in digits[-2::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.11
+  },
+  {
+   "id": "card:37.2",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(2 * d, 11)) for d in digits[-2::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.06
+  },
+  {
+   "id": "card:37.3",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[+2::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.29
+  },
+  {
+   "id": "card:37.4",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-3::-2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.23
+  },
+  {
+   "id": "card:37.5",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::+2])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.13
+  },
+  {
+   "id": "card:37.6",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-3])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.29
+  },
+  {
+   "id": "card:37.7",
+   "line": 37,
+   "old": "even_sum = sum(sum(divmod(2 * d, 10)) for d in digits[-2::-2])",
+   "new": "even_sum = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.14
+  },
+  {
+   "id": "card:38.0",
+   "line": 38,
+   "old": "return (odd_sum + even_sum) % 10 == 0",
+   "new": "return (odd_sum - even_sum) % 10 == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.44
+  },
+  {
+   "id": "card:38.1",
+   "line": 38,
+   "old": "return (odd_sum + even_sum) % 10 == 0",
+   "new": "return (odd_sum + even_sum) / 10 == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.27
+  },
+  {
+   "id": "card:38.2",
+   "line": 38,
+   "old": "return (odd_sum + even_sum) % 10 == 0",
+   "new": "return (odd_sum + even_sum) % 11 == 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.5
+  },
+  {
+   "id": "card:38.3",
+   "line": 38,
+   "old": "return (odd_sum + even_sum) % 10 == 0",
+   "new": "return (odd_sum + even_sum) % 10 != 0",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.33
+  },
+  {
+   "id": "card:38.4",
+   "line": 38,
+   "old": "return (odd_sum + even_sum) % 10 == 0",
+   "new": "return (odd_sum + even_sum) % 10 == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.32
+  },
+  {
+   "id": "card:40.0",
+   "line": 40,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.83
+  },
+  {
+   "id": "card:43.0",
+   "line": 43,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.62
+  },
+  {
+   "id": "card:44.0",
+   "line": 44,
+   "old": "def visa(value: str, /):",
+   "new": "def visa(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.39
+  },
+  {
+   "id": "card:61.0",
+   "line": 61,
+   "old": "pattern = re.compile(r\"^4\")",
+   "new": "pattern = re.compile(r\"XX^4XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.36
+  },
+  {
+   "id": "card:61.1",
+   "line": 61,
+   "old": "pattern = re.compile(r\"^4\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.37
+  },
+  {
+   "id": "card:62.0",
+   "line": 62,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.17
+  },
+  {
+   "id": "card:62.1",
+   "line": 62,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 17 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.55
+  },
+  {
+   "id": "card:62.2",
+   "line": 62,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.27
+  },
+  {
+   "id": "card:65.0",
+   "line": 65,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.45
+  },
+  {
+   "id": "card:66.0",
+   "line": 66,
+   "old": "def mastercard(value: str, /):",
+   "new": "def mastercard(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.36
+  },
+  {
+   "id": "card:83.0",
+   "line": 83,
+   "old": "pattern = re.compile(r\"^(5[1-5]|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)\")",
+   "new": "pattern = re.compile(r\"XX^(5[1-5]|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.3
+  },
+  {
+   "id": "card:83.1",
+   "line": 83,
+   "old": "pattern = re.compile(r\"^(5[1-5]|222[1-9]|22[3-9][0-9]|2[3-6][0-9]{2}|27[01][0-9]|2720)\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.41
+  },
+  {
+   "id": "card:84.0",
+   "line": 84,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.14
+  },
+  {
+   "id": "card:84.1",
+   "line": 84,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 17 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.38
+  },
+  {
+   "id": "card:84.2",
+   "line": 84,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.48
+  },
+  {
+   "id": "card:87.0",
+   "line": 87,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.47
+  },
+  {
+   "id": "card:88.0",
+   "line": 88,
+   "old": "def amex(value: str, /):",
+   "new": "def amex(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.36
+  },
+  {
+   "id": "card:105.0",
+   "line": 105,
+   "old": "pattern = re.compile(r\"^(34|37)\")",
+   "new": "pattern = re.compile(r\"XX^(34|37)XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.37
+  },
+  {
+   "id": "card:105.1",
+   "line": 105,
+   "old": "pattern = re.compile(r\"^(34|37)\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.64
+  },
+  {
+   "id": "card:106.0",
+   "line": 106,
+   "old": "return card_number(value) and len(value) == 15 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 15 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.53
+  },
+  {
+   "id": "card:106.1",
+   "line": 106,
+   "old": "return card_number(value) and len(value) == 15 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.99
+  },
+  {
+   "id": "card:106.2",
+   "line": 106,
+   "old": "return card_number(value) and len(value) == 15 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 15 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.65
+  },
+  {
+   "id": "card:109.0",
+   "line": 109,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.75
+  },
+  {
+   "id": "card:110.0",
+   "line": 110,
+   "old": "def unionpay(value: str, /):",
+   "new": "def unionpay(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.43
+  },
+  {
+   "id": "card:127.0",
+   "line": 127,
+   "old": "pattern = re.compile(r\"^62\")",
+   "new": "pattern = re.compile(r\"XX^62XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.54
+  },
+  {
+   "id": "card:127.1",
+   "line": 127,
+   "old": "pattern = re.compile(r\"^62\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.83
+  },
+  {
+   "id": "card:128.0",
+   "line": 128,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.65
+  },
+  {
+   "id": "card:128.1",
+   "line": 128,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 17 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.95
+  },
+  {
+   "id": "card:128.2",
+   "line": 128,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.82
+  },
+  {
+   "id": "card:131.0",
+   "line": 131,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.73
+  },
+  {
+   "id": "card:132.0",
+   "line": 132,
+   "old": "def diners(value: str, /):",
+   "new": "def diners(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.65
+  },
+  {
+   "id": "card:149.0",
+   "line": 149,
+   "old": "pattern = re.compile(r\"^(30|36|38|39)\")",
+   "new": "pattern = re.compile(r\"XX^(30|36|38|39)XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.78
+  },
+  {
+   "id": "card:149.1",
+   "line": 149,
+   "old": "pattern = re.compile(r\"^(30|36|38|39)\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.79
+  },
+  {
+   "id": "card:150.0",
+   "line": 150,
+   "old": "return card_number(value) and len(value) in {14, 16} and pattern.match(value)",
+   "new": "return card_number(value) and len(value) not in {14, 16} and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.64
+  },
+  {
+   "id": "card:150.1",
+   "line": 150,
+   "old": "return card_number(value) and len(value) in {14, 16} and pattern.match(value)",
+   "new": "return card_number(value) and len(value) in {15, 16} and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.28
+  },
+  {
+   "id": "card:150.2",
+   "line": 150,
+   "old": "return card_number(value) and len(value) in {14, 16} and pattern.match(value)",
+   "new": "return card_number(value) and len(value) in {14, 17} and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.79
+  },
+  {
+   "id": "card:150.3",
+   "line": 150,
+   "old": "return card_number(value) and len(value) in {14, 16} and pattern.match(value)",
+   "new": "return card_number(value) or len(value) in {14, 16} and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.71
+  },
+  {
+   "id": "card:153.0",
+   "line": 153,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.67
+  },
+  {
+   "id": "card:154.0",
+   "line": 154,
+   "old": "def jcb(value: str, /):",
+   "new": "def jcb(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.65
+  },
+  {
+   "id": "card:171.0",
+   "line": 171,
+   "old": "pattern = re.compile(r\"^35\")",
+   "new": "pattern = re.compile(r\"XX^35XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.52
+  },
+  {
+   "id": "card:171.1",
+   "line": 171,
+   "old": "pattern = re.compile(r\"^35\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.65
+  },
+  {
+   "id": "card:172.0",
+   "line": 172,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.75
+  },
+  {
+   "id": "card:172.1",
+   "line": 172,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 17 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.49
+  },
+  {
+   "id": "card:172.2",
+   "line": 172,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.48
+  },
+  {
+   "id": "card:175.0",
+   "line": 175,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.52
+  },
+  {
+   "id": "card:176.0",
+   "line": 176,
+   "old": "def discover(value: str, /):",
+   "new": "def discover(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.42
+  },
+  {
+   "id": "card:193.0",
+   "line": 193,
+   "old": "pattern = re.compile(r\"^(60|64|65)\")",
+   "new": "pattern = re.compile(r\"XX^(60|64|65)XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.47
+  },
+  {
+   "id": "card:193.1",
+   "line": 193,
+   "old": "pattern = re.compile(r\"^(60|64|65)\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.51
+  },
+  {
+   "id": "card:194.0",
+   "line": 194,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.62
+  },
+  {
+   "id": "card:194.1",
+   "line": 194,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 17 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.5
+  },
+  {
+   "id": "card:194.2",
+   "line": 194,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.46
+  },
+  {
+   "id": "card:197.0",
+   "line": 197,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.55
+  },
+  {
+   "id": "card:198.0",
+   "line": 198,
+   "old": "def mir(value: str, /):",
+   "new": "def mir(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.49
+  },
+  {
+   "id": "card:215.0",
+   "line": 215,
+   "old": "pattern = re.compile(r\"^(220[0-4])\")",
+   "new": "pattern = re.compile(r\"XX^(220[0-4])XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.53
+  },
+  {
+   "id": "card:215.1",
+   "line": 215,
+   "old": "pattern = re.compile(r\"^(220[0-4])\")",
+   "new": "pattern = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.67
+  },
+  {
+   "id": "card:216.0",
+   "line": 216,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) != 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.51
+  },
+  {
+   "id": "card:216.1",
+   "line": 216,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) and len(value) == 17 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.58
+  },
+  {
+   "id": "card:216.2",
+   "line": 216,
+   "old": "return card_number(value) and len(value) == 16 and pattern.match(value)",
+   "new": "return card_number(value) or len(value) == 16 and pattern.match(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.47
+  }
+ ]
+}

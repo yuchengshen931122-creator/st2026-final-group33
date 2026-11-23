@@ -1,0 +1,234 @@
+[
+ {
+  "module": "_extremes",
+  "total": 4,
+  "killed": 4,
+  "survived": 0,
+  "timeouts": 0,
+  "score": 1.0
+ },
+ {
+  "module": "between",
+  "total": 15,
+  "killed": 11,
+  "survived": 4,
+  "timeouts": 0,
+  "score": 0.7333
+ },
+ {
+  "module": "card",
+  "total": 81,
+  "killed": 80,
+  "survived": 1,
+  "timeouts": 0,
+  "score": 0.9877
+ },
+ {
+  "module": "country",
+  "total": 1482,
+  "killed": 61,
+  "survived": 1421,
+  "timeouts": 0,
+  "score": 0.0412
+ },
+ {
+  "module": "cron",
+  "total": 65,
+  "killed": 52,
+  "survived": 13,
+  "timeouts": 0,
+  "score": 0.8
+ },
+ {
+  "module": "crypto_addresses/bsc_address",
+  "total": 8,
+  "killed": 7,
+  "survived": 1,
+  "timeouts": 0,
+  "score": 0.875
+ },
+ {
+  "module": "crypto_addresses/btc_address",
+  "total": 30,
+  "killed": 27,
+  "survived": 3,
+  "timeouts": 0,
+  "score": 0.9
+ },
+ {
+  "module": "crypto_addresses/eth_address",
+  "total": 35,
+  "killed": 26,
+  "survived": 9,
+  "timeouts": 0,
+  "score": 0.7429
+ },
+ {
+  "module": "crypto_addresses/trx_address",
+  "total": 35,
+  "killed": 30,
+  "survived": 5,
+  "timeouts": 0,
+  "score": 0.8571
+ },
+ {
+  "module": "domain",
+  "total": 82,
+  "killed": 53,
+  "survived": 29,
+  "timeouts": 0,
+  "score": 0.6463
+ },
+ {
+  "module": "email",
+  "total": 47,
+  "killed": 31,
+  "survived": 16,
+  "timeouts": 0,
+  "score": 0.6596
+ },
+ {
+  "module": "encoding",
+  "total": 17,
+  "killed": 13,
+  "survived": 4,
+  "timeouts": 0,
+  "score": 0.7647
+ },
+ {
+  "module": "finance",
+  "total": 183,
+  "killed": 136,
+  "survived": 47,
+  "timeouts": 0,
+  "score": 0.7432
+ },
+ {
+  "module": "hashes",
+  "total": 24,
+  "killed": 18,
+  "survived": 6,
+  "timeouts": 0,
+  "score": 0.75
+ },
+ {
+  "module": "hostname",
+  "total": 52,
+  "killed": 38,
+  "survived": 14,
+  "timeouts": 0,
+  "score": 0.7308
+ },
+ {
+  "module": "i18n/es",
+  "total": 86,
+  "killed": 82,
+  "survived": 4,
+  "timeouts": 0,
+  "score": 0.9535
+ },
+ {
+  "module": "i18n/fi",
+  "total": 75,
+  "killed": 63,
+  "survived": 12,
+  "timeouts": 0,
+  "score": 0.84
+ },
+ {
+  "module": "i18n/fr",
+  "total": 71,
+  "killed": 63,
+  "survived": 8,
+  "timeouts": 0,
+  "score": 0.8873
+ },
+ {
+  "module": "i18n/ind",
+  "total": 4,
+  "killed": 4,
+  "survived": 0,
+  "timeouts": 0,
+  "score": 1.0
+ },
+ {
+  "module": "i18n/ru",
+  "total": 80,
+  "killed": 76,
+  "survived": 4,
+  "timeouts": 0,
+  "score": 0.95
+ },
+ {
+  "module": "iban",
+  "total": 19,
+  "killed": 18,
+  "survived": 1,
+  "timeouts": 0,
+  "score": 0.9474
+ },
+ {
+  "module": "ip_address",
+  "total": 41,
+  "killed": 35,
+  "survived": 6,
+  "timeouts": 0,
+  "score": 0.8537
+ },
+ {
+  "module": "length",
+  "total": 12,
+  "killed": 8,
+  "survived": 4,
+  "timeouts": 0,
+  "score": 0.6667
+ },
+ {
+  "module": "mac_address",
+  "total": 10,
+  "killed": 7,
+  "survived": 3,
+  "timeouts": 0,
+  "score": 0.7
+ },
+ {
+  "module": "slug",
+  "total": 5,
+  "killed": 5,
+  "survived": 0,
+  "timeouts": 0,
+  "score": 1.0
+ },
+ {
+  "module": "uri",
+  "total": 64,
+  "killed": 39,
+  "survived": 25,
+  "timeouts": 0,
+  "score": 0.6094
+ },
+ {
+  "module": "url",
+  "total": 120,
+  "killed": 67,
+  "survived": 53,
+  "timeouts": 0,
+  "score": 0.5583
+ },
+ {
+  "module": "utils",
+  "total": 23,
+  "killed": 20,
+  "survived": 3,
+  "timeouts": 0,
+  "score": 0.8696
+ },
+ {
+  "module": "uuid",
+  "total": 8,
+  "killed": 6,
+  "survived": 2,
+  "timeouts": 0,
+  "score": 0.75
+ }
+]

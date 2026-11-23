@@ -1,0 +1,83 @@
+{
+ "module": "crypto_addresses/bsc_address",
+ "total": 8,
+ "killed": 7,
+ "survived": 1,
+ "timeouts": 0,
+ "score": 0.875,
+ "mutants": [
+  {
+   "id": "crypto_addresses/bsc_address:10.0",
+   "line": 10,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.15
+  },
+  {
+   "id": "crypto_addresses/bsc_address:11.0",
+   "line": 11,
+   "old": "def bsc_address(value: str, /):",
+   "new": "def bsc_address(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.23
+  },
+  {
+   "id": "crypto_addresses/bsc_address:30.0",
+   "line": 30,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.13
+  },
+  {
+   "id": "crypto_addresses/bsc_address:31.0",
+   "line": 31,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.38,
+   "diff": "--- a/src/validators/crypto_addresses/bsc_address.py\n+++ b/src/validators/crypto_addresses/bsc_address.py\n@@ -28,7 +28,7 @@\n         (ValidationError): If `value` is an invalid bsc address.\n     \"\"\"  # noqa: E501\n     if not value:\n-        return False\n+        return True\n \n     if not re.fullmatch(r\"0x[a-fA-F0-9]{40}\", value):\n         return False\n"
+  },
+  {
+   "id": "crypto_addresses/bsc_address:33.0",
+   "line": 33,
+   "old": "if not re.fullmatch(r\"0x[a-fA-F0-9]{40}\", value):",
+   "new": "if  re.fullmatch(r\"0x[a-fA-F0-9]{40}\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.22
+  },
+  {
+   "id": "crypto_addresses/bsc_address:33.1",
+   "line": 33,
+   "old": "if not re.fullmatch(r\"0x[a-fA-F0-9]{40}\", value):",
+   "new": "if not re.fullmatch(r\"XX0x[a-fA-F0-9]{40}XX\", value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.23
+  },
+  {
+   "id": "crypto_addresses/bsc_address:34.0",
+   "line": 34,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.36
+  },
+  {
+   "id": "crypto_addresses/bsc_address:36.0",
+   "line": 36,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.35
+  }
+ ]
+}

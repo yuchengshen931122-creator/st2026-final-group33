@@ -1,0 +1,84 @@
+{
+ "module": "uuid",
+ "total": 8,
+ "killed": 6,
+ "survived": 2,
+ "timeouts": 0,
+ "score": 0.75,
+ "mutants": [
+  {
+   "id": "uuid:12.0",
+   "line": 12,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.36
+  },
+  {
+   "id": "uuid:13.0",
+   "line": 13,
+   "old": "def uuid(value: Union[str, UUID], /):",
+   "new": "def uuid(value: Union[str, UUID], *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.43
+  },
+  {
+   "id": "uuid:34.0",
+   "line": 34,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.85
+  },
+  {
+   "id": "uuid:35.0",
+   "line": 35,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.22,
+   "diff": "--- a/src/validators/uuid.py\n+++ b/src/validators/uuid.py\n@@ -32,7 +32,7 @@\n         (ValidationError): If `value` is an invalid UUID.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n     if isinstance(value, UUID):\n         return True\n     try:\n"
+  },
+  {
+   "id": "uuid:37.0",
+   "line": 37,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.26
+  },
+  {
+   "id": "uuid:40.0",
+   "line": 40,
+   "old": "r\"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$\", value",
+   "new": "r\"XX^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$XX\", value",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.08,
+   "diff": "--- a/src/validators/uuid.py\n+++ b/src/validators/uuid.py\n@@ -37,7 +37,7 @@\n         return True\n     try:\n         return UUID(value) or re.match(\n-            r\"^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$\", value\n+            r\"XX^[0-9a-fA-F]{8}-([0-9a-fA-F]{4}-){3}[0-9a-fA-F]{12}$XX\", value\n         )\n     except ValueError:\n         return False\n"
+  },
+  {
+   "id": "uuid:41.0",
+   "line": 41,
+   "old": "return UUID(value) or re.match(",
+   "new": "return UUID(value) and re.match(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.07
+  },
+  {
+   "id": "uuid:43.0",
+   "line": 43,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.5
+  }
+ ]
+}

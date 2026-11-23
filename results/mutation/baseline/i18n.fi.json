@@ -1,0 +1,697 @@
+{
+ "module": "i18n/fi",
+ "total": 75,
+ "killed": 63,
+ "survived": 12,
+ "timeouts": 0,
+ "score": 0.84,
+ "mutants": [
+  {
+   "id": "i18n/fi:12.0",
+   "line": 12,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.72,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -8,8 +8,6 @@\n # local\n from validators.utils import validator\n \n-\n-@lru_cache\n def _business_id_pattern():\n     \"\"\"Business ID Pattern.\"\"\"\n     return re.compile(r\"^[0-9]{7}-[0-9]$\")\n"
+  },
+  {
+   "id": "i18n/fi:15.0",
+   "line": 15,
+   "old": "return re.compile(r\"^[0-9]{7}-[0-9]$\")",
+   "new": "return re.compile(r\"XX^[0-9]{7}-[0-9]$XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.4
+  },
+  {
+   "id": "i18n/fi:18.0",
+   "line": 18,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.44,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -14,8 +14,6 @@\n     \"\"\"Business ID Pattern.\"\"\"\n     return re.compile(r\"^[0-9]{7}-[0-9]$\")\n \n-\n-@lru_cache\n def _ssn_pattern(ssn_check_marks: str):\n     \"\"\"SSN Pattern.\"\"\"\n     return re.compile(\n"
+  },
+  {
+   "id": "i18n/fi:29.0",
+   "line": 29,
+   "old": "re.VERBOSE | re.ASCII,",
+   "new": "re.VERBOSE & re.ASCII,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.19
+  },
+  {
+   "id": "i18n/fi:33.0",
+   "line": 33,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.13
+  },
+  {
+   "id": "i18n/fi:34.0",
+   "line": 34,
+   "old": "def fi_business_id(value: str, /):",
+   "new": "def fi_business_id(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.9
+  },
+  {
+   "id": "i18n/fi:56.0",
+   "line": 56,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.08
+  },
+  {
+   "id": "i18n/fi:57.0",
+   "line": 57,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.03
+  },
+  {
+   "id": "i18n/fi:58.0",
+   "line": 58,
+   "old": "if not re.fullmatch(_business_id_pattern(), value):",
+   "new": "if  re.fullmatch(_business_id_pattern(), value):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.99
+  },
+  {
+   "id": "i18n/fi:59.0",
+   "line": 59,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.79
+  },
+  {
+   "id": "i18n/fi:60.0",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [8, 9, 10, 5, 8, 4, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.45
+  },
+  {
+   "id": "i18n/fi:60.1",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [7, 10, 10, 5, 8, 4, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.29
+  },
+  {
+   "id": "i18n/fi:60.2",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [7, 9, 11, 5, 8, 4, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.52
+  },
+  {
+   "id": "i18n/fi:60.3",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [7, 9, 10, 6, 8, 4, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "i18n/fi:60.4",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [7, 9, 10, 5, 9, 4, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.81
+  },
+  {
+   "id": "i18n/fi:60.5",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [7, 9, 10, 5, 8, 5, 2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.72
+  },
+  {
+   "id": "i18n/fi:60.6",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = [7, 9, 10, 5, 8, 4, 3]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.7
+  },
+  {
+   "id": "i18n/fi:60.7",
+   "line": 60,
+   "old": "factors = [7, 9, 10, 5, 8, 4, 2]",
+   "new": "factors = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.38
+  },
+  {
+   "id": "i18n/fi:61.0",
+   "line": 61,
+   "old": "numbers = map(int, value[:7])",
+   "new": "numbers = map(int, value[:8])",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.79,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -58,7 +58,7 @@\n     if not re.fullmatch(_business_id_pattern(), value):\n         return False\n     factors = [7, 9, 10, 5, 8, 4, 2]\n-    numbers = map(int, value[:7])\n+    numbers = map(int, value[:8])\n     checksum = int(value[8])\n     modulo = sum(f * n for f, n in zip(factors, numbers)) % 11\n     return (11 - modulo == checksum) or (modulo == checksum == 0)\n"
+  },
+  {
+   "id": "i18n/fi:61.1",
+   "line": 61,
+   "old": "numbers = map(int, value[:7])",
+   "new": "numbers = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "i18n/fi:62.0",
+   "line": 62,
+   "old": "checksum = int(value[8])",
+   "new": "checksum = int(value[9])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.13
+  },
+  {
+   "id": "i18n/fi:62.1",
+   "line": 62,
+   "old": "checksum = int(value[8])",
+   "new": "checksum = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.84
+  },
+  {
+   "id": "i18n/fi:63.0",
+   "line": 63,
+   "old": "modulo = sum(f * n for f, n in zip(factors, numbers)) % 11",
+   "new": "modulo = sum(f / n for f, n in zip(factors, numbers)) % 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.07
+  },
+  {
+   "id": "i18n/fi:63.1",
+   "line": 63,
+   "old": "modulo = sum(f * n for f, n in zip(factors, numbers)) % 11",
+   "new": "modulo = sum(f * n for f, n in zip(factors, numbers)) / 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.93
+  },
+  {
+   "id": "i18n/fi:63.2",
+   "line": 63,
+   "old": "modulo = sum(f * n for f, n in zip(factors, numbers)) % 11",
+   "new": "modulo = sum(f * n for f, n in zip(factors, numbers)) % 12",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.14
+  },
+  {
+   "id": "i18n/fi:63.3",
+   "line": 63,
+   "old": "modulo = sum(f * n for f, n in zip(factors, numbers)) % 11",
+   "new": "modulo = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.27
+  },
+  {
+   "id": "i18n/fi:64.0",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (12 - modulo == checksum) or (modulo == checksum == 0)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.49
+  },
+  {
+   "id": "i18n/fi:64.1",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (11 + modulo == checksum) or (modulo == checksum == 0)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.56
+  },
+  {
+   "id": "i18n/fi:64.2",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (11 - modulo != checksum) or (modulo == checksum == 0)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.64
+  },
+  {
+   "id": "i18n/fi:64.3",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (11 - modulo == checksum) or (modulo != checksum == 0)",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.27,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -61,7 +61,7 @@\n     numbers = map(int, value[:7])\n     checksum = int(value[8])\n     modulo = sum(f * n for f, n in zip(factors, numbers)) % 11\n-    return (11 - modulo == checksum) or (modulo == checksum == 0)\n+    return (11 - modulo == checksum) or (modulo != checksum == 0)\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fi:64.4",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (11 - modulo == checksum) or (modulo == checksum != 0)",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.46,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -61,7 +61,7 @@\n     numbers = map(int, value[:7])\n     checksum = int(value[8])\n     modulo = sum(f * n for f, n in zip(factors, numbers)) % 11\n-    return (11 - modulo == checksum) or (modulo == checksum == 0)\n+    return (11 - modulo == checksum) or (modulo == checksum != 0)\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fi:64.5",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (11 - modulo == checksum) or (modulo == checksum == 1)",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.29,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -61,7 +61,7 @@\n     numbers = map(int, value[:7])\n     checksum = int(value[8])\n     modulo = sum(f * n for f, n in zip(factors, numbers)) % 11\n-    return (11 - modulo == checksum) or (modulo == checksum == 0)\n+    return (11 - modulo == checksum) or (modulo == checksum == 1)\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/fi:64.6",
+   "line": 64,
+   "old": "return (11 - modulo == checksum) or (modulo == checksum == 0)",
+   "new": "return (11 - modulo == checksum) and (modulo == checksum == 0)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.85
+  },
+  {
+   "id": "i18n/fi:67.0",
+   "line": 67,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.41
+  },
+  {
+   "id": "i18n/fi:68.0",
+   "line": 68,
+   "old": "def fi_ssn(value: str, /, *, allow_temporal_ssn: bool = True):",
+   "new": "def fi_ssn(value: str, *, *, allow_temporal_ssn: bool = True):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.15
+  },
+  {
+   "id": "i18n/fi:68.1",
+   "line": 68,
+   "old": "def fi_ssn(value: str, /, *, allow_temporal_ssn: bool = True):",
+   "new": "def fi_ssn(value: str, /, *, allow_temporal_ssn: bool = False):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.96
+  },
+  {
+   "id": "i18n/fi:93.0",
+   "line": 93,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.22
+  },
+  {
+   "id": "i18n/fi:94.0",
+   "line": 94,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.93
+  },
+  {
+   "id": "i18n/fi:95.0",
+   "line": 95,
+   "old": "ssn_check_marks = \"0123456789ABCDEFHJKLMNPRSTUVWXY\"",
+   "new": "ssn_check_marks = \"XX0123456789ABCDEFHJKLMNPRSTUVWXYXX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.67
+  },
+  {
+   "id": "i18n/fi:95.1",
+   "line": 95,
+   "old": "ssn_check_marks = \"0123456789ABCDEFHJKLMNPRSTUVWXY\"",
+   "new": "ssn_check_marks = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.58
+  },
+  {
+   "id": "i18n/fi:96.0",
+   "line": 96,
+   "old": "if not (result := re.fullmatch(_ssn_pattern(ssn_check_marks), value)):",
+   "new": "if  (result := re.fullmatch(_ssn_pattern(ssn_check_marks), value)):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.0
+  },
+  {
+   "id": "i18n/fi:97.0",
+   "line": 97,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.94
+  },
+  {
+   "id": "i18n/fi:98.0",
+   "line": 98,
+   "old": "gd = result.groupdict()",
+   "new": "gd = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.29
+  },
+  {
+   "id": "i18n/fi:99.0",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1801 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.89,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -96,7 +96,7 @@\n     if not (result := re.fullmatch(_ssn_pattern(ssn_check_marks), value)):\n         return False\n     gd = result.groupdict()\n-    century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n+    century = 1801 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n     birth_date = gd[\"date\"]\n     date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))\n     checksum = int(gd[\"date\"] + gd[\"serial\"])\n"
+  },
+  {
+   "id": "i18n/fi:99.1",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"XXcenturyXX\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.68
+  },
+  {
+   "id": "i18n/fi:99.2",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] != \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.05
+  },
+  {
+   "id": "i18n/fi:99.3",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] == \"XX+XX\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.44,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -96,7 +96,7 @@\n     if not (result := re.fullmatch(_ssn_pattern(ssn_check_marks), value)):\n         return False\n     gd = result.groupdict()\n-    century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n+    century = 1800 if gd[\"century\"] == \"XX+XX\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n     birth_date = gd[\"date\"]\n     date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))\n     checksum = int(gd[\"date\"] + gd[\"serial\"])\n"
+  },
+  {
+   "id": "i18n/fi:99.4",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] == \"+\" else 2001 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.32
+  },
+  {
+   "id": "i18n/fi:99.5",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"XXcenturyXX\"] in \"ABCDEF\" else 1900",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.55
+  },
+  {
+   "id": "i18n/fi:99.6",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] not in \"ABCDEF\" else 1900",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.39
+  },
+  {
+   "id": "i18n/fi:99.7",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"XXABCDEFXX\" else 1900",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.9,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -96,7 +96,7 @@\n     if not (result := re.fullmatch(_ssn_pattern(ssn_check_marks), value)):\n         return False\n     gd = result.groupdict()\n-    century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n+    century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"XXABCDEFXX\" else 1900\n     birth_date = gd[\"date\"]\n     date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))\n     checksum = int(gd[\"date\"] + gd[\"serial\"])\n"
+  },
+  {
+   "id": "i18n/fi:99.8",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1901",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.2
+  },
+  {
+   "id": "i18n/fi:99.9",
+   "line": 99,
+   "old": "century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900",
+   "new": "century = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.11
+  },
+  {
+   "id": "i18n/fi:100.0",
+   "line": 100,
+   "old": "birth_date = gd[\"date\"]",
+   "new": "birth_date = gd[\"XXdateXX\"]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.07
+  },
+  {
+   "id": "i18n/fi:100.1",
+   "line": 100,
+   "old": "birth_date = gd[\"date\"]",
+   "new": "birth_date = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.26
+  },
+  {
+   "id": "i18n/fi:101.0",
+   "line": 101,
+   "old": "date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "new": "date(century - int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.41,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -98,7 +98,7 @@\n     gd = result.groupdict()\n     century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n     birth_date = gd[\"date\"]\n-    date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))\n+    date(century - int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))\n     checksum = int(gd[\"date\"] + gd[\"serial\"])\n     return (\n         int(gd[\"serial\"]) >= 2\n"
+  },
+  {
+   "id": "i18n/fi:101.1",
+   "line": 101,
+   "old": "date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "new": "date(century + int(birth_date[5:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.79,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -98,7 +98,7 @@\n     gd = result.groupdict()\n     century = 1800 if gd[\"century\"] == \"+\" else 2000 if gd[\"century\"] in \"ABCDEF\" else 1900\n     birth_date = gd[\"date\"]\n-    date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))\n+    date(century + int(birth_date[5:]), int(birth_date[2:4]), int(birth_date[:2]))\n     checksum = int(gd[\"date\"] + gd[\"serial\"])\n     return (\n         int(gd[\"serial\"]) >= 2\n"
+  },
+  {
+   "id": "i18n/fi:101.2",
+   "line": 101,
+   "old": "date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "new": "date(century + int(birth_date[4:]), int(birth_date[3:4]), int(birth_date[:2]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.44
+  },
+  {
+   "id": "i18n/fi:101.3",
+   "line": 101,
+   "old": "date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "new": "date(century + int(birth_date[4:]), int(birth_date[2:5]), int(birth_date[:2]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.36
+  },
+  {
+   "id": "i18n/fi:101.4",
+   "line": 101,
+   "old": "date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:2]))",
+   "new": "date(century + int(birth_date[4:]), int(birth_date[2:4]), int(birth_date[:3]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.41
+  },
+  {
+   "id": "i18n/fi:102.0",
+   "line": 102,
+   "old": "checksum = int(gd[\"date\"] + gd[\"serial\"])",
+   "new": "checksum = int(gd[\"XXdateXX\"] + gd[\"serial\"])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.31
+  },
+  {
+   "id": "i18n/fi:102.1",
+   "line": 102,
+   "old": "checksum = int(gd[\"date\"] + gd[\"serial\"])",
+   "new": "checksum = int(gd[\"date\"] - gd[\"serial\"])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "i18n/fi:102.2",
+   "line": 102,
+   "old": "checksum = int(gd[\"date\"] + gd[\"serial\"])",
+   "new": "checksum = int(gd[\"date\"] + gd[\"XXserialXX\"])",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.59
+  },
+  {
+   "id": "i18n/fi:102.3",
+   "line": 102,
+   "old": "checksum = int(gd[\"date\"] + gd[\"serial\"])",
+   "new": "checksum = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "i18n/fi:104.0",
+   "line": 104,
+   "old": "int(gd[\"serial\"]) >= 2",
+   "new": "int(gd[\"XXserialXX\"]) >= 2",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.77
+  },
+  {
+   "id": "i18n/fi:104.1",
+   "line": 104,
+   "old": "int(gd[\"serial\"]) >= 2",
+   "new": "int(gd[\"serial\"]) > 2",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.35
+  },
+  {
+   "id": "i18n/fi:104.2",
+   "line": 104,
+   "old": "int(gd[\"serial\"]) >= 2",
+   "new": "int(gd[\"serial\"]) >= 3",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.78
+  },
+  {
+   "id": "i18n/fi:105.0",
+   "line": 105,
+   "old": "and (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)",
+   "new": "and (allow_temporal_ssn or int(gd[\"XXserialXX\"]) <= 899)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.34
+  },
+  {
+   "id": "i18n/fi:105.1",
+   "line": 105,
+   "old": "and (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)",
+   "new": "and (allow_temporal_ssn or int(gd[\"serial\"]) < 899)",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.4,
+   "diff": "--- a/src/validators/i18n/fi.py\n+++ b/src/validators/i18n/fi.py\n@@ -102,6 +102,6 @@\n     checksum = int(gd[\"date\"] + gd[\"serial\"])\n     return (\n         int(gd[\"serial\"]) >= 2\n-        and (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)\n+        and (allow_temporal_ssn or int(gd[\"serial\"]) < 899)\n         and ssn_check_marks[checksum % len(ssn_check_marks)] == gd[\"checksum\"]\n     )\n"
+  },
+  {
+   "id": "i18n/fi:105.2",
+   "line": 105,
+   "old": "and (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)",
+   "new": "and (allow_temporal_ssn or int(gd[\"serial\"]) <= 900)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.79
+  },
+  {
+   "id": "i18n/fi:105.3",
+   "line": 105,
+   "old": "and (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)",
+   "new": "and (allow_temporal_ssn and int(gd[\"serial\"]) <= 899)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.9
+  },
+  {
+   "id": "i18n/fi:106.0",
+   "line": 106,
+   "old": "and ssn_check_marks[checksum % len(ssn_check_marks)] == gd[\"checksum\"]",
+   "new": "and ssn_check_marks[checksum / len(ssn_check_marks)] == gd[\"checksum\"]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.26
+  },
+  {
+   "id": "i18n/fi:106.1",
+   "line": 106,
+   "old": "and ssn_check_marks[checksum % len(ssn_check_marks)] == gd[\"checksum\"]",
+   "new": "and ssn_check_marks[checksum % len(ssn_check_marks)] != gd[\"checksum\"]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.36
+  },
+  {
+   "id": "i18n/fi:106.2",
+   "line": 106,
+   "old": "and ssn_check_marks[checksum % len(ssn_check_marks)] == gd[\"checksum\"]",
+   "new": "and ssn_check_marks[checksum % len(ssn_check_marks)] == gd[\"XXchecksumXX\"]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.07
+  },
+  {
+   "id": "i18n/fi:106.3",
+   "line": 106,
+   "old": "int(gd[\"serial\"]) >= 2\nand (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)",
+   "new": "int(gd[\"serial\"]) >= 2 or (allow_temporal_ssn or int(gd[\"serial\"]) <= 899)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.14
+  }
+ ]
+}

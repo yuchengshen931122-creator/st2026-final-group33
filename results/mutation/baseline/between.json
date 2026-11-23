@@ -1,0 +1,149 @@
+{
+ "module": "between",
+ "total": 15,
+ "killed": 11,
+ "survived": 4,
+ "timeouts": 0,
+ "score": 0.7333,
+ "mutants": [
+  {
+   "id": "between:11.0",
+   "line": 11,
+   "old": "PossibleValueTypes = TypeVar(\"PossibleValueTypes\", int, float, str, datetime, None)",
+   "new": "PossibleValueTypes = TypeVar(\"XXPossibleValueTypesXX\", int, float, str, datetime, None)",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.61,
+   "diff": "--- a/src/validators/between.py\n+++ b/src/validators/between.py\n@@ -8,7 +8,7 @@\n from ._extremes import AbsMax, AbsMin\n from .utils import validator\n \n-PossibleValueTypes = TypeVar(\"PossibleValueTypes\", int, float, str, datetime, None)\n+PossibleValueTypes = TypeVar(\"XXPossibleValueTypesXX\", int, float, str, datetime, None)\n \n \n @validator\n"
+  },
+  {
+   "id": "between:11.1",
+   "line": 11,
+   "old": "PossibleValueTypes = TypeVar(\"PossibleValueTypes\", int, float, str, datetime, None)",
+   "new": "PossibleValueTypes = None",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.23,
+   "diff": "--- a/src/validators/between.py\n+++ b/src/validators/between.py\n@@ -8,7 +8,7 @@\n from ._extremes import AbsMax, AbsMin\n from .utils import validator\n \n-PossibleValueTypes = TypeVar(\"PossibleValueTypes\", int, float, str, datetime, None)\n+PossibleValueTypes = None\n \n \n @validator\n"
+  },
+  {
+   "id": "between:14.0",
+   "line": 14,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.72
+  },
+  {
+   "id": "between:17.0",
+   "line": 17,
+   "old": "/,",
+   "new": "*,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.46
+  },
+  {
+   "id": "between:65.0",
+   "line": 65,
+   "old": "if value is None:",
+   "new": "if value is not None:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.82
+  },
+  {
+   "id": "between:66.0",
+   "line": 66,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.72
+  },
+  {
+   "id": "between:68.0",
+   "line": 68,
+   "old": "if max_val is None:",
+   "new": "if max_val is not None:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.15
+  },
+  {
+   "id": "between:69.0",
+   "line": 69,
+   "old": "max_val = AbsMax()",
+   "new": "max_val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.12
+  },
+  {
+   "id": "between:70.0",
+   "line": 70,
+   "old": "if min_val is None:",
+   "new": "if min_val is not None:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.16
+  },
+  {
+   "id": "between:71.0",
+   "line": 71,
+   "old": "min_val = AbsMin()",
+   "new": "min_val = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.73
+  },
+  {
+   "id": "between:74.0",
+   "line": 74,
+   "old": "if min_val > max_val:",
+   "new": "if min_val >= max_val:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.12
+  },
+  {
+   "id": "between:75.0",
+   "line": 75,
+   "old": "raise ValueError(\"`min_val` cannot be greater than `max_val`\")",
+   "new": "raise ValueError(\"XX`min_val` cannot be greater than `max_val`XX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.13,
+   "diff": "--- a/src/validators/between.py\n+++ b/src/validators/between.py\n@@ -72,7 +72,7 @@\n \n     try:\n         if min_val > max_val:\n-            raise ValueError(\"`min_val` cannot be greater than `max_val`\")\n+            raise ValueError(\"XX`min_val` cannot be greater than `max_val`XX\")\n     except TypeError as err:\n         raise TypeError(\"Comparison type mismatch\") from err\n \n"
+  },
+  {
+   "id": "between:77.0",
+   "line": 77,
+   "old": "raise TypeError(\"Comparison type mismatch\") from err",
+   "new": "raise TypeError(\"XXComparison type mismatchXX\") from err",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.37,
+   "diff": "--- a/src/validators/between.py\n+++ b/src/validators/between.py\n@@ -74,6 +74,6 @@\n         if min_val > max_val:\n             raise ValueError(\"`min_val` cannot be greater than `max_val`\")\n     except TypeError as err:\n-        raise TypeError(\"Comparison type mismatch\") from err\n+        raise TypeError(\"XXComparison type mismatchXX\") from err\n \n     return min_val <= value <= max_val\n"
+  },
+  {
+   "id": "between:79.0",
+   "line": 79,
+   "old": "return min_val <= value <= max_val",
+   "new": "return min_val < value <= max_val",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.14
+  },
+  {
+   "id": "between:79.1",
+   "line": 79,
+   "old": "return min_val <= value <= max_val",
+   "new": "return min_val <= value < max_val",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.09
+  }
+ ]
+}

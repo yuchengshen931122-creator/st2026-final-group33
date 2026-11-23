@@ -1,0 +1,777 @@
+{
+ "module": "domain",
+ "total": 82,
+ "killed": 53,
+ "survived": 29,
+ "timeouts": 0,
+ "score": 0.6463,
+ "mutants": [
+  {
+   "id": "domain:18.0",
+   "line": 18,
+   "old": "_full_cache: Optional[Set[str]] = None",
+   "new": "_full_cache: Optional[Set[str]] = \"\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.24
+  },
+  {
+   "id": "domain:20.0",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"XXCOMXX\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.4,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"XXCOMXX\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.1",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"XXORGXX\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.63,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"XXORGXX\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.2",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"XXRUXX\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.59,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"XXRUXX\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.3",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"XXDEXX\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.21,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"XXDEXX\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.4",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"XXNETXX\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.79,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"XXNETXX\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.5",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"XXBRXX\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.93,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"XXBRXX\", \"UK\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.6",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"XXUKXX\", \"JP\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.66,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"XXUKXX\", \"JP\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.7",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"XXJPXX\", \"FR\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.4,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"XXJPXX\", \"FR\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.8",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"XXFRXX\", \"IT\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.33,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"XXFRXX\", \"IT\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.9",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"XXITXX\"}",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.62,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -17,7 +17,7 @@\n \n     _full_cache: Optional[Set[str]] = None\n     # source: https://www.statista.com/statistics/265677\n-    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}\n+    _popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"XXITXX\"}\n     _popular_cache.add(\"ONION\")\n \n     @classmethod\n"
+  },
+  {
+   "id": "domain:20.10",
+   "line": 20,
+   "old": "_popular_cache = {\"COM\", \"ORG\", \"RU\", \"DE\", \"NET\", \"BR\", \"UK\", \"JP\", \"FR\", \"IT\"}",
+   "new": "_popular_cache = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.04
+  },
+  {
+   "id": "domain:21.0",
+   "line": 21,
+   "old": "_popular_cache.add(\"ONION\")",
+   "new": "_popular_cache.add(\"XXONIONXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.98
+  },
+  {
+   "id": "domain:23.0",
+   "line": 23,
+   "old": "@classmethod",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.19
+  },
+  {
+   "id": "domain:25.0",
+   "line": 25,
+   "old": "with Path(__file__).parent.joinpath(\"_tld.txt\").open() as tld_f:",
+   "new": "with Path(__file__).parent.joinpath(\"XX_tld.txtXX\").open() as tld_f:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.1
+  },
+  {
+   "id": "domain:26.0",
+   "line": 26,
+   "old": "_ = next(tld_f)  # ignore the first line",
+   "new": "_ = None  # ignore the first line",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.18,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -23,7 +23,7 @@\n     @classmethod\n     def _retrieve(cls):\n         with Path(__file__).parent.joinpath(\"_tld.txt\").open() as tld_f:\n-            _ = next(tld_f)  # ignore the first line\n+            _ = None  # ignore the first line\n             for line in tld_f:\n                 yield line.strip()\n \n"
+  },
+  {
+   "id": "domain:30.0",
+   "line": 30,
+   "old": "@classmethod",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.78
+  },
+  {
+   "id": "domain:32.0",
+   "line": 32,
+   "old": "if tld in cls._popular_cache:",
+   "new": "if tld not in cls._popular_cache:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.86
+  },
+  {
+   "id": "domain:33.0",
+   "line": 33,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.32
+  },
+  {
+   "id": "domain:34.0",
+   "line": 34,
+   "old": "if cls._full_cache is None:",
+   "new": "if cls._full_cache is not None:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.24
+  },
+  {
+   "id": "domain:35.0",
+   "line": 35,
+   "old": "if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":",
+   "new": "if environ.get(\"XXPYVLD_CACHE_TLDXX\") == \"True\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.59,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -32,7 +32,7 @@\n         if tld in cls._popular_cache:\n             return True\n         if cls._full_cache is None:\n-            if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":\n+            if environ.get(\"XXPYVLD_CACHE_TLDXX\") == \"True\":\n                 cls._full_cache = set(cls._retrieve())\n             else:\n                 return tld in cls._retrieve()\n"
+  },
+  {
+   "id": "domain:35.1",
+   "line": 35,
+   "old": "if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":",
+   "new": "if environ.get(\"PYVLD_CACHE_TLD\") != \"True\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.56,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -32,7 +32,7 @@\n         if tld in cls._popular_cache:\n             return True\n         if cls._full_cache is None:\n-            if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":\n+            if environ.get(\"PYVLD_CACHE_TLD\") != \"True\":\n                 cls._full_cache = set(cls._retrieve())\n             else:\n                 return tld in cls._retrieve()\n"
+  },
+  {
+   "id": "domain:35.2",
+   "line": 35,
+   "old": "if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":",
+   "new": "if environ.get(\"PYVLD_CACHE_TLD\") == \"XXTrueXX\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.27,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -32,7 +32,7 @@\n         if tld in cls._popular_cache:\n             return True\n         if cls._full_cache is None:\n-            if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":\n+            if environ.get(\"PYVLD_CACHE_TLD\") == \"XXTrueXX\":\n                 cls._full_cache = set(cls._retrieve())\n             else:\n                 return tld in cls._retrieve()\n"
+  },
+  {
+   "id": "domain:36.0",
+   "line": 36,
+   "old": "cls._full_cache = set(cls._retrieve())",
+   "new": "cls._full_cache = None",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.15,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -33,7 +33,7 @@\n             return True\n         if cls._full_cache is None:\n             if environ.get(\"PYVLD_CACHE_TLD\") == \"True\":\n-                cls._full_cache = set(cls._retrieve())\n+                cls._full_cache = None\n             else:\n                 return tld in cls._retrieve()\n         return tld in cls._full_cache\n"
+  },
+  {
+   "id": "domain:38.0",
+   "line": 38,
+   "old": "return tld in cls._retrieve()",
+   "new": "return tld not in cls._retrieve()",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.94
+  },
+  {
+   "id": "domain:39.0",
+   "line": 39,
+   "old": "return tld in cls._full_cache",
+   "new": "return tld not in cls._full_cache",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.21,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -36,7 +36,7 @@\n                 cls._full_cache = set(cls._retrieve())\n             else:\n                 return tld in cls._retrieve()\n-        return tld in cls._full_cache\n+        return tld not in cls._full_cache\n \n \n def _relies_on_idna_mapping(value: str):\n"
+  },
+  {
+   "id": "domain:52.0",
+   "line": 52,
+   "old": "return not value.isascii() and (",
+   "new": "return  value.isascii() and (",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.68
+  },
+  {
+   "id": "domain:53.0",
+   "line": 53,
+   "old": "normalize(\"NFKC\", value) != value",
+   "new": "normalize(\"XXNFKCXX\", value) != value",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.3
+  },
+  {
+   "id": "domain:53.1",
+   "line": 53,
+   "old": "normalize(\"NFKC\", value) != value",
+   "new": "normalize(\"NFKC\", value) == value",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.35
+  },
+  {
+   "id": "domain:54.0",
+   "line": 54,
+   "old": "or any(in_table_b1(char) or char in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "new": "or any(in_table_b1(char) or char not in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.63
+  },
+  {
+   "id": "domain:54.1",
+   "line": 54,
+   "old": "or any(in_table_b1(char) or char in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "new": "or any(in_table_b1(char) or char in \"XX\\u3002\\uff0e\\uff61XX\" for char in value)",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.77,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -51,7 +51,7 @@\n     \"\"\"\n     return not value.isascii() and (\n         normalize(\"NFKC\", value) != value\n-        or any(in_table_b1(char) or char in \"\\u3002\\uff0e\\uff61\" for char in value)\n+        or any(in_table_b1(char) or char in \"XX\\u3002\\uff0e\\uff61XX\" for char in value)\n     )\n \n \n"
+  },
+  {
+   "id": "domain:54.2",
+   "line": 54,
+   "old": "or any(in_table_b1(char) or char in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "new": "or any(in_table_b1(char) and char in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.64
+  },
+  {
+   "id": "domain:54.3",
+   "line": 54,
+   "old": "normalize(\"NFKC\", value) != value\nor any(in_table_b1(char) or char in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "new": "normalize(\"NFKC\", value) != value and any(in_table_b1(char) or char in \"\\u3002\\uff0e\\uff61\" for char in value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.6
+  },
+  {
+   "id": "domain:55.0",
+   "line": 55,
+   "old": "return not value.isascii() and (",
+   "new": "return not value.isascii() or (",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.46
+  },
+  {
+   "id": "domain:58.0",
+   "line": 58,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.43
+  },
+  {
+   "id": "domain:60.0",
+   "line": 60,
+   "old": "value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False",
+   "new": "value: str, *, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.62
+  },
+  {
+   "id": "domain:60.1",
+   "line": 60,
+   "old": "value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False",
+   "new": "value: str, /, *, consider_tld: bool = True, rfc_1034: bool = False, rfc_2782: bool = False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.22
+  },
+  {
+   "id": "domain:60.2",
+   "line": 60,
+   "old": "value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False",
+   "new": "value: str, /, *, consider_tld: bool = False, rfc_1034: bool = True, rfc_2782: bool = False",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.4,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -57,7 +57,7 @@\n \n @validator\n def domain(\n-    value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False\n+    value: str, /, *, consider_tld: bool = False, rfc_1034: bool = True, rfc_2782: bool = False\n ):\n     \"\"\"Return whether or not given value is a valid domain.\n \n"
+  },
+  {
+   "id": "domain:60.3",
+   "line": 60,
+   "old": "value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False",
+   "new": "value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = True",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.77,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -57,7 +57,7 @@\n \n @validator\n def domain(\n-    value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = False\n+    value: str, /, *, consider_tld: bool = False, rfc_1034: bool = False, rfc_2782: bool = True\n ):\n     \"\"\"Return whether or not given value is a valid domain.\n \n"
+  },
+  {
+   "id": "domain:94.0",
+   "line": 94,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.3
+  },
+  {
+   "id": "domain:95.0",
+   "line": 95,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.56,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -92,7 +92,7 @@\n         (UnicodeError): If `value` cannot be encoded into `idna` or decoded into `utf-8`.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n \n     try:\n         if _relies_on_idna_mapping(value):\n"
+  },
+  {
+   "id": "domain:99.0",
+   "line": 99,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.62
+  },
+  {
+   "id": "domain:101.0",
+   "line": 101,
+   "old": "if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():",
+   "new": "if value.rstrip(\"XX.XX\").rsplit(\".\", 1)[-1].isdecimal():",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.53,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -98,7 +98,7 @@\n         if _relies_on_idna_mapping(value):\n             return False\n \n-        if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():\n+        if value.rstrip(\"XX.XX\").rsplit(\".\", 1)[-1].isdecimal():\n             # ref: RFC 1123 (2.1) and RFC 3696 (2), a TLD is not all-numeric. An\n             # all-digit IDN label like \"\\u0661\" is, but encodes to a letter-final A-label.\n             return False\n"
+  },
+  {
+   "id": "domain:101.1",
+   "line": 101,
+   "old": "if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():",
+   "new": "if value.rstrip(\".\").rsplit(\"XX.XX\", 1)[-1].isdecimal():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.03
+  },
+  {
+   "id": "domain:101.2",
+   "line": 101,
+   "old": "if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():",
+   "new": "if value.rstrip(\".\").rsplit(\".\", 2)[-1].isdecimal():",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.34,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -98,7 +98,7 @@\n         if _relies_on_idna_mapping(value):\n             return False\n \n-        if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():\n+        if value.rstrip(\".\").rsplit(\".\", 2)[-1].isdecimal():\n             # ref: RFC 1123 (2.1) and RFC 3696 (2), a TLD is not all-numeric. An\n             # all-digit IDN label like \"\\u0661\" is, but encodes to a letter-final A-label.\n             return False\n"
+  },
+  {
+   "id": "domain:101.3",
+   "line": 101,
+   "old": "if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():",
+   "new": "if value.rstrip(\".\").rsplit(\".\", 1)[+1].isdecimal():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.23
+  },
+  {
+   "id": "domain:101.4",
+   "line": 101,
+   "old": "if value.rstrip(\".\").rsplit(\".\", 1)[-1].isdecimal():",
+   "new": "if value.rstrip(\".\").rsplit(\".\", 1)[-2].isdecimal():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.47
+  },
+  {
+   "id": "domain:104.0",
+   "line": 104,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.2
+  },
+  {
+   "id": "domain:106.0",
+   "line": 106,
+   "old": "service_record = r\"_\" if rfc_2782 else \"\"",
+   "new": "service_record = r\"XX_XX\" if rfc_2782 else \"\"",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.78,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -103,7 +103,7 @@\n             # all-digit IDN label like \"\\u0661\" is, but encodes to a letter-final A-label.\n             return False\n \n-        service_record = r\"_\" if rfc_2782 else \"\"\n+        service_record = r\"XX_XX\" if rfc_2782 else \"\"\n         trailing_dot = r\"\\.?$\" if rfc_1034 else r\"$\"\n \n         encoded = value.encode(\"idna\").decode(\"utf-8\")\n"
+  },
+  {
+   "id": "domain:106.1",
+   "line": 106,
+   "old": "service_record = r\"_\" if rfc_2782 else \"\"",
+   "new": "service_record = r\"_\" if rfc_2782 else \"XXXX\"",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.45,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -103,7 +103,7 @@\n             # all-digit IDN label like \"\\u0661\" is, but encodes to a letter-final A-label.\n             return False\n \n-        service_record = r\"_\" if rfc_2782 else \"\"\n+        service_record = r\"_\" if rfc_2782 else \"XXXX\"\n         trailing_dot = r\"\\.?$\" if rfc_1034 else r\"$\"\n \n         encoded = value.encode(\"idna\").decode(\"utf-8\")\n"
+  },
+  {
+   "id": "domain:106.2",
+   "line": 106,
+   "old": "service_record = r\"_\" if rfc_2782 else \"\"",
+   "new": "service_record = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.06
+  },
+  {
+   "id": "domain:107.0",
+   "line": 107,
+   "old": "trailing_dot = r\"\\.?$\" if rfc_1034 else r\"$\"",
+   "new": "trailing_dot = r\"XX\\.?$XX\" if rfc_1034 else r\"$\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.14
+  },
+  {
+   "id": "domain:107.1",
+   "line": 107,
+   "old": "trailing_dot = r\"\\.?$\" if rfc_1034 else r\"$\"",
+   "new": "trailing_dot = r\"\\.?$\" if rfc_1034 else r\"XX$XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.95
+  },
+  {
+   "id": "domain:107.2",
+   "line": 107,
+   "old": "trailing_dot = r\"\\.?$\" if rfc_1034 else r\"$\"",
+   "new": "trailing_dot = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.01
+  },
+  {
+   "id": "domain:109.0",
+   "line": 109,
+   "old": "encoded = value.encode(\"idna\").decode(\"utf-8\")",
+   "new": "encoded = value.encode(\"XXidnaXX\").decode(\"utf-8\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.61
+  },
+  {
+   "id": "domain:109.1",
+   "line": 109,
+   "old": "encoded = value.encode(\"idna\").decode(\"utf-8\")",
+   "new": "encoded = value.encode(\"idna\").decode(\"XXutf-8XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.75
+  },
+  {
+   "id": "domain:109.2",
+   "line": 109,
+   "old": "encoded = value.encode(\"idna\").decode(\"utf-8\")",
+   "new": "encoded = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.87
+  },
+  {
+   "id": "domain:110.0",
+   "line": 110,
+   "old": "if len(encoded.rstrip(\".\")) > 253:",
+   "new": "if len(encoded.rstrip(\"XX.XX\")) > 253:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.91,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -107,7 +107,7 @@\n         trailing_dot = r\"\\.?$\" if rfc_1034 else r\"$\"\n \n         encoded = value.encode(\"idna\").decode(\"utf-8\")\n-        if len(encoded.rstrip(\".\")) > 253:\n+        if len(encoded.rstrip(\"XX.XX\")) > 253:\n             # ref: RFC 1035, presentation form is limited to 253 characters\n             return False\n \n"
+  },
+  {
+   "id": "domain:110.1",
+   "line": 110,
+   "old": "if len(encoded.rstrip(\".\")) > 253:",
+   "new": "if len(encoded.rstrip(\".\")) >= 253:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.7
+  },
+  {
+   "id": "domain:110.2",
+   "line": 110,
+   "old": "if len(encoded.rstrip(\".\")) > 253:",
+   "new": "if len(encoded.rstrip(\".\")) > 254:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.62
+  },
+  {
+   "id": "domain:112.0",
+   "line": 112,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.91
+  },
+  {
+   "id": "domain:116.0",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld and  _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.8
+  },
+  {
+   "id": "domain:116.1",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\"XX.XX\").rsplit(\".\", 1)[-1].upper()):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.89,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -113,7 +113,7 @@\n \n         # IANA lists IDN TLDs in their ASCII (punycode) form,\n         # so look up the encoded TLD, not the raw one.\n-        if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):\n+        if consider_tld and not _IanaTLD.check(encoded.rstrip(\"XX.XX\").rsplit(\".\", 1)[-1].upper()):\n             return False\n \n         return not re.search(r\"\\s|__+\", value) and re.match(\n"
+  },
+  {
+   "id": "domain:116.2",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\"XX.XX\", 1)[-1].upper()):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.7
+  },
+  {
+   "id": "domain:116.3",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 2)[-1].upper()):",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.13,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -113,7 +113,7 @@\n \n         # IANA lists IDN TLDs in their ASCII (punycode) form,\n         # so look up the encoded TLD, not the raw one.\n-        if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):\n+        if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 2)[-1].upper()):\n             return False\n \n         return not re.search(r\"\\s|__+\", value) and re.match(\n"
+  },
+  {
+   "id": "domain:116.4",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[+1].upper()):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.66,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -113,7 +113,7 @@\n \n         # IANA lists IDN TLDs in their ASCII (punycode) form,\n         # so look up the encoded TLD, not the raw one.\n-        if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):\n+        if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[+1].upper()):\n             return False\n \n         return not re.search(r\"\\s|__+\", value) and re.match(\n"
+  },
+  {
+   "id": "domain:116.5",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-2].upper()):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.52
+  },
+  {
+   "id": "domain:116.6",
+   "line": 116,
+   "old": "if consider_tld and not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "new": "if consider_tld or not _IanaTLD.check(encoded.rstrip(\".\").rsplit(\".\", 1)[-1].upper()):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.44
+  },
+  {
+   "id": "domain:117.0",
+   "line": 117,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.53
+  },
+  {
+   "id": "domain:119.0",
+   "line": 119,
+   "old": "return not re.search(r\"\\s|__+\", value) and re.match(",
+   "new": "return  re.search(r\"\\s|__+\", value) and re.match(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.57
+  },
+  {
+   "id": "domain:119.1",
+   "line": 119,
+   "old": "return not re.search(r\"\\s|__+\", value) and re.match(",
+   "new": "return not re.search(r\"XX\\s|__+XX\", value) and re.match(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.29
+  },
+  {
+   "id": "domain:121.0",
+   "line": 121,
+   "old": "rf\"^(?:[a-z0-9{service_record}]\"",
+   "new": "rf\"XX^(?:[a-z0-9{service_record}]XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.44
+  },
+  {
+   "id": "domain:123.0",
+   "line": 123,
+   "old": "+ rf\"(?:[a-z0-9-{service_record}]{{0,61}}\"",
+   "new": "- rf\"(?:[a-z0-9-{service_record}]{{0,61}}\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  },
+  {
+   "id": "domain:123.1",
+   "line": 123,
+   "old": "+ rf\"(?:[a-z0-9-{service_record}]{{0,61}}\"",
+   "new": "+ rf\"XX(?:[a-z0-9-{service_record}]{{0,61}}XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.15
+  },
+  {
+   "id": "domain:125.0",
+   "line": 125,
+   "old": "+ rf\"[a-z0-9{service_record}])?\\.)\"",
+   "new": "- rf\"[a-z0-9{service_record}])?\\.)\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.02
+  },
+  {
+   "id": "domain:125.1",
+   "line": 125,
+   "old": "+ rf\"[a-z0-9{service_record}])?\\.)\"",
+   "new": "+ rf\"XX[a-z0-9{service_record}])?\\.)XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.38
+  },
+  {
+   "id": "domain:128.0",
+   "line": 128,
+   "old": "+ r\"+[a-z0-9][a-z0-9-]{0,61}\"",
+   "new": "- r\"+[a-z0-9][a-z0-9-]{0,61}\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.53
+  },
+  {
+   "id": "domain:128.1",
+   "line": 128,
+   "old": "+ r\"+[a-z0-9][a-z0-9-]{0,61}\"",
+   "new": "+ r\"XX+[a-z0-9][a-z0-9-]{0,61}XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.84
+  },
+  {
+   "id": "domain:130.0",
+   "line": 130,
+   "old": "+ rf\"[a-z]{trailing_dot}\",",
+   "new": "- rf\"[a-z]{trailing_dot}\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.72
+  },
+  {
+   "id": "domain:130.1",
+   "line": 130,
+   "old": "+ rf\"[a-z]{trailing_dot}\",",
+   "new": "+ rf\"XX[a-z]{trailing_dot}XX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.61
+  },
+  {
+   "id": "domain:133.0",
+   "line": 133,
+   "old": "return not re.search(r\"\\s|__+\", value) and re.match(",
+   "new": "return not re.search(r\"\\s|__+\", value) or re.match(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.08
+  },
+  {
+   "id": "domain:135.0",
+   "line": 135,
+   "old": "raise UnicodeError(f\"Unable to encode/decode {value}\") from err",
+   "new": "raise UnicodeError(f\"XXUnable to encode/decode {value}XX\") from err",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.45,
+   "diff": "--- a/src/validators/domain.py\n+++ b/src/validators/domain.py\n@@ -132,4 +132,4 @@\n             re.IGNORECASE,\n         )\n     except UnicodeError as err:\n-        raise UnicodeError(f\"Unable to encode/decode {value}\") from err\n+        raise UnicodeError(f\"XXUnable to encode/decode {value}XX\") from err\n"
+  }
+ ]
+}

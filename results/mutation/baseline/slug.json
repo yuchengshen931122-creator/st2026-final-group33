@@ -1,0 +1,55 @@
+{
+ "module": "slug",
+ "total": 5,
+ "killed": 5,
+ "survived": 0,
+ "timeouts": 0,
+ "score": 1.0,
+ "mutants": [
+  {
+   "id": "slug:9.0",
+   "line": 9,
+   "old": "_SLUG_REGEXP = re.compile(r\"^[a-z0-9]+(?:-[a-z0-9]+)*$\")",
+   "new": "_SLUG_REGEXP = re.compile(r\"XX^[a-z0-9]+(?:-[a-z0-9]+)*$XX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.41
+  },
+  {
+   "id": "slug:9.1",
+   "line": 9,
+   "old": "_SLUG_REGEXP = re.compile(r\"^[a-z0-9]+(?:-[a-z0-9]+)*$\")",
+   "new": "_SLUG_REGEXP = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.41
+  },
+  {
+   "id": "slug:12.0",
+   "line": 12,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.5
+  },
+  {
+   "id": "slug:13.0",
+   "line": 13,
+   "old": "def slug(value: str, /):",
+   "new": "def slug(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.0
+  },
+  {
+   "id": "slug:32.0",
+   "line": 32,
+   "old": "return _SLUG_REGEXP.fullmatch(value) is not None",
+   "new": "return _SLUG_REGEXP.fullmatch(value) is  None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  }
+ ]
+}

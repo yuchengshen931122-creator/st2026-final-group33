@@ -1,0 +1,167 @@
+{
+ "module": "encoding",
+ "total": 17,
+ "killed": 13,
+ "survived": 4,
+ "timeouts": 0,
+ "score": 0.7647,
+ "mutants": [
+  {
+   "id": "encoding:10.0",
+   "line": 10,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.0
+  },
+  {
+   "id": "encoding:11.0",
+   "line": 11,
+   "old": "def base16(value: str, /):",
+   "new": "def base16(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.71
+  },
+  {
+   "id": "encoding:30.0",
+   "line": 30,
+   "old": "return re.fullmatch(r\"(?:[0-9A-Fa-f]{2})+\", value) if value else False",
+   "new": "return re.fullmatch(r\"XX(?:[0-9A-Fa-f]{2})+XX\", value) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.01
+  },
+  {
+   "id": "encoding:30.1",
+   "line": 30,
+   "old": "return re.fullmatch(r\"(?:[0-9A-Fa-f]{2})+\", value) if value else False",
+   "new": "return re.fullmatch(r\"(?:[0-9A-Fa-f]{2})+\", value) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.17,
+   "diff": "--- a/src/validators/encoding.py\n+++ b/src/validators/encoding.py\n@@ -27,7 +27,7 @@\n         (Literal[True]): If `value` is a valid base16 encoding.\n         (ValidationError): If `value` is an invalid base16 encoding.\n     \"\"\"\n-    return re.fullmatch(r\"(?:[0-9A-Fa-f]{2})+\", value) if value else False\n+    return re.fullmatch(r\"(?:[0-9A-Fa-f]{2})+\", value) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "encoding:33.0",
+   "line": 33,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.88
+  },
+  {
+   "id": "encoding:34.0",
+   "line": 34,
+   "old": "def base32(value: str, /):",
+   "new": "def base32(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.22
+  },
+  {
+   "id": "encoding:53.0",
+   "line": 53,
+   "old": "r\"(?:[A-Z2-7]{8})*(?:[A-Z2-7]{2}(?:={6})?|[A-Z2-7]{4}(?:={4})?|\"",
+   "new": "r\"XX(?:[A-Z2-7]{8})*(?:[A-Z2-7]{2}(?:={6})?|[A-Z2-7]{4}(?:={4})?|XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.55
+  },
+  {
+   "id": "encoding:54.0",
+   "line": 54,
+   "old": "r\"[A-Z2-7]{5}(?:={3})?|[A-Z2-7]{7}=?)?\",",
+   "new": "r\"XX[A-Z2-7]{5}(?:={3})?|[A-Z2-7]{7}=?)?XX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.77
+  },
+  {
+   "id": "encoding:58.0",
+   "line": 58,
+   "old": "else False",
+   "new": "else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.3,
+   "diff": "--- a/src/validators/encoding.py\n+++ b/src/validators/encoding.py\n@@ -55,7 +55,7 @@\n             value,\n         )\n         if value\n-        else False\n+        else True\n     )\n \n \n"
+  },
+  {
+   "id": "encoding:62.0",
+   "line": 62,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.64
+  },
+  {
+   "id": "encoding:63.0",
+   "line": 63,
+   "old": "def base58(value: str, /):",
+   "new": "def base58(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.35
+  },
+  {
+   "id": "encoding:80.0",
+   "line": 80,
+   "old": "return re.fullmatch(r\"^[1-9A-HJ-NP-Za-km-z]+$\", value) if value else False",
+   "new": "return re.fullmatch(r\"XX^[1-9A-HJ-NP-Za-km-z]+$XX\", value) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.59
+  },
+  {
+   "id": "encoding:80.1",
+   "line": 80,
+   "old": "return re.fullmatch(r\"^[1-9A-HJ-NP-Za-km-z]+$\", value) if value else False",
+   "new": "return re.fullmatch(r\"^[1-9A-HJ-NP-Za-km-z]+$\", value) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.99,
+   "diff": "--- a/src/validators/encoding.py\n+++ b/src/validators/encoding.py\n@@ -77,7 +77,7 @@\n         (Literal[True]): If `value` is a valid base58 encoding.\n         (ValidationError): If `value` is an invalid base58 encoding.\n     \"\"\"\n-    return re.fullmatch(r\"^[1-9A-HJ-NP-Za-km-z]+$\", value) if value else False\n+    return re.fullmatch(r\"^[1-9A-HJ-NP-Za-km-z]+$\", value) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "encoding:83.0",
+   "line": 83,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.44
+  },
+  {
+   "id": "encoding:84.0",
+   "line": 84,
+   "old": "def base64(value: str, /):",
+   "new": "def base64(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.77
+  },
+  {
+   "id": "encoding:102.0",
+   "line": 102,
+   "old": "re.fullmatch(r\"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$\", value)",
+   "new": "re.fullmatch(r\"XX^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$XX\", value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.37
+  },
+  {
+   "id": "encoding:104.0",
+   "line": 104,
+   "old": "else False",
+   "new": "else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 12.23,
+   "diff": "--- a/src/validators/encoding.py\n+++ b/src/validators/encoding.py\n@@ -101,5 +101,5 @@\n     return (\n         re.fullmatch(r\"^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$\", value)\n         if value\n-        else False\n+        else True\n     )\n"
+  }
+ ]
+}
