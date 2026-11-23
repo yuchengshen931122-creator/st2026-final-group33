@@ -17,7 +17,7 @@ where upstream made or inherited a choice.
 | F-06 | email | defect | low | The longest legal domain is rejected when it is written with the root dot | not reported |
 | F-07 | email, hostname | defect | medium | Brackets around something that is not an IP address are accepted | not reported |
 | F-08 | hostname, email, url | defect | medium | A single-label host name of 62 or 63 characters is rejected | not reported |
-| F-09 | hostname, url | defect | high | `private=False` does not reject private or loopback IPv6 hosts | not reported (security relevant; to be raised through the project's security channel) |
+| F-09 | hostname, url | defect | high | `private=False` does not reject private or loopback IPv6 hosts | security discussion #591 (open, raised 2026-11-24) |
 | F-10 | card | defect | medium | Non-ASCII digits are accepted in card numbers | not reported |
 | F-11 | card | defect | low | `card_number` has no minimum length | not reported |
 | F-12 | card | defect | low | `card_number` has no maximum length | not reported |
@@ -139,7 +139,7 @@ where upstream made or inherited a choice.
 - **Reference:** docstring: "Embedded IP address is public if False, private/local if True"; RFC 4291 2.5.3 (::1), RFC 4193 (fc00::/7)
 - **Cause:** `private` is only passed to ipv4(); ipv6() has no such parameter, so every IPv6 literal passes. A caller that uses `private=False` to keep requests away from internal hosts (SSRF guard) can be bypassed with an IPv6 literal.
 - **Tests:** strict-xfail cases tagged BUG-HOSTNAME-4, BUG-URL-7 in `tests/spec/`
-- **Upstream:** not reported (security relevant; to be raised through the project's security channel)
+- **Upstream:** security discussion #591 (open, raised 2026-11-24)
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
