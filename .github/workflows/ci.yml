@@ -33,8 +33,10 @@ jobs:
           ruff check .
           ruff format --check .
       - name: Upstream suite on the pinned commit
+        # src (doctests) and tests are what `pytest .` collects in a worker copy; the docs
+        # folder is left out because docs/conf.py needs the package to be installed.
         working-directory: target/validators
-        run: python -m pytest -q -p no:cacheprovider .
+        run: python -m pytest -q -p no:cacheprovider src tests
       - name: Our tests (specification track and LLM track)
         run: |
           if ls tests/*/test_*.py >/dev/null 2>&1; then
