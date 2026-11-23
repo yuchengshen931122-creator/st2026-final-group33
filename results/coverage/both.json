@@ -1,0 +1,493 @@
+{
+ "test_set": "both",
+ "pytest": "2429 passed, 66 xfailed in 67.48s (0:01:07)",
+ "totals": {
+  "statements": 828,
+  "covered_statements": 783,
+  "branches": 306,
+  "covered_branches": 268
+ },
+ "modules": {
+  "__init__": {
+   "statements": 22,
+   "covered_statements": 22,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "_extremes": {
+   "statements": 10,
+   "covered_statements": 10,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "between": {
+   "statements": 19,
+   "covered_statements": 19,
+   "branches": 8,
+   "covered_branches": 8,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "card": {
+   "statements": 45,
+   "covered_statements": 45,
+   "branches": 2,
+   "covered_branches": 2,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "country": {
+   "statements": 42,
+   "covered_statements": 39,
+   "branches": 26,
+   "covered_branches": 22,
+   "missing_lines": [
+    231,
+    261,
+    347
+   ],
+   "missing_branches": [
+    [
+     230,
+     231
+    ],
+    [
+     235,
+     237
+    ],
+    [
+     260,
+     261
+    ],
+    [
+     346,
+     347
+    ]
+   ]
+  },
+  "cron": {
+   "statements": 39,
+   "covered_statements": 36,
+   "branches": 24,
+   "covered_branches": 21,
+   "missing_lines": [
+    29,
+    56,
+    70
+   ],
+   "missing_branches": [
+    [
+     26,
+     29
+    ],
+    [
+     55,
+     56
+    ],
+    [
+     69,
+     70
+    ]
+   ]
+  },
+  "crypto_addresses/__init__": {
+   "statements": 5,
+   "covered_statements": 5,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "crypto_addresses/bsc_address": {
+   "statements": 9,
+   "covered_statements": 8,
+   "branches": 4,
+   "covered_branches": 3,
+   "missing_lines": [
+    31
+   ],
+   "missing_branches": [
+    [
+     30,
+     31
+    ]
+   ]
+  },
+  "crypto_addresses/btc_address": {
+   "statements": 17,
+   "covered_statements": 16,
+   "branches": 4,
+   "covered_branches": 3,
+   "missing_lines": [
+    49
+   ],
+   "missing_branches": [
+    [
+     48,
+     49
+    ]
+   ]
+  },
+  "crypto_addresses/eth_address": {
+   "statements": 23,
+   "covered_statements": 19,
+   "branches": 10,
+   "covered_branches": 8,
+   "missing_lines": [
+    13,
+    14,
+    55,
+    60
+   ],
+   "missing_branches": [
+    [
+     54,
+     55
+    ],
+    [
+     59,
+     60
+    ]
+   ]
+  },
+  "crypto_addresses/trx_address": {
+   "statements": 25,
+   "covered_statements": 20,
+   "branches": 8,
+   "covered_branches": 5,
+   "missing_lines": [
+    23,
+    27,
+    28,
+    31,
+    58
+   ],
+   "missing_branches": [
+    [
+     22,
+     23
+    ],
+    [
+     30,
+     31
+    ],
+    [
+     57,
+     58
+    ]
+   ]
+  },
+  "domain": {
+   "statements": 47,
+   "covered_statements": 45,
+   "branches": 18,
+   "covered_branches": 16,
+   "missing_lines": [
+    36,
+    39
+   ],
+   "missing_branches": [
+    [
+     34,
+     39
+    ],
+    [
+     35,
+     36
+    ]
+   ]
+  },
+  "email": {
+   "statements": 15,
+   "covered_statements": 15,
+   "branches": 8,
+   "covered_branches": 8,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "encoding": {
+   "statements": 14,
+   "covered_statements": 14,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "finance": {
+   "statements": 66,
+   "covered_statements": 60,
+   "branches": 40,
+   "covered_branches": 34,
+   "missing_lines": [
+    18,
+    20,
+    22,
+    37,
+    49,
+    147
+   ],
+   "missing_branches": [
+    [
+     17,
+     18
+    ],
+    [
+     19,
+     20
+    ],
+    [
+     21,
+     22
+    ],
+    [
+     36,
+     37
+    ],
+    [
+     48,
+     49
+    ],
+    [
+     144,
+     147
+    ]
+   ]
+  },
+  "hashes": {
+   "statements": 20,
+   "covered_statements": 20,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "hostname": {
+   "statements": 35,
+   "covered_statements": 35,
+   "branches": 16,
+   "covered_branches": 16,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "i18n/__init__": {
+   "statements": 6,
+   "covered_statements": 6,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "i18n/es": {
+   "statements": 39,
+   "covered_statements": 39,
+   "branches": 12,
+   "covered_branches": 12,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "i18n/fi": {
+   "statements": 34,
+   "covered_statements": 34,
+   "branches": 8,
+   "covered_branches": 8,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "i18n/fr": {
+   "statements": 39,
+   "covered_statements": 38,
+   "branches": 18,
+   "covered_branches": 17,
+   "missing_lines": [
+    112
+   ],
+   "missing_branches": [
+    [
+     108,
+     112
+    ]
+   ]
+  },
+  "i18n/ind": {
+   "statements": 8,
+   "covered_statements": 8,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "i18n/ru": {
+   "statements": 20,
+   "covered_statements": 16,
+   "branches": 6,
+   "covered_branches": 4,
+   "missing_lines": [
+    34,
+    55,
+    56,
+    57
+   ],
+   "missing_branches": [
+    [
+     33,
+     34
+    ],
+    [
+     48,
+     55
+    ]
+   ]
+  },
+  "iban": {
+   "statements": 10,
+   "covered_statements": 10,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "ip_address": {
+   "statements": 34,
+   "covered_statements": 34,
+   "branches": 16,
+   "covered_branches": 16,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "length": {
+   "statements": 10,
+   "covered_statements": 10,
+   "branches": 4,
+   "covered_branches": 4,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "mac_address": {
+   "statements": 7,
+   "covered_statements": 7,
+   "branches": 2,
+   "covered_branches": 2,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "slug": {
+   "statements": 6,
+   "covered_statements": 6,
+   "branches": 0,
+   "covered_branches": 0,
+   "missing_lines": [],
+   "missing_branches": []
+  },
+  "uri": {
+   "statements": 57,
+   "covered_statements": 47,
+   "branches": 38,
+   "covered_branches": 30,
+   "missing_lines": [
+    25,
+    52,
+    56,
+    57,
+    60,
+    116,
+    136,
+    144,
+    148,
+    154
+   ],
+   "missing_branches": [
+    [
+     24,
+     25
+    ],
+    [
+     51,
+     52
+    ],
+    [
+     59,
+     60
+    ],
+    [
+     98,
+     116
+    ],
+    [
+     135,
+     136
+    ],
+    [
+     143,
+     144
+    ],
+    [
+     147,
+     148
+    ],
+    [
+     151,
+     154
+    ]
+   ]
+  },
+  "url": {
+   "statements": 55,
+   "covered_statements": 53,
+   "branches": 20,
+   "covered_branches": 18,
+   "missing_lines": [
+    153,
+    154
+   ],
+   "missing_branches": [
+    [
+     153,
+     154
+    ],
+    [
+     153,
+     155
+    ]
+   ]
+  },
+  "utils": {
+   "statements": 36,
+   "covered_statements": 34,
+   "branches": 10,
+   "covered_branches": 8,
+   "missing_lines": [
+    82,
+    93
+   ],
+   "missing_branches": [
+    [
+     81,
+     82
+    ],
+    [
+     92,
+     93
+    ]
+   ]
+  },
+  "uuid": {
+   "statements": 14,
+   "covered_statements": 13,
+   "branches": 4,
+   "covered_branches": 3,
+   "missing_lines": [
+    35
+   ],
+   "missing_branches": [
+    [
+     34,
+     35
+    ]
+   ]
+  }
+ }
+}
