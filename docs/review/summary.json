@@ -1,0 +1,24 @@
+{
+ "_comment": "Counts taken from the two review reports in this folder (mutation-review.md, findings-and-llm-review.md) and what was changed in the repository as a result. Used by the report (table 'second review').",
+ "reviewers": "two independent AI agent sessions (Claude Fable 5.2), 2026-11-24; each started without the project's conversation history and was told to re-derive every decision from the standards and from its own runs",
+ "parts": [
+  {"part": "Measurements reproduce (kill matrix, baseline of the six modules, cross-check)", "items": 3, "agree": 2, "disagree": 1, "unsure": 0,
+   "consequence": "the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change and stores all 140 verdicts"},
+  {"part": "Ways the runner could give a wrong verdict", "items": 10, "agree": 10, "disagree": 0, "unsure": 0,
+   "consequence": "none found; two latent ones closed: a timeout in the kill matrix is now an error, and the regression check compares the set of killed mutants, not its size"},
+  {"part": "Reason recorded for each of the 50 unkilled survivors", "items": 50, "agree": 42, "disagree": 8, "unsure": 0,
+   "consequence": "four survivors filed as outside the specification can be killed by conforming inputs (tests added); four equivalent verdicts hold only on current CPython releases"},
+  {"part": "Arithmetic of the summary", "items": 5, "agree": 5, "disagree": 0, "unsure": 0,
+   "consequence": "none"},
+  {"part": "Findings F-01 to F-21 (verdict, class, cause)", "items": 21, "agree": 17, "disagree": 2, "unsure": 2,
+   "consequence": "F-01 limited to email, cause of F-21 corrected, F-02 reclassified as a defect, F-06 reworded"},
+  {"part": "Upstream reports, sent and drafted", "items": 6, "agree": 1, "disagree": 5, "unsure": 0,
+   "consequence": "three drafts deleted as duplicates of open upstream items; the overlaps of the reports already sent and two faults in our pull requests recorded"},
+  {"part": "LLM tests that passed the filters", "items": 70, "agree": 65, "disagree": 4, "unsure": 1,
+   "consequence": "four more tests rejected and the same assertions removed from the specification track; one test kept with its reason written down"},
+  {"part": "Design rows read against their tests (card, domain)", "items": 20, "agree": 20, "disagree": 0, "unsure": 0,
+   "consequence": "none"},
+  {"part": "Numbers stated in the report", "items": 3, "agree": 3, "disagree": 0, "unsure": 0,
+   "consequence": "none"}
+ ]
+}
