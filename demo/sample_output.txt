@@ -1,0 +1,52 @@
+
+[1] The mutant hostname:62.0: mutmut changed one line of hostname.py
+
+  @@ -59,7 +59,7 @@
+       maybe_simple: bool = True,
+       consider_tld: bool = False,
+       private: Optional[bool] = None,  # only for ip-addresses
+  -    rfc_1034: bool = False,
+  +    rfc_1034: bool = True,
+       rfc_2782: bool = False,
+   ):
+       """Return whether or not given value is a valid hostname.
+
+[2] Does the upstream test suite notice? (pytest . = 1,574 tests)
+
+  on the mutant:   1574 passed in 7.54s
+  -> the mutant SURVIVES: no upstream test checks this line
+
+[3] The LLM gets the source, this diff and the existing tests, and answers
+
+  prompt: llm\runs\opus-5-5\hostname\62.0.a1.prompt.md (13,335 characters)
+  Write ONE pytest test function that passes on the original code and fails on the mutated code.
+
+  answer: llm\runs\opus-5-5\hostname\62.0.a1.response.md
+  """Test Hostname."""
+  
+  # local
+  from validators import ValidationError, hostname
+  
+  
+  def test_kill_hostname_62_0():
+      """A trailing dot is rejected by default; it is only allowed when rfc_1034=True."""
+      assert isinstance(hostname("example.com."), ValidationError)
+      assert isinstance(hostname("this-pc."), ValidationError)
+
+[4] Filters: the test must pass on the original and fail on the mutant
+
+  on the original: 1 passed in 1.66s
+  on the mutant:   1 failed in 1.05s
+  -> the mutant is KILLED
+
+[5] A finding of the specification track (F-09): private=False and IPv6
+
+  docstring: "Embedded IP address is public if False, private/local if True"
+
+  url('http://127.0.0.1/', private=False)            -> ValidationError  IPv4 loopback is refused, as documented
+  url('http://[::1]/', private=False)                -> True             IPv6 loopback passes
+  url('http://[::ffff:127.0.0.1]/', private=False)   -> True             IPv4-mapped loopback passes
+  url('http://[fd00::1]/', private=False)            -> True             unique local address passes
+
+  -> found by a decision table (kind of host x private flag), not by any mutant
+
