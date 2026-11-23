@@ -1,0 +1,486 @@
+{
+ "opus-5-5": {
+  "card:33.0#a1": {
+   "verdict": "accept"
+  },
+  "domain:54.1#a1": {
+   "verdict": "accept"
+  },
+  "domain:60.2#a1": {
+   "verdict": "accept"
+  },
+  "domain:60.3#a1": {
+   "verdict": "accept"
+  },
+  "domain:95.0#a1": {
+   "verdict": "accept"
+  },
+  "domain:101.0#a1": {
+   "verdict": "reject",
+   "code": "R4",
+   "note": "asserts that the TLD '1X' is valid; RFC 1123 2.1 says a TLD 'will be alphabetic', RFC 3696 2 only says 'not all-numeric'"
+  },
+  "domain:110.0#a1": {
+   "verdict": "accept"
+  },
+  "domain:116.1#a1": {
+   "verdict": "accept"
+  },
+  "domain:116.4#a1": {
+   "verdict": "accept"
+  },
+  "email:19.0#a1": {
+   "verdict": "accept"
+  },
+  "email:20.0#a1": {
+   "verdict": "accept"
+  },
+  "email:63.0#a1": {
+   "verdict": "accept"
+  },
+  "email:63.2#a1": {
+   "verdict": "accept"
+  },
+  "email:67.0#a1": {
+   "verdict": "accept"
+  },
+  "email:68.0#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as email:67.0"
+  },
+  "email:68.1#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as email:67.0"
+  },
+  "email:68.2#a1": {
+   "verdict": "accept"
+  },
+  "email:70.0#a1": {
+   "verdict": "accept"
+  },
+  "email:70.1#a2": {
+   "verdict": "accept"
+  },
+  "email:70.2#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as email:67.0"
+  },
+  "email:72.0#a1": {
+   "verdict": "accept"
+  },
+  "email:78.0#a1": {
+   "verdict": "accept"
+  },
+  "email:80.0#a1": {
+   "verdict": "accept"
+  },
+  "hostname:30.1#a1": {
+   "verdict": "accept"
+  },
+  "hostname:62.0#a1": {
+   "verdict": "accept"
+  },
+  "hostname:124.0#a1": {
+   "verdict": "accept"
+  },
+  "hostname:124.1#a1": {
+   "verdict": "accept"
+  },
+  "hostname:131.0#a1": {
+   "verdict": "accept"
+  },
+  "hostname:131.1#a1": {
+   "verdict": "accept"
+  },
+  "hostname:132.1#a1": {
+   "verdict": "accept"
+  },
+  "hostname:138.1#a1": {
+   "verdict": "accept"
+  },
+  "hostname:139.1#a1": {
+   "verdict": "accept"
+  },
+  "ip_address:33.0#a1": {
+   "verdict": "accept"
+  },
+  "ip_address:86.0#a1": {
+   "verdict": "accept"
+  },
+  "ip_address:98.3#a1": {
+   "verdict": "accept"
+  },
+  "ip_address:131.0#a1": {
+   "verdict": "accept"
+  },
+  "url:20.1#a1": {
+   "verdict": "reject",
+   "code": "R1",
+   "note": "asserts that a raw non-ASCII user name is valid; RFC 3986 3.2.1 requires percent-encoding in userinfo"
+  },
+  "url:51.0#a1": {
+   "verdict": "accept"
+  },
+  "url:52.0#a1": {
+   "verdict": "accept"
+  },
+  "url:55.0#a1": {
+   "verdict": "accept"
+  },
+  "url:56.0#a1": {
+   "verdict": "accept"
+  },
+  "url:57.0#a1": {
+   "verdict": "accept"
+  },
+  "url:58.0#a1": {
+   "verdict": "accept"
+  },
+  "url:59.0#a1": {
+   "verdict": "accept"
+  },
+  "url:60.0#a1": {
+   "verdict": "accept"
+  },
+  "url:61.0#a1": {
+   "verdict": "accept"
+  },
+  "url:65.0#a1": {
+   "verdict": "accept"
+  },
+  "url:71.5#a1": {
+   "verdict": "accept"
+  },
+  "url:76.0#a1": {
+   "verdict": "accept"
+  },
+  "url:77.0#a1": {
+   "verdict": "accept"
+  },
+  "url:78.0#a1": {
+   "verdict": "accept"
+  },
+  "url:78.1#a1": {
+   "verdict": "accept"
+  },
+  "url:78.2#a1": {
+   "verdict": "accept"
+  },
+  "url:82.0#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:78.0"
+  },
+  "url:82.1#a1": {
+   "verdict": "reject",
+   "code": "R1",
+   "note": "asserts that a raw non-ASCII password is valid; RFC 3986 3.2.1 requires percent-encoding in userinfo"
+  },
+  "url:87.0#a1": {
+   "verdict": "accept"
+  },
+  "url:102.1#a1": {
+   "verdict": "accept"
+  },
+  "url:102.3#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:102.1"
+  },
+  "url:102.4#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:102.1"
+  },
+  "url:124.0#a2": {
+   "verdict": "accept"
+  },
+  "url:124.1#a2": {
+   "verdict": "accept"
+  },
+  "url:124.2#a2": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:124.0 (attempt 2)"
+  },
+  "url:125.1#a1": {
+   "verdict": "accept"
+  },
+  "url:125.2#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:125.1"
+  },
+  "url:150.0#a1": {
+   "verdict": "accept"
+  },
+  "url:150.1#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:150.0"
+  },
+  "url:158.0#a1": {
+   "verdict": "accept"
+  },
+  "url:158.1#a1": {
+   "verdict": "reject",
+   "code": "R2",
+   "note": "same input and assertion as url:158.0"
+  },
+  "url:172.0#a1": {
+   "verdict": "accept"
+  },
+  "url:177.0#a1": {
+   "verdict": "accept"
+  },
+  "domain:20.0#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXCOMXX' to the popular-TLD set, so domain('example.xxcomxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.1#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXORGXX' to the popular-TLD set, so domain('example.xxorgxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.2#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXRUXX' to the popular-TLD set, so domain('example.xxruxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.3#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXDEXX' to the popular-TLD set, so domain('example.xxdexx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.4#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXNETXX' to the popular-TLD set, so domain('example.xxnetxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.5#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXBRXX' to the popular-TLD set, so domain('example.xxbrxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.6#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXUKXX' to the popular-TLD set, so domain('example.xxukxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.7#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXJPXX' to the popular-TLD set, so domain('example.xxjpxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.8#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXFRXX' to the popular-TLD set, so domain('example.xxfrxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:20.9#a1": {
+   "claim": "equivalent",
+   "verdict": "refuted",
+   "note": "not equivalent: the mutant adds 'XXITXX' to the popular-TLD set, so domain('example.xxitxx', consider_tld=True) becomes True (original: ValidationError). Only an input that contains the mutation marker tells them apart."
+  },
+  "domain:26.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the extra entry is the header line of _tld.txt; it contains spaces, so no label can equal it and still pass the syntax check"
+  },
+  "domain:35.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "PYVLD_CACHE_TLD only switches between two ways of reading the same list"
+  },
+  "domain:35.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "PYVLD_CACHE_TLD only switches between two ways of reading the same list"
+  },
+  "domain:35.2#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "PYVLD_CACHE_TLD only switches between two ways of reading the same list"
+  },
+  "domain:36.0#a1": {
+   "claim": "no_spec_test",
+   "verdict": "confirmed",
+   "note": "only reachable with the undocumented PYVLD_CACHE_TLD switch"
+  },
+  "domain:39.0#a1": {
+   "claim": "no_spec_test",
+   "verdict": "confirmed",
+   "note": "only reachable with the undocumented PYVLD_CACHE_TLD switch"
+  },
+  "domain:101.2#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "domain:106.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "domain:106.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "domain:116.3#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "domain:135.0#a1": {
+   "claim": "no_spec_test",
+   "verdict": "confirmed",
+   "note": "only the wording of the error text changes (visible as .reason; probe: DIFFERENT), and the wording is not documented"
+  },
+  "email:61.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "email:63.3#a2": {
+   "claim": "no_spec_test",
+   "verdict": "confirmed",
+   "note": "differs only for a 253-character name plus root dot with rfc_1034=True, where the original contradicts RFC 1035 (finding F-06)"
+  },
+  "hostname:15.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "hostname:24.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "hostname:40.0#a1": {
+   "claim": "no_spec_test",
+   "verdict": "confirmed",
+   "note": "probe: differs only on 'X]:80' and '[X]:80', inputs the original wrongly accepts (finding F-07)"
+  },
+  "hostname:40.1#a1": {
+   "claim": "no_spec_test",
+   "verdict": "confirmed",
+   "note": "differs only on bracketed non-IPv6 hosts, which the original wrongly accepts (finding F-07)"
+  },
+  "hostname:44.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "ip_address:90.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "ip_address:135.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:14.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:27.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:33.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:35.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:84.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:86.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:86.2#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:86.3#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:86.4#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:109.0#a2": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "probe: urlsplit() raises ValueError for every malformed bracket host, so the stripped value never differs"
+  },
+  "url:109.3#a2": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "probe: http://[::1]]/ is rejected by urlsplit() in both versions"
+  },
+  "url:120.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:125.0#a2": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "probe: urlsplit() raises ValueError for every malformed bracket host"
+  },
+  "url:125.3#a2": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "probe: http://u@[::1]]/ is rejected by urlsplit() in both versions"
+  },
+  "url:142.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "the reason given by the model was checked against the source"
+  },
+  "url:153.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "inside `except TypeError`, unreachable on Python >= 3.9.2 (the project needs 3.11)"
+  },
+  "url:154.0#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "inside `except TypeError`, unreachable on Python >= 3.9.2 (the project needs 3.11)"
+  },
+  "url:154.1#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "inside `except TypeError`, unreachable on Python >= 3.9.2 (the project needs 3.11)"
+  },
+  "url:154.2#a1": {
+   "claim": "equivalent",
+   "verdict": "confirmed",
+   "note": "inside `except TypeError`, unreachable on Python >= 3.9.2 (the project needs 3.11)"
+  }
+ },
+ "_reviewed_by": "first pass: Claude Code (AI assistant), 2026-11-23; team sign-off pending (issue #19)"
+}

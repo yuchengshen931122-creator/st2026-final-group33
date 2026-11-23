@@ -1,0 +1,94 @@
+{
+ "module": "ip_address",
+ "run": "opus-5-5",
+ "candidates": [
+  {
+   "mutant": "ip_address:33.0",
+   "module": "ip_address",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/ip_address/33.0.a1.response.md",
+   "code": "\"\"\"Test IP Address.\"\"\"\n\n# local\nfrom validators import ValidationError, ipv4\n\n\ndef test_kill_ip_address_33_0():\n    \"\"\"Addresses in the RFC 1918 block 172.16.0.0/12 are private, not public.\"\"\"\n    assert ipv4(\"172.16.0.1\", private=True)\n    assert isinstance(ipv4(\"172.16.0.1\", private=False), ValidationError)\n",
+   "test": "test_kill_ip_address_33_0",
+   "F0": true,
+   "path": "g33cand/ip_address/test_kill_ip_address_33_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "ip_address:33.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "ip_address:86.0",
+   "module": "ip_address",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/ip_address/86.0.a1.response.md",
+   "code": "\"\"\"Test IP Address.\"\"\"\n\n# local\nfrom validators import ValidationError, ipv4\n\n\ndef test_kill_ip_address_86_0():\n    \"\"\"An empty string is not a valid IPv4 address.\"\"\"\n    assert isinstance(ipv4(\"\"), ValidationError)\n",
+   "test": "test_kill_ip_address_86_0",
+   "F0": true,
+   "path": "g33cand/ip_address/test_kill_ip_address_86_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "ip_address:86.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "ip_address:90.0",
+   "module": "ip_address",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/ip_address/90.0.a1.response.md",
+   "claim": "the ValueError raised for missing CIDR notation is caught inside ipv4 and turned into False, so its message text is never observable through the public API."
+  },
+  {
+   "mutant": "ip_address:98.3",
+   "module": "ip_address",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/ip_address/98.3.a1.response.md",
+   "code": "\"\"\"Test IP Address.\"\"\"\n\n# local\nfrom validators import ipv6\n\n\ndef test_kill_ip_address_98_3():\n    \"\"\"By default (host_bit=True) an IPv6 CIDR value with host bits set is accepted.\"\"\"\n    assert ipv6(\"2001:db8::1/64\")\n",
+   "test": "test_kill_ip_address_98_3",
+   "F0": true,
+   "path": "g33cand/ip_address/test_kill_ip_address_98_3.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "ip_address:98.3"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "ip_address:131.0",
+   "module": "ip_address",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/ip_address/131.0.a1.response.md",
+   "code": "\"\"\"Test IP Address.\"\"\"\n\n# local\nfrom validators import ValidationError, ipv6\n\n\ndef test_kill_ip_address_131_0():\n    \"\"\"An empty string is not a valid IPv6 address.\"\"\"\n    assert isinstance(ipv6(\"\"), ValidationError)\n",
+   "test": "test_kill_ip_address_131_0",
+   "F0": true,
+   "path": "g33cand/ip_address/test_kill_ip_address_131_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "ip_address:131.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "ip_address:135.0",
+   "module": "ip_address",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/ip_address/135.0.a1.response.md",
+   "claim": "the ValueError raised for missing CIDR notation is caught inside ipv6 and turned into False, so its message text is never observable through the public API."
+  }
+ ]
+}

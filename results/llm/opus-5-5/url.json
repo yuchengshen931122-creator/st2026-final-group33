@@ -1,0 +1,930 @@
+{
+ "module": "url",
+ "run": "opus-5-5",
+ "candidates": [
+  {
+   "mutant": "url:14.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/14.0.a1.response.md",
+   "claim": "removing @lru_cache from _username_regex only drops memoization of a compiled regex; every call still returns an equivalent pattern, so validation results are identical for all inputs."
+  },
+  {
+   "mutant": "url:20.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/20.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_20_1():\n    \"\"\"A URL whose userinfo username uses extended Latin letters (IRI iuserinfo) is valid.\"\"\"\n    assert url(\"http://ādam@example.com/\") is True\n",
+   "test": "test_kill_url_20_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_20_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:20.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:27.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/27.0.a1.response.md",
+   "claim": "removing @lru_cache from _path_regex only drops memoization of a compiled regex; every call still returns an equivalent pattern, so validation results are identical for all inputs."
+  },
+  {
+   "mutant": "url:33.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/33.1.a1.response.md",
+   "claim": "inside the character class the mutation only adds the literal \"X\", which is already allowed by a-z under re.IGNORECASE, and the U+1F300-U+1F5FF range is still parsed intact, so the path regex accepts exactly the same strings."
+  },
+  {
+   "mutant": "url:35.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/35.1.a1.response.md",
+   "claim": "inside the character class the mutation only adds the literal \"X\", which is already allowed by a-z under re.IGNORECASE, and the U+1F600-U+1F64F range is still parsed intact, so the path regex accepts exactly the same strings."
+  },
+  {
+   "mutant": "url:51.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/51.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_51_0():\n    \"\"\"The default scheme check accepts the ftps (FTP over TLS) scheme.\"\"\"\n    assert url(\"ftps://foo.bar/baz\") is True\n",
+   "test": "test_kill_url_51_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_51_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:51.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:52.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/52.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_52_0():\n    \"\"\"The default scheme check accepts the git scheme.\"\"\"\n    assert url(\"git://github.com/user/repo.git\") is True\n",
+   "test": "test_kill_url_52_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_52_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:52.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:55.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/55.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_55_0():\n    \"\"\"The default scheme check accepts the irc scheme.\"\"\"\n    assert url(\"irc://irc.example.com/channel\") is True\n",
+   "test": "test_kill_url_55_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_55_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:55.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:56.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/56.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_56_0():\n    \"\"\"The default scheme check accepts the rtmp scheme.\"\"\"\n    assert url(\"rtmp://media.example.com/live/stream\") is True\n",
+   "test": "test_kill_url_56_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_56_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:56.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:57.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/57.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_57_0():\n    \"\"\"The default scheme check accepts the rtmps scheme.\"\"\"\n    assert url(\"rtmps://media.example.com/live/stream\") is True\n",
+   "test": "test_kill_url_57_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_57_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:57.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:58.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/58.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_58_0():\n    \"\"\"The default scheme check accepts the rtsp scheme.\"\"\"\n    assert url(\"rtsp://media.example.com:554/stream\") is True\n",
+   "test": "test_kill_url_58_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_58_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:58.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:59.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/59.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_59_0():\n    \"\"\"An sftp URL with a valid host is accepted by the default scheme check.\"\"\"\n    assert url(\"sftp://example.com/home/user/file.txt\") is True\n",
+   "test": "test_kill_url_59_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_59_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:59.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:60.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/60.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_60_0():\n    \"\"\"An ssh URL with a valid host is accepted by the default scheme check.\"\"\"\n    assert url(\"ssh://git@example.com/repo.git\") is True\n",
+   "test": "test_kill_url_60_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_60_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:60.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:61.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/61.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_61_0():\n    \"\"\"A telnet URL with a valid host is accepted by the default scheme check.\"\"\"\n    assert url(\"telnet://example.com:23\") is True\n",
+   "test": "test_kill_url_61_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_61_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:61.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:65.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/65.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_65_0():\n    \"\"\"A URL without a scheme (scheme-relative reference) is not a valid URL.\"\"\"\n    assert isinstance(url(\"//example.com/path\"), ValidationError)\n",
+   "test": "test_kill_url_65_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_65_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:65.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:71.5",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/71.5.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_71_5():\n    \"\"\"With skip_ipv6_addr=True a URL whose host is a bracketed IPv6 literal is rejected.\"\"\"\n    assert isinstance(url(\"http://[2001:db8::1]/\", skip_ipv6_addr=True), ValidationError)\n",
+   "test": "test_kill_url_71_5",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_71_5.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:71.5"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:76.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/76.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_76_0():\n    \"\"\"A raw double quote is not allowed in the userinfo part (RFC 3986 section 3.2.1).\"\"\"\n    assert isinstance(url('http://us\"er@example.com/'), ValidationError)\n",
+   "test": "test_kill_url_76_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_76_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:76.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:77.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/77.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_77_0():\n    \"\"\"An empty userinfo before \"@\" is allowed (RFC 3986: userinfo = *( ... )).\"\"\"\n    assert url(\"http://@example.com/\") is True\n",
+   "test": "test_kill_url_77_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_77_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:77.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:78.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/78.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_78_0():\n    \"\"\"A raw backslash in the username is not allowed in userinfo (RFC 3986 section 3.2.1).\"\"\"\n    assert isinstance(url(\"http://user\\\\:pass@example.com/\"), ValidationError)\n",
+   "test": "test_kill_url_78_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_78_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:76.0",
+    "url:87.0"
+   ],
+   "kills_target": false,
+   "F3": true
+  },
+  {
+   "mutant": "url:78.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/78.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_78_1():\n    \"\"\"A percent-encoded character in the password is valid userinfo (RFC 3986 section 3.2.1).\"\"\"\n    assert url(\"http://user:my%20pass@example.com/\") is True\n",
+   "test": "test_kill_url_78_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_78_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:78.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:78.2",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/78.2.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_78_2():\n    \"\"\"A raw double quote is not allowed in userinfo, even with several colons (RFC 3986 3.2.1).\"\"\"\n    assert isinstance(url('http://user:pass:wo\"rd@example.com/'), ValidationError)\n",
+   "test": "test_kill_url_78_2",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_78_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:76.0",
+    "url:78.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:82.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/82.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_82_0():\n    \"\"\"A raw backslash in the username is not allowed in userinfo (RFC 3986 section 3.2.1).\"\"\"\n    assert isinstance(url(\"http://user\\\\:pass@example.com/\"), ValidationError)\n",
+   "test": "test_kill_url_82_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_82_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:76.0",
+    "url:87.0"
+   ],
+   "kills_target": false,
+   "F3": true
+  },
+  {
+   "mutant": "url:82.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/82.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_82_1():\n    \"\"\"A user:password userinfo with a non-ASCII (IRI) password is a valid URL.\"\"\"\n    assert url(\"http://user:pässwort@example.com/\") is True\n",
+   "test": "test_kill_url_82_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_82_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:78.0",
+    "url:78.1",
+    "url:82.0",
+    "url:82.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:84.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/84.1.a1.response.md",
+   "claim": "this line is only reached when the auth segment contains exactly one colon, so rsplit(\":\", 1) and rsplit(\":\", 2) both yield the same two parts."
+  },
+  {
+   "mutant": "url:86.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/86.1.a1.response.md",
+   "claim": "urlsplit ends the netloc at the first \"/\", so the password taken from the netloc can never contain \"/\" (nor \"XX/XX\"); the check is never triggered either way."
+  },
+  {
+   "mutant": "url:86.2",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/86.2.a1.response.md",
+   "claim": "urlsplit ends the netloc at the first \"?\", so the password taken from the netloc can never contain \"?\" (nor \"XX?XX\"); the check is never triggered either way."
+  },
+  {
+   "mutant": "url:86.3",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/86.3.a1.response.md",
+   "claim": "urlsplit ends the netloc at the first \"#\", so the password taken from the netloc can never contain \"#\" (nor \"XX#XX\"); the check is never triggered either way."
+  },
+  {
+   "mutant": "url:86.4",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/86.4.a1.response.md",
+   "claim": "the auth segment is taken with netloc.rsplit(\"@\", 1) after rejecting netlocs with more than one \"@\", so the password can never contain \"@\" (nor \"XX@XX\"); the check is never triggered either way."
+  },
+  {
+   "mutant": "url:87.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/87.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_87_0():\n    \"\"\"A user:password URL whose username has a raw double quote (not allowed in RFC 3986 userinfo) is invalid.\"\"\"\n    assert isinstance(url('http://us\"er:password@example.com/'), ValidationError)\n",
+   "test": "test_kill_url_87_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_87_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:76.0",
+    "url:87.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:102.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/102.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_102_1():\n    \"\"\"An authority with two unencoded \"@\" signs is invalid (RFC 3986 userinfo cannot contain \"@\").\"\"\"\n    assert isinstance(url(\"http://user@name@example.com/\"), ValidationError)\n",
+   "test": "test_kill_url_102_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_102_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:102.1",
+    "url:102.3",
+    "url:102.4"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:102.3",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/102.3.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_102_3():\n    \"\"\"An authority with two unencoded \"@\" signs is invalid (RFC 3986 userinfo cannot contain \"@\").\"\"\"\n    assert isinstance(url(\"http://user@name@example.com/\"), ValidationError)\n",
+   "test": "test_kill_url_102_3",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_102_3.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:102.1",
+    "url:102.3",
+    "url:102.4"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:102.4",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/102.4.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_102_4():\n    \"\"\"An authority with two unencoded \"@\" signs is invalid (RFC 3986 userinfo cannot contain \"@\").\"\"\"\n    assert isinstance(url(\"http://user@name@example.com/\"), ValidationError)\n",
+   "test": "test_kill_url_102_4",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_102_4.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:102.1",
+    "url:102.3",
+    "url:102.4"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:109.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/109.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_109_0():\n    \"\"\"A bracketed host that is not a valid IPv6 literal (RFC 3986 IP-literal) is invalid.\"\"\"\n    assert isinstance(url(\"http://[X::1]/\"), ValidationError)\n",
+   "test": "test_kill_url_109_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_109_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:109.0."
+  },
+  {
+   "mutant": "url:109.0",
+   "module": "url",
+   "attempt": 2,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/109.0.a2.response.md",
+   "claim": "the mutant only differs when the bracketed host begins with \"[\" followed by \"X\" (or a second \"[\"), but urlsplit already rejects any bracketed host that is not a valid IP literal with ValueError, so such inputs return a ValidationError in both versions before line 109 is reached."
+  },
+  {
+   "mutant": "url:109.3",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/109.3.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_109_3():\n    \"\"\"An IPv6 literal host must be exactly '[' IPv6address ']' (RFC 3986), so a stray extra ']' is invalid.\"\"\"\n    assert isinstance(url(\"http://[2001:db8::1]]/\"), ValidationError)\n",
+   "test": "test_kill_url_109_3",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_109_3.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:109.3."
+  },
+  {
+   "mutant": "url:109.3",
+   "module": "url",
+   "attempt": 2,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/109.3.a2.response.md",
+   "claim": "replacing a second \"]\" only matters if the netloc has two \"]\" and no \"]:\", but urlsplit rejects with ValueError any bracketed host followed by anything other than nothing or \":port\", so such input is rejected identically in both versions before line 109 runs."
+  },
+  {
+   "mutant": "url:120.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/120.1.a1.response.md",
+   "claim": "this line is only reached when the netloc contains exactly one \"@\" (zero or more than one return earlier), so rsplit(\"@\", 2) and rsplit(\"@\", 1) always produce the same two parts."
+  },
+  {
+   "mutant": "url:124.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/124.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_124_0():\n    \"\"\"A URL with userinfo and a bracketed IPv6 host followed by a port is valid (RFC 3986 authority).\"\"\"\n    assert url(\"http://user:pass@[2001:db8::1]:8080/\") is True\n",
+   "test": "test_kill_url_124_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_124_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:124.0."
+  },
+  {
+   "mutant": "url:124.0",
+   "module": "url",
+   "attempt": 2,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/124.0.a2.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_124_0():\n    \"\"\"A URL with userinfo, a bracketed IPv6 literal host and a port is valid (RFC 3986 authority).\"\"\"\n    assert (\n        url(\"http://user:pass@[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:8080/index.html\")\n        is True\n    )\n",
+   "test": "test_kill_url_124_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_124_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:124.0",
+    "url:124.1",
+    "url:124.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:124.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/124.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_124_1():\n    \"\"\"A URL with userinfo and a bracketed IPv6 host followed by a port is valid (RFC 3986 authority).\"\"\"\n    assert url(\"http://user:pass@[2001:db8::1]:8080/\") is True\n",
+   "test": "test_kill_url_124_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_124_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:124.1."
+  },
+  {
+   "mutant": "url:124.1",
+   "module": "url",
+   "attempt": 2,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/124.1.a2.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_124_1():\n    \"\"\"A URL with userinfo and a bracketed IPv6 literal host without a port is valid (RFC 3986 authority).\"\"\"\n    assert url(\"http://user:pass@[2001:db8::1]/index.html\") is True\n",
+   "test": "test_kill_url_124_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_124_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:124.1",
+    "url:125.1",
+    "url:125.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:124.2",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/124.2.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_124_2():\n    \"\"\"A URL with userinfo and a bracketed IPv6 host followed by a port is valid (RFC 3986 authority).\"\"\"\n    assert url(\"http://user:pass@[2001:db8::1]:8080/\") is True\n",
+   "test": "test_kill_url_124_2",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_124_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:124.2."
+  },
+  {
+   "mutant": "url:124.2",
+   "module": "url",
+   "attempt": 2,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/124.2.a2.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_124_2():\n    \"\"\"A URL with userinfo, a bracketed full-form IPv6 literal host and a port is valid (RFC 3986 authority).\"\"\"\n    assert (\n        url(\"http://user:pass@[FEDC:BA98:7654:3210:FEDC:BA98:7654:3210]:8080/index.html\")\n        is True\n    )\n",
+   "test": "test_kill_url_124_2",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_124_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:124.0",
+    "url:124.1",
+    "url:124.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:125.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/125.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_125_0():\n    \"\"\"A bracketed host must contain a valid IPv6 address (RFC 3986/4291); 'XX::1' is not one.\"\"\"\n    assert isinstance(url(\"http://user@[XX::1]/\"), ValidationError)\n",
+   "test": "test_kill_url_125_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_125_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:125.0."
+  },
+  {
+   "mutant": "url:125.0",
+   "module": "url",
+   "attempt": 2,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/125.0.a2.response.md",
+   "claim": "the mutant only differs when the host after \"@\" starts with \"[X\" (or \"[[\"), but urlsplit validates the bracketed host after the last \"@\" as an IP literal and raises ValueError for such input, so both versions return a ValidationError before line 125 is reached."
+  },
+  {
+   "mutant": "url:125.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/125.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_125_1():\n    \"\"\"A URL with userinfo and a bracketed IPv6 host (no port) is valid (RFC 3986 IP-literal).\"\"\"\n    assert url(\"http://user:pass@[2001:db8::1]/\") is True\n",
+   "test": "test_kill_url_125_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_125_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:124.1",
+    "url:125.1",
+    "url:125.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:125.2",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/125.2.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import url\n\n\ndef test_kill_url_125_2():\n    \"\"\"A URL with userinfo and a bracketed IPv6 host (no port) is valid (RFC 3986 IP-literal).\"\"\"\n    assert url(\"http://user:pass@[2001:db8::1]/\") is True\n",
+   "test": "test_kill_url_125_2",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_125_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:124.1",
+    "url:125.1",
+    "url:125.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:125.3",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/125.3.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_125_3():\n    \"\"\"An IPv6 literal host must be exactly '[' IPv6address ']' (RFC 3986), so a stray extra ']' is invalid.\"\"\"\n    assert isinstance(url(\"http://user@[2001:db8::1]]/\"), ValidationError)\n",
+   "test": "test_kill_url_125_3",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_125_3.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant url:125.3."
+  },
+  {
+   "mutant": "url:125.3",
+   "module": "url",
+   "attempt": 2,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/125.3.a2.response.md",
+   "claim": "a second \"]\" in the host after \"@\" without a following \":port\" is rejected by urlsplit with ValueError (only nothing or \":port\" may follow the closing bracket), and with \"]:\" present the else branch is not taken, so the two versions never receive different hosts."
+  },
+  {
+   "mutant": "url:142.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/142.0.a1.response.md",
+   "claim": "optional_segments is always True immediately before this line, so `True & x` and plain assignment of `x` yield the same boolean."
+  },
+  {
+   "mutant": "url:150.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/150.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_150_0():\n    \"\"\"A path with a character RFC 3986 forbids (unencoded '\"') stays invalid even when a valid query follows.\"\"\"\n    assert isinstance(url('http://example.com/a\"b?q=1'), ValidationError)\n",
+   "test": "test_kill_url_150_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_150_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:150.0",
+    "url:150.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:150.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/150.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_150_1():\n    \"\"\"A valid query string must not make a URL with an invalid path (raw '\"', not a pchar per RFC 3986) valid.\"\"\"\n    assert isinstance(url('http://example.com/a\"b?q=1'), ValidationError)\n",
+   "test": "test_kill_url_150_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_150_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:150.0",
+    "url:150.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:153.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/153.0.a1.response.md",
+   "claim": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` lacks `separator`); on supported Pythons it is unreachable, and its body `optional_segments &= True` is a no-op anyway."
+  },
+  {
+   "mutant": "url:154.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/154.0.a1.response.md",
+   "claim": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions."
+  },
+  {
+   "mutant": "url:154.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/154.1.a1.response.md",
+   "claim": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions."
+  },
+  {
+   "mutant": "url:154.2",
+   "module": "url",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/url/154.2.a1.response.md",
+   "claim": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions."
+  },
+  {
+   "mutant": "url:158.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/158.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_158_0():\n    \"\"\"A valid fragment must not make a URL with an invalid path (raw '\"', not a pchar per RFC 3986) valid.\"\"\"\n    assert isinstance(url('http://example.com/a\"b#top'), ValidationError)\n",
+   "test": "test_kill_url_158_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_158_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:158.0",
+    "url:158.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:158.1",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/158.1.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_158_1():\n    \"\"\"A valid fragment must not make a URL with an invalid path (raw '\"', not a pchar per RFC 3986) valid.\"\"\"\n    assert isinstance(url('http://example.com/a\"b#top'), ValidationError)\n",
+   "test": "test_kill_url_158_1",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_158_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:158.0",
+    "url:158.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:172.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/172.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_172_0():\n    \"\"\"By default (simple_host=False) a single-label host without a TLD is not a valid URL host.\"\"\"\n    assert isinstance(url(\"http://foobar\"), ValidationError)\n    assert url(\"http://foobar\", simple_host=True) is True\n",
+   "test": "test_kill_url_172_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_172_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:172.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "url:177.0",
+   "module": "url",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/url/177.0.a1.response.md",
+   "code": "\"\"\"Test URL.\"\"\"\n\n# local\nfrom validators import ValidationError, url\n\n\ndef test_kill_url_177_0():\n    \"\"\"By default (rfc_2782=False) an SRV-style host with underscore-prefixed labels is rejected.\"\"\"\n    assert isinstance(url(\"http://_sip._tcp.example.com\"), ValidationError)\n    assert url(\"http://_sip._tcp.example.com\", rfc_2782=True) is True\n",
+   "test": "test_kill_url_177_0",
+   "F0": true,
+   "path": "g33cand/url/test_kill_url_177_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "url:177.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  }
+ ]
+}
