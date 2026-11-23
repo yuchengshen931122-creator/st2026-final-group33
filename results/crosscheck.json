@@ -2,43 +2,609 @@
  "email": {
   "mutmut_cli": {
    "killed": 31,
-   "survived": 16,
-   "timeout": 0,
-   "suspicious": 0,
-   "skipped": 0
+   "survived": 16
   },
   "our_runner": {
    "killed": 31,
    "survived": 16
   },
-  "identical_verdict_for_every_mutant": true
+  "mutants_compared": 47,
+  "mutants_without_counterpart": [],
+  "different_verdict": [],
+  "identical_verdict_for_every_mutant": true,
+  "verdicts": {
+   "email:11.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:14.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:16.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:17.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:18.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:19.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:20.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:58.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:58.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:58.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:58.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:58.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:59.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:61.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:61.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:61.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:63.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:63.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:63.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:63.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:63.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:65.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:67.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:68.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:68.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:68.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:70.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:70.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:70.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:72.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:78.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:79.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:80.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "email:88.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:90.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:90.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:91.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:91.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:93.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:93.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:94.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:94.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:95.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:95.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:96.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:96.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "email:100.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   }
+  }
  },
  "hostname": {
   "mutmut_cli": {
    "killed": 38,
-   "survived": 14,
-   "timeout": 0,
-   "suspicious": 0,
-   "skipped": 0
+   "survived": 14
   },
   "our_runner": {
    "killed": 38,
    "survived": 14
   },
-  "identical_verdict_for_every_mutant": true
+  "mutants_compared": 52,
+  "mutants_without_counterpart": [],
+  "different_verdict": [],
+  "identical_verdict_for_every_mutant": true,
+  "verdicts": {
+   "hostname:15.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:19.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:20.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:20.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:24.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:30.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:30.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:36.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:36.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:36.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:38.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:38.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:38.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:39.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:40.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:40.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:42.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:42.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:42.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:44.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:44.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:44.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:45.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:51.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:54.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:56.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:57.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:58.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:59.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:60.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:62.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:63.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:115.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:116.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:119.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:120.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:123.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:123.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:124.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:124.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:124.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:127.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:132.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:131.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:131.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:132.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:132.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:139.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:138.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:138.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "hostname:139.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "hostname:139.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   }
+  }
  },
  "ip_address": {
   "mutmut_cli": {
    "killed": 35,
-   "survived": 6,
-   "timeout": 0,
-   "suspicious": 0,
-   "skipped": 0
+   "survived": 6
   },
   "our_runner": {
    "killed": 35,
    "survived": 6
   },
-  "identical_verdict_for_every_mutant": true
+  "mutants_compared": 41,
+  "mutants_without_counterpart": [],
+  "different_verdict": [],
+  "identical_verdict_for_every_mutant": true,
+  "verdicts": {
+   "ip_address:20.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:21.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:26.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:27.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:28.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:29.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:30.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:34.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:33.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "ip_address:34.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:38.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:41.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:44.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:46.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:47.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:49.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:85.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:86.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "ip_address:89.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:89.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:89.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:89.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:90.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "ip_address:91.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:91.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:92.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:94.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:97.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:98.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:98.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:98.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "ip_address:98.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:130.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:131.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "ip_address:134.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:134.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:134.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:134.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:135.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "ip_address:136.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "ip_address:139.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   }
+  }
  }
 }

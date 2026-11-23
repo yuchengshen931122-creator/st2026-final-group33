@@ -6,15 +6,15 @@
   "xfailed": 0
  },
  "tests/llm/test_llm_domain.py": {
-  "functions": 7,
-  "cases": 7,
-  "passed": 7,
+  "functions": 5,
+  "cases": 5,
+  "passed": 5,
   "xfailed": 0
  },
  "tests/llm/test_llm_email.py": {
-  "functions": 11,
-  "cases": 11,
-  "passed": 11,
+  "functions": 9,
+  "cases": 9,
+  "passed": 9,
   "xfailed": 0
  },
  "tests/llm/test_llm_hostname.py": {
@@ -35,6 +35,30 @@
   "passed": 25,
   "xfailed": 0
  },
+ "tests/review/test_review_domain.py": {
+  "functions": 3,
+  "cases": 3,
+  "passed": 3,
+  "xfailed": 0
+ },
+ "tests/review/test_review_email.py": {
+  "functions": 1,
+  "cases": 1,
+  "passed": 1,
+  "xfailed": 0
+ },
+ "tests/review/test_review_hostname.py": {
+  "functions": 1,
+  "cases": 2,
+  "passed": 2,
+  "xfailed": 0
+ },
+ "tests/review/test_review_url.py": {
+  "functions": 1,
+  "cases": 1,
+  "passed": 1,
+  "xfailed": 0
+ },
  "tests/spec/test_spec_card.py": {
   "functions": 18,
   "cases": 132,
@@ -50,8 +74,8 @@
  "tests/spec/test_spec_email.py": {
   "functions": 26,
   "cases": 151,
-  "passed": 136,
-  "xfailed": 15
+  "passed": 130,
+  "xfailed": 21
  },
  "tests/spec/test_spec_hostname.py": {
   "functions": 24,

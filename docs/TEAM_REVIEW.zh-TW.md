@@ -1,7 +1,19 @@
 # 組員複核指南（issue #19）
 
-這個專題的實作大量使用 AI 協助。繳交前，每位組員需要親手複核一部分內容，並透過 pull request 留下紀錄。
-這份文件說明要檢查什麼、怎麼檢查、怎麼記錄。每一項大約 30 到 60 分鐘。
+這個專題的實作大量使用 AI 協助。原本規劃由兩位組員親手做的複核，後來依組長指示改由
+兩個獨立的 AI agent（Claude Fable 5.2，不帶先前對話、從標準原文和自己跑的指令重新判斷）
+各自負責一位組員的部分。結果在 `docs/review/`：
+
+| 原定負責人 | 範圍 | 審查報告 | 結果 |
+|---|---|---|---|
+| 謝宜宸（baseline、mutation 分析、CI） | 量測能否重現、執行器會不會判錯、50 個沒殺掉的 mutant 的理由、摘要數字 | `docs/review/mutation-review.md` | 68 項：59 同意、9 不同意 |
+| 曾彥熹（策略文件、EP/BVA 測試、upstream） | 21 個 finding、上游回報、70 個 LLM 測試的審查判定、測試設計的可追溯性 | `docs/review/findings-and-llm-review.md` | 120 項：106 同意、11 不同意、3 不確定 |
+
+所有不同意和不確定的項目都已處理，處理方式寫在報告 4.8 節和 `docs/review/summary.json`。
+
+**這是 AI 做的第二意見，不是組員本人的複核。** repo 裡沒有任何東西是以兩位組員的名義提交
+或簽核的，報告 6.2、6.3 節也是這樣寫。如果你想親手抽查（建議在上台報告前至少做第 1、2 節
+各一項，這樣被問到時答得出來），照下面做，並且**用自己的帳號**開 pull request 記錄。
 
 ## 0. 準備
 
@@ -11,50 +23,46 @@ cd st2026-final-group33
 python -m venv .venv
 .venv\Scripts\activate            # macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests -q         # 應該是 855 passed, 66 xfailed
+python -m pytest tests -q         # 應該是 852 passed, 72 xfailed
 ```
 
 repo 是私有的，請先請組長把你的 GitHub 帳號加為 collaborator。
-先讀 `report/Group33_final_report.pdf` 的摘要和第 4 節，再看下面的任務。
+先讀 `report/Group33_final_report.pdf` 的摘要、第 4 節（特別是 4.7、4.8）和兩份審查報告的 Summary。
 
-## 1. 謝宜宸：量測與等價 mutant（提案分工：baseline、mutation 分析、CI）
+## 1. 量測與等價 mutant
 
-1. 重跑交叉驗證，確認我們的平行執行器和 mutmut 原生指令判定一致（約 10 分鐘）：
+1. 重跑交叉驗證，確認我們的平行執行器和 mutmut 原生指令逐一判定一致（約 5 分鐘）：
    `python -m pipeline.crosscheck`，三個模組都要顯示 `identical: True`。
-2. 重跑殺傷矩陣：`python -m pipeline.killmatrix`，結尾應該是 `69/119 survivors killed`。
-3. 複核等價 mutant。打開 `docs/survivor-triage.json`，33 個 `equivalent` 每個都有理由。
-   至少挑 10 個，讀 `results/mutation/baseline/<模組>.json` 裡對應的 diff，判斷理由成不成立。
+2. 重跑殺傷矩陣：`python -m pipeline.killmatrix`，結尾應該是 `75/119 survivors killed`。
+3. 抽查等價 mutant。打開 `docs/survivor-triage.json`：29 個 `equivalent`、4 個只在新版
+   CPython 上等價、10 個 `marker-only`、1 個規格外。挑幾個，讀
+   `results/mutation/baseline/<模組>.json` 裡對應的 diff，判斷理由成不成立。
    懷疑某個不是等價時，找一個輸入實際比較：
    `python -m pipeline.probe url:86.1 "url('http://u:p@example.com/')"`
-4. 特別看 10 個 `marker-only`（`domain:20.0` 到 `20.9`）：模型說等價，我們判定不等價。
-   執行 `python -m pipeline.probe domain:20.0 "domain('example.xxcomxx', consider_tld=True)"` 確認。
+4. 看審查找到、第一輪漏掉的例子，確認你看得懂為什麼：
+   `python -m pipeline.probe hostname:40.0 "hostname('[X::1]:80')"`（原始程式正確拒絕、mutant 接受）。
 
-## 2. 曾彥熹：測試策略、finding、LLM 測試審查（提案分工：策略文件、EP/BVA 測試、upstream）
+## 2. Finding、上游、LLM 測試審查
 
-1. 執行 `python -m pipeline.findings`，然後讀 `docs/findings.md`。21 個 finding 每個都有標準條文。
-   至少查證 8 個（建議 F-04、F-07、F-08、F-09、F-10、F-13、F-16、F-19）：
-   打開 RFC 原文（rfc-editor.org）對照引用的章節，確認「規格要求」那一欄沒有寫錯。
-   判斷 `defect` / `deviation` 的分類是否合理，不同意就改 `docs/findings.json`。
-2. 讀 `llm/REVIEW.md`。13 個被退回的測試全部要看，確認退回理由成立；
-   另外從 57 個接受的測試（`tests/llm/`）抽 10 個，確認斷言符合文件或 RFC。
-   要改判定時，修改 `llm/review_decisions.py`，再執行：
-   `python llm/review_decisions.py && python -m pipeline.llm_assemble --run opus-5-5`
-3. 抽查測試策略：`docs/strategy/` 任選兩個模組，確認等價類別和邊界值表格跟 `tests/spec/` 裡的測試 id 對得上。
+1. 執行 `python -m pipeline.findings`，然後讀 `docs/findings.md`。21 個 finding 每個都有標準條文，
+   其中 8 個上游已經知道（Upstream 欄）。抽幾個，打開 RFC 原文（rfc-editor.org）對照引用的章節。
+2. 讀 `llm/REVIEW.md`。17 個被退回的測試裡，標 (2) 的 4 個是第二次審查才退回的，
+   看懂它們為什麼錯（都是把函式庫現在的行為當成標準）。
+3. **上游修正需要人決定。** `docs/upstream/pending-corrections.md` 是準備好、還沒張貼的留言：
+   我們 11/21 送出的三組 issue / PR 都跟上游既有的重複，其中兩個 PR 有瑕疵。
+   要不要關閉、怎麼留言，由帳號擁有者決定並親自張貼。
 
-## 3. 三個人一起
+## 3. 上台前
 
-1. 改寫報告的 6.2 節（`report/report.md` 裡的 "Division of work"），如實寫出每個人實際做了什麼。
-2. 複核完成後，把 `llm/review_decisions.py`、`docs/survivor-triage.json` 開頭的
-   「team sign-off pending」改成實際複核的人和日期。
-3. 重建報告和簡報（需要 Windows 和 Edge）：
+1. 排練簡報（`slides/Group33_final_presentation.pptx`，每張的備忘稿有中文講稿）和 demo：
+   `python demo/demo.py`
+2. 第 13、18 張會講到 AI 的使用方式和第二次審查；請照實講，不要說成是組員親手複核的。
+3. 要重建報告和簡報（需要 Windows 和 Edge）：
    `python -m pipeline.evaluate && python -m pipeline.llm_stats --run opus-5-5`
    `python report/figures.py && python report/build_report.py`
-4. 排練簡報（`slides/Group33_final_presentation.pptx`，每張的備忘稿有中文講稿）和 demo：
-   `python demo/demo.py`
 
 ## 怎麼記錄
 
-每一項任務開一個分支和一個 pull request，說明你檢查了哪些項目、結果如何、改了什麼，
-並在 PR 描述寫 `Part of #19`。即使沒有發現問題，也請把「檢查了哪幾項、都成立」寫進
-`docs/signoff.md`（新增這個檔案）再開 PR，這樣提交紀錄才看得到你的複核。
-CI 通過後由另一位組員按 Approve 再合併。
+親手檢查過的項目，請自己開一個分支和一個 pull request，新增 `docs/signoff.md`，寫下你檢查了
+哪幾項、結果如何，並在 PR 描述寫 `Part of #19`。請不要請別人或 AI 代為簽核：
+提交紀錄上的名字應該就是實際檢查的人。

@@ -121,7 +121,7 @@
 ### Open questions
 - Port `0` and ports with leading zeros (`:080`): `port = *DIGIT` admits both, the IANA registry marks 0 as reserved, the implementation rejects both. Not asserted.
 - `#` inside a fragment (`/#a#b`) is excluded by RFC 3986 3.5 but accepted on purpose (upstream issue 403). Not asserted.
-- `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874) are accepted; the docstring mentions neither.
+- `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874, obsoleted by RFC 9844 in 2025) are accepted; the docstring mentions neither.
 - Non-ASCII characters are accepted in host, path and query (IRI style, RFC 3987) but rejected in a fragment; the docstring does not say whether IRIs are in scope.
 - With `simple_host=True`, `consider_tld=True` still accepts `http://localhost`, and an all-digit host (`http://2130706433/`) is accepted although RFC 1123 2.1 expects an alphabetic top label.
 - `file://LOCALHOST/x` is rejected while `file://localhost/x` is accepted, and `file://localhost` without a path is accepted (invalid in RFC 8089, valid for WHATWG). `strict_query` inherits `parse_qs` rules such as rejecting `?a=1&`; no standard defines them.

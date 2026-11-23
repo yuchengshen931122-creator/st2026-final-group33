@@ -13,9 +13,13 @@ const FUNNEL = load("results/llm/funnel.json").stages;
 const FINDINGS = load("docs/findings.json").findings;
 const BASE = load("results/mutation/baseline/summary.json");
 const COV = load("results/coverage/baseline.json").modules;
+const REVIEW = load("docs/review/summary.json").parts;
+const RV = Object.fromEntries(["items", "agree", "disagree", "unsure"].map((k) => [k, REVIEW.reduce((a, r) => a + r[k], 0)]));
 const MODS = ["email", "url", "hostname", "domain", "ip_address", "card"];
 const pct = (x, d = 0) => `${(x * 100).toFixed(d)}%`;
 const T = S.totals;
+const FULL = ["email", "url", "hostname", "domain", "ip_address", "card"].filter((m) => S.targets[m].branches.both[0] === S.targets[m].branches.both[1]).length;
+const EQ_HERE = T.remaining["equivalent on current CPython"] || 0;
 
 const THEME = {
   name: "Group33",
@@ -151,7 +155,7 @@ pres.addSection({ title: section });
 // ====================================================================== 3 target and goals
 {
   const s = slide("Target: python-validators/validators",
-    `目標專案是 validators，一個 MIT 授權的 Python 函式庫，判斷字串是不是合法的 email、URL、網域、IP、卡號等等。選它有三個原因：每個函式都是「字串進、合法或不合法出」，很適合做等價分割和邊界值；正確行為寫在 RFC 和 ISO 標準裡，有獨立的 oracle；而且專案的 CI 沒有量覆蓋率也沒有量 mutation score。右邊是提案的三個目標和目前狀態：G1 達成，G2 的三個 PR 已開但還沒被合併，G3 就是今天報告的主體。`);
+    `目標專案是 validators，一個 MIT 授權的 Python 函式庫，判斷字串是不是合法的 email、URL、網域、IP、卡號等等。選它有三個原因：每個函式都是「字串進、合法或不合法出」，很適合做等價分割和邊界值；正確行為寫在 RFC 和 ISO 標準裡，有獨立的 oracle；而且專案的 CI 沒有量覆蓋率也沒有量 mutation score。右邊是提案的三個目標和目前狀態：G1 達成；G2 沒有達成，三個 PR 開了，但事後發現都跟上游已有的 PR 重複，也沒有被合併；G3 就是今天報告的主體。`);
   bullets(s, [
     "Open-source Python library (MIT, about 1,100 stars): is this string a valid e-mail address, URL, domain, IP address, card number ...?",
     "Every function maps a string to valid / invalid: partitions and boundaries are easy to state",
@@ -159,8 +163,8 @@ pres.addSection({ title: section });
     "CI runs 1,574 tests but measures neither coverage nor mutation score",
   ], { x: MX, y: 1.85, w: 5.9, h: 4.6, fontSize: 20 });
   tbl(s, ["Goal (from the proposal)", "Status"], [
-    ["G1  ≥ 95% branch coverage and ≥ 50% of non-equivalent survivors killed, in 4–6 modules", { text: `4 of 6 modules at 100%; ${pct(T.share_of_non_equivalent_killed)} killed`, bold: true }],
-    ["G2  ≥ 3 upstream pull requests, ≥ 1 merged", { text: "3 opened, none merged yet", bold: true }],
+    ["G1  ≥ 95% branch coverage and ≥ 50% of non-equivalent survivors killed, in 4–6 modules", { text: `${FULL} of 6 modules at 100%; ${pct(T.share_of_non_equivalent_killed)} killed`, bold: true }],
+    ["G2  ≥ 3 upstream pull requests, ≥ 1 merged", { text: "not met: 3 opened, all repeat older ones", bold: true }],
     ["G3  compare LLM-generated tests with EP / BVA tests", { text: "done (this talk)", bold: true }],
   ], { x: 7.0, y: 1.9, w: 5.63, colW: [3.4, 2.23], fontSize: 17 });
 }
@@ -272,13 +276,13 @@ section = "LLM track";
 pres.addSection({ title: section });
 {
   const s = slide("LLM track: one prompt per surviving mutant, four filters, review",
-    `LLM 路線：每個存活的 mutant 一份提示，內容是模組原始碼、mutant 的 diff、和現有測試，要求模型寫一個「在原始程式通過、在 mutant 上失敗」的測試；也可以回答 EQUIVALENT 或 NO_SPEC_TEST。模型是 Claude Opus 5.5。右邊是漏斗：${FUNNEL[0][1]} 個提示，${FUNNEL[1][1]} 個回答是測試，${N.llm_equiv_a1} 個說等價。過濾器 F0 到 F3 之後剩 ${FUNNEL[4][1]} 個，沒通過的送回去修一次，救回 ${N.llm_repair_kept} 個，共 ${FUNNEL[5][1]} 個。最後對照規格審查，接受 ${FUNNEL[6][1]} 個。`);
+    `LLM 路線：每個存活的 mutant 一份提示，內容是模組原始碼、mutant 的 diff、和現有測試，要求模型寫一個「在原始程式通過、在 mutant 上失敗」的測試；也可以回答 EQUIVALENT 或 NO_SPEC_TEST。模型是 Claude Opus 5.5。右邊是漏斗：${FUNNEL[0][1]} 個提示，${FUNNEL[1][1]} 個回答是測試，${N.llm_equiv_a1} 個說等價。過濾器 F0 到 F3 之後剩 ${FUNNEL[4][1]} 個，沒通過的送回去修一次，救回 ${N.llm_repair_kept} 個，共 ${FUNNEL[5][1]} 個。最後對照規格審查兩輪：第一輪接受 ${FUNNEL[6][1]} 個，獨立的第二輪再退回 ${N.llm_second_review_tests} 個，剩 ${FUNNEL[7][1]} 個。`);
   bullets(s, [
     "Prompt: module source + mutant diff + existing tests → “one test that passes on the original and fails on the mutant”",
     "Other allowed answers: EQUIVALENT, NO_SPEC_TEST",
     "F0 well-formed · F1 passes on the original · F2 stable in 10 runs · F3 kills a survivor",
     "A test that fails a filter is sent back once with the verdict",
-    "Review: accept or reject against the specification, with a reason",
+    "Review: accept or reject against the specification, with a reason; then a second, independent review",
   ], { x: MX, y: 1.75, w: 5.3, h: 4.8, fontSize: 16 });
   s.addChart(pres.charts.BAR, [{ name: "Candidates", labels: FUNNEL.map((f) => f[0].replace(/\s+/g, " ")), values: FUNNEL.map((f) => f[1]) }], {
     x: 6.3, y: 1.6, w: 6.4, h: 5.0, barDir: "bar", catAxisOrientation: "maxMin",
@@ -314,9 +318,9 @@ pres.addSection({ title: section });
 section = "Results";
 pres.addSection({ title: section });
 {
-  const s = slide(`Result: mutation score ${pct(T.score.baseline)} → ${pct(T.score.both)}, and ${pct(T.adjusted_both)} without equivalent mutants`,
-    `結果：六個模組的 mutation score 從 ${pct(T.score.baseline, 1)} 提高到 ${pct(T.score.both, 1)}。119 個存活 mutant 殺掉 ${T.killed_survivors.both} 個；剩下 ${T.survivors - T.killed_survivors.both} 個裡有 ${T.remaining.equivalent} 個是等價 mutant，扣掉之後是 ${pct(T.adjusted_both, 1)}，非等價的殺掉了 ${pct(T.share_of_non_equivalent_killed)}，提案目標是 50%。分支覆蓋率方面 email、hostname、ip_address、card 都到 100%，url 和 domain 剩下的分支是舊版 Python 的相容碼和一個沒有文件的環境變數開關。`);
-  const sets = [["baseline", "upstream suite", HEX.accent3], ["spec", "+ specification track", HEX.accent1], ["llm", "+ LLM track", HEX.accent2], ["both", "+ both", HEX.accent4]];
+  const s = slide(`Mutation score ${pct(T.score.baseline)} → ${pct(T.score.both)}, and ${pct(T.adjusted_both)} without equivalent mutants`,
+    `結果：六個模組的 mutation score 從 ${pct(T.score.baseline, 1)} 提高到 ${pct(T.score.both, 1)}。119 個存活 mutant 殺掉 ${T.killed_survivors.both} 個：兩條路線合計 ${T.killed_survivors.tracks} 個，第二次審查之後補的 ${N.review_cases} 個測試再殺 ${T.killed_survivors.review_only} 個。剩下 ${T.survivors - T.killed_survivors.both} 個裡有 ${T.remaining.equivalent} 個在所有支援的 Python 版本上都是等價 mutant，扣掉之後是 ${pct(T.adjusted_both, 1)}，非等價的殺掉了 ${pct(T.share_of_non_equivalent_killed)}，提案目標是 50%。另外有 ${EQ_HERE} 個只在新版 CPython 上等價，我們沒有把它們算成等價。分支覆蓋率方面 email、hostname、ip_address、card 靠兩條路線就到 100%，domain 靠審查後補的測試到 100%，url 剩下的兩個分支在文件規定的參數型別下跑不到。`);
+  const sets = [["baseline", "upstream suite", HEX.accent3], ["spec", "+ specification track", HEX.accent1], ["llm", "+ LLM track", HEX.accent2], ["both", "+ all our tests", HEX.accent4]];
   s.addChart(pres.charts.BAR, sets.map(([k, name]) => ({ name, labels: [...MODS, "all six"], values: [...MODS.map((m) => +(S.targets[m].score[k] * 100).toFixed(1)), +(T.score[k] * 100).toFixed(1)] })), {
     x: MX, y: 1.6, w: 8.3, h: 5.1, barDir: "col", barGrouping: "clustered", barGapWidthPct: 60,
     chartColors: sets.map((x) => x[2]), valAxisMinVal: 40, valAxisMaxVal: 100, valAxisMajorUnit: 20,
@@ -327,8 +331,8 @@ pres.addSection({ title: section });
     ...CHART_TEXT,
   });
   stat(s, 9.4, 1.55, 3.3, `${T.killed_survivors.both} / ${T.survivors}`, "survivors killed by our tests");
-  stat(s, 9.4, 3.45, 3.3, String(T.remaining.equivalent), `of the ${T.survivors - T.killed_survivors.both} left are equivalent mutants`);
-  text(s, `Branch coverage: 4 of 6 modules at 100%; the rest is dead code for old Python and an undocumented switch.`, { x: 9.4, y: 5.5, w: 3.3, h: 1.1, fontSize: 14, color: C.text2 });
+  stat(s, 9.4, 3.45, 3.3, String(T.remaining.equivalent), `of the ${T.survivors - T.killed_survivors.both} left are equivalent on every supported Python`);
+  text(s, `Branch coverage: ${FULL} of 6 modules at 100%; the two branches left in url cannot run with a documented argument.`, { x: 9.4, y: 5.5, w: 3.3, h: 1.1, fontSize: 14, color: C.text2 });
 }
 
 // ====================================================================== 11 comparison
@@ -352,12 +356,12 @@ pres.addSection({ title: section });
 // ====================================================================== 12 review
 {
   const s = slide(`Filters are not enough: review rejected ${N.llm_rejected} of ${N.llm_kept} tests and ${N.llm_equiv_refuted} of ${N.llm_equiv_claims} equivalence claims`,
-    `LLM 產生的東西能不能直接用？不行。通過四道過濾器的 ${N.llm_kept} 個測試，審查退回 ${N.llm_rejected} 個：${N.llm_r2} 個是重複的，${N.llm_r1} 個斷言違反 RFC 3986，例如把密碼裡沒編碼的非 ASCII 字元當成合法，如果留下來等於把函式庫的寬鬆行為凍結在測試裡。另外模型說 ${N.llm_equiv_claims} 個 mutant 是等價的，其中 ${N.llm_equiv_refuted} 個是錯的，而且是同一種錯：mutmut 把熱門 TLD 集合裡的 COM 改成 XXCOMXX，模型說反正完整清單裡還有 COM，所以沒差；但它忽略了反方向，mutant 現在會接受 example.xxcomxx 這個不存在的網域。我們是實際在兩個版本上執行才發現的。過濾器只能保證測試可以跑、對 mutant 有用，不能保證它是對的。`);
+    `LLM 產生的東西能不能直接用？不行。通過四道過濾器的 ${N.llm_kept} 個測試，審查退回 ${N.llm_rejected} 個：${N.llm_r2} 個是重複的，${N.llm_r1} 個斷言違反標準，例如把密碼裡沒編碼的非 ASCII 字元當成合法（RFC 3986），或是把沒有 IPv6: 標籤的位址字面值當成合法（RFC 5321），如果留下來等於把函式庫的寬鬆行為凍結在測試裡；還有 ${N.llm_r4} 個斷言的是標準沒有定論的事。另外模型說 ${N.llm_equiv_claims} 個 mutant 是等價的，其中 ${N.llm_equiv_refuted} 個是錯的，而且是同一種錯：mutmut 把熱門 TLD 集合裡的 COM 改成 XXCOMXX，模型說反正完整清單裡還有 COM，所以沒差；但它忽略了反方向，mutant 現在會接受 example.xxcomxx 這個不存在的網域。我們是實際在兩個版本上執行才發現的。過濾器只能保證測試可以跑、對 mutant 有用，不能保證它是對的。`);
   text(s, `${N.llm_rejected} tests rejected`, { x: MX, y: 1.7, w: 5.6, h: 0.45, fontSize: 22, bold: true, color: C.accent2 });
   bullets(s, [
     `${N.llm_r2} duplicates: the same test written for several mutants on one line`,
-    `${N.llm_r1} contradict RFC 3986: a raw non-ASCII password asserted valid`,
-    `${N.llm_r4} asserts something the standards leave open`,
+    `${N.llm_r1} contradict the standard: a raw non-ASCII password, an IPv6 literal without its tag`,
+    `${N.llm_r4} assert something the standards leave open`,
   ], { x: MX, y: 2.25, w: 5.6, h: 2.0, fontSize: 17 });
   codeBox(s, [
     "# rejected (R1): freezes a leniency",
@@ -375,7 +379,24 @@ pres.addSection({ title: section });
   text(s, "The filters check that a test runs and is useful against mutants. Only a reader who knows the specification can check that it is right.", { x: MX, y: 5.95, w: 11.9, h: 0.7, fontSize: 17, bold: true });
 }
 
-// ====================================================================== 13 findings
+// ====================================================================== 13 second review
+{
+  const s = slide(`A second, independent review changed ${RV.disagree} of ${RV.items} recorded decisions`,
+    `這一頁是對我們自己的檢查。第一輪審查是由建 pipeline 的同一個 AI 助理做的，等於作者審自己。所以我們另外開了兩個全新的 AI agent，不給它們先前的對話和理由，只給 repo，要求它們從標準原文和自己跑的指令重新判斷每一項，再跟紀錄比對。結果：${RV.items} 項裡 ${RV.agree} 項一致，${RV.disagree} 項不同意，${RV.unsure} 項不確定。量測本身完全站得住：kill matrix 逐位元組重現，審查者自己寫的 runner 對 423 個 mutant 的判定全部相同。站不住的是判斷：有 ${N.llm_second_review_tests} 個被接受的 LLM 測試其實在斷言「函式庫現在的行為」而不是標準；有 4 個被歸為「規格外」的存活 mutant 可以用合乎標準的輸入殺掉，我們補了 ${N.review_cases} 個測試，多殺 ${T.killed_survivors.review_only} 個；有 ${EQ_HERE} 個等價判定只在新版 CPython 成立；${N.findings} 個 finding 裡有 ${N.findings_known_upstream} 個上游早就知道，我們送出的三個 PR 都跟既有的重複，其中兩個還有瑕疵。這些都已經修正並寫進報告。要強調：第二次審查也是語言模型做的，是第二意見，不是人工簽核。`);
+  stat(s, MX, 1.5, 3.6, `${RV.agree} / ${RV.items}`, "decisions confirmed by reviewers that started from scratch");
+  stat(s, MX + 4.1, 1.5, 3.6, String(RV.disagree), "disagreements, all corrected", C.accent2);
+  stat(s, MX + 8.2, 1.5, 3.6, String(RV.unsure), "unsure, decided and written down");
+  bullets(s, [
+    `${N.llm_second_review_tests} accepted LLM tests assert what the library does, not what the standard says → rejected (${N.llm_accepted_first_review} → ${N.llm_accepted})`,
+    `4 survivors filed as “outside the specification” can be killed by conforming inputs → ${N.review_cases} follow-up tests kill ${T.killed_survivors.review_only} more`,
+    `${EQ_HERE} “equivalent” mutants are equivalent only on current CPython releases`,
+    `${N.findings_known_upstream} of the ${N.findings} findings were already known upstream; our 3 pull requests repeat older ones, two with a fault`,
+    "The measurements held: the kill matrix reproduced byte for byte, an independent runner agreed on all 423 mutants",
+  ], { x: MX, y: 3.55, w: 11.9, h: 2.5, fontSize: 16 });
+  text(s, "The first review was made by the assistant that built the pipeline. A reviewer who did the work lets things through.", { x: MX, y: 6.15, w: 11.9, h: 0.5, fontSize: 18, bold: true });
+}
+
+// ====================================================================== 14 findings
 {
   const pick = ["F-09", "F-10", "F-11", "F-08", "F-04", "F-07"];
   const short = {
@@ -386,20 +407,21 @@ pres.addSection({ title: section });
     "F-04": ["email", "standard literal [IPv6:…] rejected (RFC 5321 §4.1.3)", "email('u@[IPv6:::1]', …) → invalid"],
     "F-07": ["email, hostname", "brackets around a host that is not an IP are accepted", "hostname('[example.com]:80') → True"],
   };
-  const s = slide(`${N.findings} findings, all from the specification track`,
-    `規格路線找到 ${N.findings} 個 finding，${N.findings_defects} 個是明確的缺陷，每一個都有測試可以重現。這裡列幾個代表：F-09 等一下細講。F-10 到 F-12 在 card：全形數字和阿拉伯數字會被當成合法卡號，長度 1 的字串也合法。重點在下面這句：card 是 mutation score 最高的模組，99%，卻是缺陷最明確的地方。因為這些都是「該有的檢查不存在」，是 faults of omission；沒寫的程式碼不會有 mutant，mutation testing 和靠 mutant 引導的 LLM 都看不到。F-08 是典型的邊界錯誤：RFC 允許 63 個字元的 label，正規表示式只允許 61。`);
-  tbl(s, ["", "Module", "Finding", "Reproduction"], pick.map((id) => [{ text: id, bold: true }, ...short[id]]),
-    { x: MX, y: 1.75, w: 11.93, colW: [0.8, 2.35, 5.0, 3.78], fontSize: 15 });
+  const known = (id) => (FINDINGS.find((f) => f.id === id).known_upstream ? "known" : "new");
+  const s = slide(`${N.findings} findings, all from the specification track; ${N.findings_known_upstream} were already known upstream`,
+    `規格路線找到 ${N.findings} 個 finding，${N.findings_defects} 個是明確的缺陷，每一個都有測試可以重現。要先說清楚：其中 ${N.findings_known_upstream} 個上游已經有人回報或有 PR 在等（最右欄），那些我們是確認並補上測試，不是首次發現；另外 ${N.findings_new_upstream} 個在上游找不到相關項目。這裡列幾個代表：F-09 等一下細講。F-10 到 F-12 在 card：全形數字和阿拉伯數字會被當成合法卡號，長度 1 的字串也合法。重點在下面這句：card 是 mutation score 最高的模組，99%，卻是缺陷最明確的地方。因為這些都是「該有的檢查不存在」，是 faults of omission；沒寫的程式碼不會有 mutant，mutation testing 和靠 mutant 引導的 LLM 都看不到。F-08 是典型的邊界錯誤：RFC 允許 63 個字元的 label，正規表示式只允許 61。`);
+  tbl(s, ["", "Module", "Finding", "Reproduction", "Upstream"], pick.map((id) => [{ text: id, bold: true }, ...short[id], known(id)]),
+    { x: MX, y: 1.75, w: 11.93, colW: [0.75, 2.05, 4.5, 3.55, 1.08], fontSize: 14 });
   text(s, [
     { text: "card has the best mutation score of the six (99%) and the most clear-cut defects. ", options: { bold: true } },
     { text: "They are checks the code does not have. Code that was never written has no mutants." },
   ], { x: MX, y: 5.55, w: 11.9, h: 1.1, fontSize: 20 });
 }
 
-// ====================================================================== 14 F-09
+// ====================================================================== 15 F-09
 {
   const s = slide("F-09: private=False lets every IPv6 address through",
-    `最嚴重的一個。文件說 private 這個參數：False 表示嵌入的 IP 必須是公開位址。伺服器端程式可以用 url(u, private=False) 來拒絕指向內部網路的網址，這是防 SSRF 的常見做法。IPv4 沒問題，127.0.0.1 會被拒絕。但是 IPv6 完全沒檢查：::1 loopback、IPv4-mapped 的 loopback、fd00 開頭的內網位址，全部回傳合法。原因是 private 只傳給 ipv4 函式。這是 hostname 的決策表第 17 條規則找到的：主機種類是 IPv6，乘上 private 旗標，這個組合原作者顯然沒試過。因為它會削弱安全過濾，我們依照專案的 security policy，回報在它的 Security 討論區（#591）。`);
+    `最嚴重的一個。文件說 private 這個參數：False 表示嵌入的 IP 必須是公開位址。伺服器端程式可以用 url(u, private=False) 來拒絕指向內部網路的網址，這是防 SSRF 的常見做法。IPv4 沒問題，127.0.0.1 會被拒絕。但是 IPv6 完全沒檢查：::1 loopback、IPv4-mapped 的 loopback、fd00 開頭的內網位址，全部回傳合法。原因是 private 只傳給 ipv4 函式。這是 hostname 的決策表第 17 條規則找到的：主機種類是 IPv6，乘上 private 旗標。這個缺口上游並非完全不知道：今年四月有人提過替 ipv6() 加 private 參數的 PR（#451 到 #453），十月被關閉，要求重做成一個；我們補上的是它對 hostname() 和 url() 的後果。因為它會削弱安全過濾，我們依照專案的 security policy，回報在它的 Security 討論區（#591）。`);
   text(s, "Docstring: “Embedded IP address is public if False, private/local if True.”  A server can use it to refuse URLs that point into its own network (SSRF guard).", { x: MX, y: 1.7, w: 11.9, h: 0.95, fontSize: 20 });
   codeBox(s, [
     ['url("http://127.0.0.1/", private=False)             ValidationError   # correct', HEX.accent5],
@@ -411,11 +433,11 @@ pres.addSection({ title: section });
     "Cause: the flag is passed to ipv4() only; ipv6() has no such parameter",
     "Found by a decision table: kind of host (IPv6) × flag private (rule HN-DT-17)",
     "No mutant can show it: there is no code to mutate",
-    "Reported through the channel in the project's security policy (discussion #591)",
-  ], { x: MX, y: 5.0, w: 11.9, h: 1.9, fontSize: 19 });
+    "Raised in the Security discussions (#591); PRs #451–#453 for an ipv6() parameter were closed unmerged",
+  ], { x: MX, y: 5.0, w: 11.9, h: 1.9, fontSize: 18 });
 }
 
-// ====================================================================== 15 demo
+// ====================================================================== 16 demo
 section = "Demo and wrap-up";
 pres.addSection({ title: section });
 {
@@ -439,36 +461,36 @@ pres.addSection({ title: section });
   ], { x: MX, y: 1.6, w: 11.93, h: 5.1, fontSize: 15 });
 }
 
-// ====================================================================== 16 lessons
+// ====================================================================== 17 lessons
 {
   const s = slide("What we learned",
-    `總結四點。第一，覆蓋率、mutation score、規格測試回答的是三個不同的問題：程式有沒有被執行、結果有沒有被檢查、程式做的事對不對。hostname 說明前兩者的差距，card 說明後兩者的差距。第二，兩條路線互補而且有順序：先做規格測試找缺陷，再用 mutant 引導的生成補規格沒寫到的地方。第三，LLM 需要懂規格的人審查：五分之一的測試、四分之一的等價判斷過不了審查，但審查比自己寫輕鬆很多。第四，在原始程式上失敗不等於測試寫錯：過濾器丟掉的那一個測試其實指到一個真的缺陷。`);
+    `總結四點。第一，覆蓋率、mutation score、規格測試回答的是三個不同的問題：程式有沒有被執行、結果有沒有被檢查、程式做的事對不對。hostname 說明前兩者的差距，card 說明後兩者的差距。第二，兩條路線互補而且有順序：先做規格測試找缺陷，再用 mutant 引導的生成補規格沒寫到的地方。第三，LLM 需要懂規格、而且不是作者本人的審查者：四分之一的測試、四分之一的等價判斷過不了審查；獨立的第二次審查又改掉 ${RV.items} 個決定中的 ${RV.disagree} 個。審查還是比自己寫輕鬆很多。第四，在原始程式上失敗不等於測試寫錯：過濾器丟掉的那一個測試其實指到一個真的缺陷。`);
   const item = (y, head, body) => {
     text(s, head, { x: MX, y, w: 11.9, h: 0.5, fontSize: 22, bold: true });
     text(s, body, { x: MX, y: y + 0.52, w: 11.9, h: 0.7, fontSize: 16, color: C.text2 });
   };
   item(1.7, "Coverage, mutation score and specification-based tests answer three different questions", "Was the code executed? Were its results checked? Does it do the right thing?  hostname shows the first gap, card the second.");
   item(2.98, "The two tracks complement each other, in a fixed order", "Specification first: it finds the defects. Mutant-guided generation second: it closes what a specification does not describe.");
-  item(4.26, "An LLM in this role needs a reviewer who knows the specification", `${N.llm_rejected} of ${N.llm_kept} filtered tests and ${N.llm_equiv_refuted} of ${N.llm_equiv_claims} equivalence claims did not survive review. Reviewing is still far less work than writing.`);
+  item(4.26, "An LLM needs a reviewer who knows the specification and did not do the work", `${N.llm_rejected} of ${N.llm_kept} filtered tests and ${N.llm_equiv_refuted} of ${N.llm_equiv_claims} equivalence claims failed review; an independent second review changed ${RV.disagree} of ${RV.items} decisions.`);
   item(5.54, "“Fails on the original code” is not the same as “wrong test”", "The one test the filter discarded pointed at a real defect. Such tests should go to a person, not to the bin.");
 }
 
-// ====================================================================== 17 project
+// ====================================================================== 18 project
 {
   const s = slide("Project management, upstream, and use of AI",
-    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 已經開出，F-09 也回報在 Security 討論區，都還在等維護者審查。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；另外 Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，以及第一輪審查。所有數字都是執行 repo 裡的腳本產生的。組員的人工複核列在 issue 19。`);
+    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；修正說明已經寫好、尚未張貼，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；原本規劃由組員做的人工複核，改由兩個獨立的 AI agent 進行，紀錄在 docs/review，沒有以組員名義提交任何東西。所有數字都是執行 repo 裡的腳本產生的。`);
   bullets(s, [
     "One GitHub repository: 19 issues in 5 milestones, work merged through pull requests",
-    "CI on every pull request: lint (upstream rules), upstream suite, our 921 test cases, coverage; mutation re-check on main",
+    `CI on every pull request: lint (upstream rules), upstream suite, our ${N.our_cases} test cases, coverage; mutation re-check on main`,
     "Every number in the report and on these slides is produced by a script in the repository",
   ], { x: MX, y: 1.75, w: 5.7, h: 3.0, fontSize: 18 });
   text(s, "Upstream (python-validators/validators)", { x: 6.9, y: 1.75, w: 5.75, h: 0.4, fontSize: 19, bold: true });
   bullets(s, [
-    "3 issues with fix pull requests and regression tests (#582/#585, #583/#586, #584/#587) and security report #591 are open; none reviewed yet",
-    "The other findings are documented with reproductions and will be reported in small batches",
+    "Sent: 3 issues with fix pull requests (#582/#585, #583/#586, #584/#587) and security report #591. None merged: goal G2 is not met",
+    "Each of the three repeats an older upstream item, and two have a fault. Corrections are written, not yet posted. Lesson: search first",
   ], { x: 6.9, y: 2.3, w: 5.75, h: 2.4, fontSize: 17 });
   text(s, "Use of AI, stated plainly", { x: MX, y: 4.9, w: 11.9, h: 0.4, fontSize: 19, bold: true });
-  text(s, "The LLM track is the experiment (Claude Opus 5.5; prompts and raw answers are in the repository). Claude Code also assisted with the pipeline, the first drafts of the specification-based tests, the report and these slides, and made the first pass of the review. The team's manual sign-off of the review decisions is tracked in issue #19.", { x: MX, y: 5.4, w: 11.9, h: 1.4, fontSize: 17, color: C.text2 });
+  text(s, "The LLM track is the experiment (Claude Opus 5.5; prompts and raw answers are in the repository). Claude Code also assisted with the pipeline, the first drafts of the specification-based tests, the report and these slides, and made the first pass of the review. The second review was made by two independent AI agent sessions in place of the members' manual review; no decision has been confirmed by hand.", { x: MX, y: 5.4, w: 11.9, h: 1.4, fontSize: 17, color: C.text2 });
 }
 
 (async () => {

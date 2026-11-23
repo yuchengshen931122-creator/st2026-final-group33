@@ -1,7 +1,8 @@
 """Figures for the report (SVG) and the slides (PNG), drawn from results/.
 
 One fixed colour per test set everywhere: grey = upstream baseline,
-blue = specification track, orange = LLM track, dark = both together.
+blue = specification track, orange = LLM track, dark = all our tests together,
+green = follow-up tests of the second review.
 
 Usage:   python report/figures.py
 Output:  report/fig/*.svg and report/fig/*.png
@@ -21,7 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 RES = ROOT / "results"
 OUT = ROOT / "report" / "fig"
 
-BASE, SPEC, LLM, BOTH = "#8a8a8a", "#2b6cb0", "#dd6b20", "#2d3748"
+BASE, SPEC, LLM, BOTH, REVIEW = "#8a8a8a", "#2b6cb0", "#dd6b20", "#2d3748", "#2f855a"
 INK, MUTED, GRID = "#1a1a1a", "#5c5c5c", "#e4e4e0"
 
 plt.rcParams.update(
@@ -139,7 +140,7 @@ def coverage_vs_mutation(summary: dict) -> None:
 
 
 def scores(summary: dict) -> None:
-    """Mutation score of the target modules for the four test sets."""
+    """Mutation score of the target modules: upstream, each track, all our tests."""
     mods = list(summary["targets"])
     rows = [summary["targets"][m] for m in mods] + [summary["totals"]]
     labels = mods + ["all six"]
@@ -184,7 +185,7 @@ def scores(summary: dict) -> None:
             (BASE, "upstream suite"),
             (SPEC, "+ specification track"),
             (LLM, "+ LLM track"),
-            (BOTH, "+ both"),
+            (BOTH, "+ all our tests"),
         )
     ]
     ax.legend(
@@ -207,6 +208,7 @@ def survivor_fate(summary: dict) -> None:
         ("killed by both tracks", "shared", BOTH),
         ("specification track only", "spec_only", SPEC),
         ("LLM track only", "llm_only", LLM),
+        ("review follow-up only", "review_only", REVIEW),
     ]
     fig, ax = plt.subplots(figsize=(6.7, 2.9))
     y = list(range(len(mods)))[::-1]
@@ -221,15 +223,13 @@ def survivor_fate(summary: dict) -> None:
                 )
         left = [a + b for a, b in zip(left, vals)]
     for name, cats, color in (
-        ("equivalent", ("equivalent",), "#d0d0cb"),
-        ("not killed", None, "#f0f0ec"),
+        ("equivalent", True, "#d0d0cb"),
+        ("not killed", False, "#f0f0ec"),
     ):
         vals = []
         for m in mods:
             rem = summary["targets"][m]["remaining"]
-            vals.append(
-                sum(v for k, v in rem.items() if (k in cats if cats else k != "equivalent"))
-            )
+            vals.append(sum(v for k, v in rem.items() if k.startswith("equivalent") == cats))
         ax.barh(y, vals, left=left, color=color, height=0.62, label=name, edgecolor="white", lw=1)
         for yy, v, l0 in zip(y, vals, left):
             if v >= 2:
@@ -240,9 +240,9 @@ def survivor_fate(summary: dict) -> None:
     ax.legend(
         loc="lower center",
         bbox_to_anchor=(0.5, 1.0),
-        ncol=5,
+        ncol=6,
         frameon=False,
-        fontsize=8.2,
+        fontsize=7.6,
         handlelength=1.1,
         handletextpad=0.4,
         columnspacing=1.1,

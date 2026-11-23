@@ -55,18 +55,7 @@ def test_kill_email_72_0():
     assert isinstance(email("user@192.168.0.1", ipv4_address=True), ValidationError)
 
 
-def test_kill_email_78_0():
-    """A bracketed IPv6 address literal is a valid domain when ipv6_address is set (RFC 5321, RFC 4291)."""
-    assert email("user@[2001:db8::1]", ipv6_address=True) is True
-
-
 def test_kill_email_80_0():
     """The domain of an email address cannot carry a port number (RFC 5321/5322)."""
     assert email("user@example.com") is True
     assert isinstance(email("user@example.com:25"), ValidationError)
-
-
-def test_kill_email_70_1():
-    """A bracketed IPv6 address literal containing a non-hex character is not a valid IPv6 address (RFC 5321/4291)."""
-    assert email("user@[2001:db8::1]", ipv6_address=True) is True
-    assert isinstance(email("user@[2001:db8::X]", ipv6_address=True), ValidationError)

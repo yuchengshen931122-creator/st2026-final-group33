@@ -3,8 +3,10 @@
 Our runner (pipeline/baseline.py) asks the mutmut engine for the mutants but
 executes them itself. This script runs the unmodified mutmut command line tool
 on a few modules, with the same test command, and compares the verdict of every
-mutant. If the two disagree anywhere, the numbers in the report cannot be
-called "mutmut results", so the script exits with an error.
+mutant. A mutant is identified in both runs by its unified diff against the
+original file: the first line it changes and the text before and after the
+change. If the two disagree anywhere, the numbers in the report cannot be called
+"mutmut results", so the script exits with an error.
 
 Usage:   python -m pipeline.crosscheck [--modules email hostname ip_address]
 Output:  results/crosscheck.json
@@ -14,7 +16,9 @@ from __future__ import annotations
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import difflib
 import json
+import re
 import shutil
 import subprocess
 
@@ -28,12 +32,39 @@ from .config import (
     slug,
     upstream_test_file,
 )
-from .mutants import changed_lines, enumerate_mutants
+from .mutants import enumerate_mutants, original_source
 from .pool import IGNORE, _env
 
+Key = tuple[int, str, str]  # (line number, text before, text after)
 
-def mutmut_cli(module: str) -> dict:
-    """Run `mutmut run` for one module in a private copy; return its verdicts."""
+
+def first_changed_line(diff: list[str]) -> int:
+    """Line number, in the original file, of the first line a unified diff removes."""
+    line = 0
+    for ln in diff:
+        hunk = re.match(r"@@ -(\d+)", ln)
+        if hunk:
+            line = int(hunk.group(1))
+        elif ln.startswith("-") and not ln.startswith("---"):
+            return line
+        elif line and not ln.startswith("+"):
+            line += 1
+    raise ValueError("diff without a removed line:\n" + "\n".join(diff))
+
+
+def key_of(diff: list[str]) -> Key:
+    """Identify a mutant by a unified diff of the original file against the mutated one."""
+    old = "\n".join(
+        ln[1:].strip() for ln in diff if ln.startswith("-") and not ln.startswith("---")
+    )
+    new = "\n".join(
+        ln[1:].strip() for ln in diff if ln.startswith("+") and not ln.startswith("+++")
+    )
+    return (first_changed_line(diff), old, new)
+
+
+def mutmut_cli(module: str) -> dict[Key, str]:
+    """Run `mutmut run` for one module in a private copy; return the verdict per mutant."""
     copy = WORK / "crosscheck" / slug(module)
     shutil.rmtree(copy, ignore_errors=True)
     copy.mkdir(parents=True)
@@ -62,31 +93,30 @@ def mutmut_cli(module: str) -> dict:
         f"--runner={runner}",
         "--no-progress",
     )
-    verdicts: dict[str, list[tuple[str, str]]] = {}
+    verdicts: dict[Key, str] = {}
     for status in ("killed", "survived", "timeout", "suspicious", "skipped"):
-        changes = []
         for mutant_id in mutmut("result-ids", status).split():
-            lines = mutmut("show", mutant_id).splitlines()
-            old = "\n".join(
-                ln[1:].strip() for ln in lines if ln.startswith("-") and not ln.startswith("---")
-            )
-            new = "\n".join(
-                ln[1:].strip() for ln in lines if ln.startswith("+") and not ln.startswith("+++")
-            )
-            changes.append((old, new))
-        verdicts[status] = sorted(changes)
+            key = key_of(mutmut("show", mutant_id).splitlines())
+            if key in verdicts:
+                raise SystemExit(f"{module}: two mutmut mutants make the same change: {key}")
+            verdicts[key] = status
     return verdicts
 
 
-def ours(module: str) -> dict[str, list[tuple[str, str]]]:
+def ours(module: str) -> dict[Key, tuple[str, str]]:
+    """(mutant id, recorded verdict) of our runner, under the same key as `mutmut_cli`."""
     data = json.loads(
         (RESULTS / "mutation" / "baseline" / f"{slug(module)}.json").read_text(encoding="utf-8")
     )
     status = {r["id"]: r["status"] for r in data["mutants"]}
-    out: dict[str, list[tuple[str, str]]] = {"killed": [], "survived": []}
+    out: dict[Key, tuple[str, str]] = {}
+    original = original_source(module).splitlines()
     for m in enumerate_mutants(module):
-        out[status[m.id]].append(changed_lines(m))
-    return {k: sorted(v) for k, v in out.items()}
+        key = key_of(list(difflib.unified_diff(original, m.source.splitlines(), lineterm="")))
+        if key in out:
+            raise SystemExit(f"{module}: two mutants make the same change: {key}")
+        out[key] = (m.id, status[m.id])
+    return out
 
 
 def main() -> None:
@@ -96,17 +126,34 @@ def main() -> None:
     with ThreadPoolExecutor(len(args.modules)) as pool:
         cli = dict(zip(args.modules, pool.map(mutmut_cli, args.modules)))
     report, ok = {}, True
+    # mutmut counts timeouts and "suspicious" (slow) runs separately; a timeout is a kill.
+    as_ours = {"killed": "killed", "timeout": "killed", "survived": "survived"}
+    as_ours["suspicious"] = "survived"
     for mod in args.modules:
         mine = ours(mod)
-        # mutmut counts timeouts and "suspicious" (slow) runs separately; a timeout is a kill.
-        cli_killed = sorted(cli[mod]["killed"] + cli[mod]["timeout"])
-        cli_survived = sorted(cli[mod]["survived"] + cli[mod]["suspicious"])
-        same = cli_killed == mine["killed"] and cli_survived == mine["survived"]
+        unmatched = sorted(str(k) for k in set(cli[mod]) ^ set(mine))
+        per_mutant = {
+            mine[key][0]: {"mutmut_run": cli[mod][key], "our_runner": mine[key][1]}
+            for key in sorted(set(cli[mod]) & set(mine))
+        }
+        differ = [
+            mid for mid, v in per_mutant.items() if as_ours.get(v["mutmut_run"]) != v["our_runner"]
+        ]
+        same = not unmatched and not differ
         ok &= same
+
+        def counts(statuses) -> dict[str, int]:
+            statuses = list(statuses)
+            return {s: statuses.count(s) for s in sorted(set(statuses))}
+
         report[mod] = {
-            "mutmut_cli": {k: len(v) for k, v in cli[mod].items()},
-            "our_runner": {k: len(v) for k, v in mine.items()},
+            "mutmut_cli": counts(cli[mod].values()),
+            "our_runner": counts(v[1] for v in mine.values()),
+            "mutants_compared": len(per_mutant),
+            "mutants_without_counterpart": unmatched,
+            "different_verdict": differ,
             "identical_verdict_for_every_mutant": same,
+            "verdicts": per_mutant,
         }
         print(
             f"{mod:12s} mutmut run: {report[mod]['mutmut_cli']}  "

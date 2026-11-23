@@ -288,7 +288,7 @@ def test_returns_true_on_service_record_name(value: str):
         pytest.param("example.COM", id="DM-EP-27-upper"),
         pytest.param("example.Museum", id="DM-EP-27-capitalised"),
         pytest.param("example.XN--P1AI", id="DM-EP-27-upper-a-label"),
-        pytest.param("ПРИМЕР.РФ", id="DM-EP-28-upper-cyrillic"),
+        pytest.param("пример.рф", id="DM-EP-28-cyrillic"),
         pytest.param(_ARABIC_NAME, id="DM-EP-28-arabic"),
         pytest.param("交通大學.台灣", id="DM-EP-28-han"),
     ],

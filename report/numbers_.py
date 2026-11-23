@@ -47,6 +47,16 @@ def values() -> dict[str, str]:
         "t_killed_spec": n(k["spec"]),
         "t_killed_llm": n(k["llm"]),
         "t_killed_both": n(k["both"]),
+        "t_killed_tracks": n(k["tracks"]),
+        "t_review_only": n(k["review_only"]),
+        "t_score_tracks": pct(t["score"]["tracks"]),
+        "t_adjusted_here": pct(t["adjusted_both_here"]),
+        "t_equivalent_here": n(t["remaining"].get("equivalent on current CPython", 0)),
+        "t_non_equivalent_here": n(t["non_equivalent_survivors_here"]),
+        "t_share_killed_here": pct(t["share_of_non_equivalent_killed_here"], 0),
+        "t_marker_only": n(t["remaining"].get("marker-only", 0)),
+        "t_outside_spec": n(t["remaining"].get("outside the specification", 0)),
+        "review_tests": n(tr["review"]["tests"]),
         "t_spec_only": n(k["spec_only"]),
         "t_llm_only": n(k["llm_only"]),
         "t_shared": n(k["shared"]),
@@ -84,8 +94,12 @@ def values() -> dict[str, str]:
     flips = [m for m, ids in km["mutants"].items() if ids and any(t not in passing for t in ids)]
     only = [m for m in flips if all(t not in passing for t in km["mutants"][m])]
     spec_pass = sum(
-        any(t in passing and "spec" in t for t in ids) for ids in km["mutants"].values()
+        any(t in passing and km["tests"][t] == "spec" for t in ids)
+        for ids in km["mutants"].values()
     )
+    passing_kills = sum(any(t in passing for t in ids) for ids in km["mutants"].values())
+    v["t_killed_passing"] = n(passing_kills)
+    v["t_score_passing"] = pct((t["baseline_killed"] + passing_kills) / t["mutants"])
     v["xfail_flip_kills"] = n(len(only))
     v["spec_kills_passing_tests"] = n(spec_pass)
     v["spec_kills_xfail_only"] = n(int(v["t_killed_spec"]) - spec_pass)

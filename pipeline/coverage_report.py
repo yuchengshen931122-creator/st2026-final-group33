@@ -4,9 +4,10 @@ Test sets (all include the upstream suite, `pytest .`):
     baseline   upstream suite only
     spec       + tests/spec  (specification-based track)
     llm        + tests/llm   (LLM track)
-    both       + tests/spec + tests/llm
+    tracks     + tests/spec + tests/llm
+    both       + all our tests (the two tracks and the review follow-up tests)
 
-Usage:   python -m pipeline.coverage_report [--sets baseline spec llm both]
+Usage:   python -m pipeline.coverage_report [--sets baseline spec llm tracks both]
 Output:  results/coverage/<set>.json
 """
 
@@ -22,8 +23,9 @@ from .pool import Pool, _env
 # pytest arguments per test set, relative to a worker copy (our tests are copied to g33tests/).
 TEST_SETS = {
     "baseline": [*UPSTREAM_SUITE, "--ignore=g33tests"],
-    "spec": [*UPSTREAM_SUITE, "--ignore=g33tests/llm"],
-    "llm": [*UPSTREAM_SUITE, "--ignore=g33tests/spec"],
+    "spec": [*UPSTREAM_SUITE, "--ignore=g33tests/llm", "--ignore=g33tests/review"],
+    "llm": [*UPSTREAM_SUITE, "--ignore=g33tests/spec", "--ignore=g33tests/review"],
+    "tracks": [*UPSTREAM_SUITE, "--ignore=g33tests/review"],
     "both": [*UPSTREAM_SUITE],
 }
 

@@ -9,11 +9,6 @@ unedited model output.
 from validators import ValidationError, domain
 
 
-def test_kill_domain_54_1():
-    """An uppercase IDN containing the letter X is valid, since domain names are case-insensitive."""
-    assert domain("EXÄMPLE.COM")
-
-
 def test_kill_domain_60_2():
     """A trailing dot is rejected unless rfc_1034 is explicitly enabled."""
     assert isinstance(domain("example.com."), ValidationError)
@@ -39,8 +34,3 @@ def test_kill_domain_110_0():
 def test_kill_domain_116_1():
     """With consider_tld, the whole last label must be an IANA TLD, so "comX" is rejected."""
     assert isinstance(domain("example.comX", consider_tld=True), ValidationError)
-
-
-def test_kill_domain_116_4():
-    """A single-label name is not a valid domain, also when consider_tld is set."""
-    assert isinstance(domain("com", consider_tld=True), ValidationError)

@@ -23,11 +23,17 @@
     "branches": 306,
     "covered_branches": 266
    },
-   "both": {
+   "tracks": {
     "statements": 828,
     "covered_statements": 783,
     "branches": 306,
     "covered_branches": 268
+   },
+   "both": {
+    "statements": 828,
+    "covered_statements": 785,
+    "branches": 306,
+    "covered_branches": 270
    }
   }
  },
@@ -38,11 +44,14 @@
    "survivors": 16,
    "killed_survivors": {
     "spec": 13,
-    "llm": 14,
+    "llm": 12,
+    "review": 1,
+    "tracks": 14,
     "both": 15,
-    "spec_only": 1,
-    "llm_only": 2,
-    "shared": 12
+    "spec_only": 2,
+    "llm_only": 1,
+    "shared": 11,
+    "review_only": 1
    },
    "remaining": {
     "equivalent": 1
@@ -50,13 +59,15 @@
    "score": {
     "baseline": 0.6596,
     "spec": 0.9362,
-    "llm": 0.9574,
+    "llm": 0.9149,
+    "tracks": 0.9574,
     "both": 0.9787
    },
    "adjusted_both": 1.0,
    "tests": {
-    "spec": 136,
-    "llm": 11
+    "spec": 130,
+    "llm": 9,
+    "review": 1
    },
    "branches": {
     "baseline": [
@@ -68,6 +79,10 @@
      8
     ],
     "llm": [
+     8,
+     8
+    ],
+    "tracks": [
      8,
      8
     ],
@@ -84,25 +99,30 @@
    "killed_survivors": {
     "spec": 23,
     "llm": 30,
-    "both": 33,
+    "review": 1,
+    "tracks": 33,
+    "both": 34,
     "spec_only": 3,
     "llm_only": 10,
-    "shared": 20
+    "shared": 20,
+    "review_only": 1
    },
    "remaining": {
-    "equivalent": 19,
-    "outside the specification": 1
+    "equivalent": 15,
+    "equivalent on current CPython": 4
    },
    "score": {
     "baseline": 0.5583,
     "spec": 0.75,
     "llm": 0.8083,
-    "both": 0.8333
+    "tracks": 0.8333,
+    "both": 0.8417
    },
-   "adjusted_both": 0.9901,
+   "adjusted_both": 0.9619,
    "tests": {
     "spec": 137,
-    "llm": 25
+    "llm": 25,
+    "review": 1
    },
    "branches": {
     "baseline": [
@@ -114,6 +134,10 @@
      20
     ],
     "llm": [
+     18,
+     20
+    ],
+    "tracks": [
      18,
      20
     ],
@@ -130,25 +154,29 @@
    "killed_survivors": {
     "spec": 5,
     "llm": 9,
-    "both": 9,
+    "review": 2,
+    "tracks": 9,
+    "both": 11,
     "spec_only": 0,
     "llm_only": 4,
-    "shared": 5
+    "shared": 5,
+    "review_only": 2
    },
    "remaining": {
-    "equivalent": 3,
-    "outside the specification": 2
+    "equivalent": 3
    },
    "score": {
     "baseline": 0.7308,
     "spec": 0.8269,
     "llm": 0.9038,
-    "both": 0.9038
+    "tracks": 0.9038,
+    "both": 0.9423
    },
-   "adjusted_both": 0.9592,
+   "adjusted_both": 1.0,
    "tests": {
     "spec": 136,
-    "llm": 9
+    "llm": 9,
+    "review": 2
    },
    "branches": {
     "baseline": [
@@ -160,6 +188,10 @@
      16
     ],
     "llm": [
+     16,
+     16
+    ],
+    "tracks": [
      16,
      16
     ],
@@ -175,27 +207,32 @@
    "survivors": 29,
    "killed_survivors": {
     "spec": 5,
-    "llm": 7,
-    "both": 7,
-    "spec_only": 0,
-    "llm_only": 2,
-    "shared": 5
+    "llm": 5,
+    "review": 5,
+    "tracks": 6,
+    "both": 10,
+    "spec_only": 1,
+    "llm_only": 1,
+    "shared": 4,
+    "review_only": 4
    },
    "remaining": {
     "marker-only": 10,
     "equivalent": 8,
-    "outside the specification": 4
+    "outside the specification": 1
    },
    "score": {
     "baseline": 0.6463,
     "spec": 0.7073,
-    "llm": 0.7317,
-    "both": 0.7317
+    "llm": 0.7073,
+    "tracks": 0.7195,
+    "both": 0.7683
    },
-   "adjusted_both": 0.8108,
+   "adjusted_both": 0.8514,
    "tests": {
     "spec": 120,
-    "llm": 7
+    "llm": 5,
+    "review": 3
    },
    "branches": {
     "baseline": [
@@ -210,8 +247,12 @@
      16,
      18
     ],
-    "both": [
+    "tracks": [
      16,
+     18
+    ],
+    "both": [
+     18,
      18
     ]
    }
@@ -223,10 +264,13 @@
    "killed_survivors": {
     "spec": 4,
     "llm": 4,
+    "review": 0,
+    "tracks": 4,
     "both": 4,
     "spec_only": 0,
     "llm_only": 0,
-    "shared": 4
+    "shared": 4,
+    "review_only": 0
    },
    "remaining": {
     "equivalent": 2
@@ -235,12 +279,14 @@
     "baseline": 0.8537,
     "spec": 0.9512,
     "llm": 0.9512,
+    "tracks": 0.9512,
     "both": 0.9512
    },
    "adjusted_both": 1.0,
    "tests": {
     "spec": 148,
-    "llm": 4
+    "llm": 4,
+    "review": 0
    },
    "branches": {
     "baseline": [
@@ -253,6 +299,10 @@
     ],
     "llm": [
      14,
+     16
+    ],
+    "tracks": [
+     16,
      16
     ],
     "both": [
@@ -268,22 +318,27 @@
    "killed_survivors": {
     "spec": 1,
     "llm": 1,
+    "review": 0,
+    "tracks": 1,
     "both": 1,
     "spec_only": 0,
     "llm_only": 0,
-    "shared": 1
+    "shared": 1,
+    "review_only": 0
    },
    "remaining": {},
    "score": {
     "baseline": 0.9877,
     "spec": 1.0,
     "llm": 1.0,
+    "tracks": 1.0,
     "both": 1.0
    },
    "adjusted_both": 1.0,
    "tests": {
     "spec": 121,
-    "llm": 1
+    "llm": 1,
+    "review": 0
    },
    "branches": {
     "baseline": [
@@ -295,6 +350,10 @@
      2
     ],
     "llm": [
+     2,
+     2
+    ],
+    "tracks": [
      2,
      2
     ],
@@ -311,39 +370,130 @@
   "survivors": 119,
   "killed_survivors": {
    "spec": 51,
-   "llm": 65,
-   "both": 69,
-   "spec_only": 4,
-   "llm_only": 18,
-   "shared": 47
+   "llm": 61,
+   "review": 9,
+   "tracks": 67,
+   "both": 75,
+   "spec_only": 6,
+   "llm_only": 16,
+   "shared": 45,
+   "review_only": 8
   },
   "remaining": {
-   "equivalent": 33,
-   "outside the specification": 7,
-   "marker-only": 10
+   "equivalent": 29,
+   "equivalent on current CPython": 4,
+   "marker-only": 10,
+   "outside the specification": 1
   },
   "score": {
    "baseline": 0.7187,
    "spec": 0.8392,
-   "llm": 0.8723,
-   "both": 0.8818
+   "llm": 0.8629,
+   "tracks": 0.8771,
+   "both": 0.896
   },
-  "adjusted_both": 0.9564,
-  "non_equivalent_survivors": 86,
-  "share_of_non_equivalent_killed": 0.8023
+  "adjusted_both": 0.9619,
+  "non_equivalent_survivors": 90,
+  "share_of_non_equivalent_killed": 0.8333,
+  "adjusted_both_here": 0.9718,
+  "non_equivalent_survivors_here": 86,
+  "share_of_non_equivalent_killed_here": 0.8721
  },
  "tracks": {
   "spec": {
-   "tests": 798,
-   "tests_that_kill": 86,
+   "tests": 792,
+   "tests_that_kill": 80,
    "survivors_killed": 51,
    "killed_per_test": 0.064
   },
   "llm": {
-   "tests": 57,
-   "tests_that_kill": 57,
-   "survivors_killed": 65,
-   "killed_per_test": 1.14
+   "tests": 53,
+   "tests_that_kill": 53,
+   "survivors_killed": 61,
+   "killed_per_test": 1.151
+  },
+  "review": {
+   "tests": 7,
+   "tests_that_kill": 7,
+   "survivors_killed": 9,
+   "killed_per_test": 1.286
   }
- }
+ },
+ "killed": [
+  "card:33.0",
+  "domain:101.0",
+  "domain:110.0",
+  "domain:116.1",
+  "domain:116.4",
+  "domain:36.0",
+  "domain:39.0",
+  "domain:54.1",
+  "domain:60.2",
+  "domain:60.3",
+  "domain:95.0",
+  "email:19.0",
+  "email:20.0",
+  "email:63.0",
+  "email:63.2",
+  "email:63.3",
+  "email:67.0",
+  "email:68.0",
+  "email:68.1",
+  "email:68.2",
+  "email:70.0",
+  "email:70.1",
+  "email:70.2",
+  "email:72.0",
+  "email:78.0",
+  "email:80.0",
+  "hostname:124.0",
+  "hostname:124.1",
+  "hostname:131.0",
+  "hostname:131.1",
+  "hostname:132.1",
+  "hostname:138.1",
+  "hostname:139.1",
+  "hostname:30.1",
+  "hostname:40.0",
+  "hostname:40.1",
+  "hostname:62.0",
+  "ip_address:131.0",
+  "ip_address:33.0",
+  "ip_address:86.0",
+  "ip_address:98.3",
+  "url:102.1",
+  "url:102.3",
+  "url:102.4",
+  "url:124.0",
+  "url:124.1",
+  "url:124.2",
+  "url:125.1",
+  "url:125.2",
+  "url:150.0",
+  "url:150.1",
+  "url:158.0",
+  "url:158.1",
+  "url:172.0",
+  "url:177.0",
+  "url:20.1",
+  "url:51.0",
+  "url:52.0",
+  "url:55.0",
+  "url:56.0",
+  "url:57.0",
+  "url:58.0",
+  "url:59.0",
+  "url:60.0",
+  "url:61.0",
+  "url:65.0",
+  "url:71.5",
+  "url:76.0",
+  "url:77.0",
+  "url:78.0",
+  "url:78.1",
+  "url:78.2",
+  "url:82.0",
+  "url:82.1",
+  "url:87.0"
+ ]
 }

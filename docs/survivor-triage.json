@@ -1,9 +1,10 @@
 {
- "_comment": "Every baseline survivor of the target modules that our tests do not kill, with the reason. Categories are assigned from the reviewed LLM claims (llm/review.json); first pass by Claude Code, team sign-off pending (issue #19).",
+ "_comment": "Every baseline survivor of the target modules that none of our tests kills, with the reason. Categories were assigned from the reviewed LLM claims (llm/review.json), first pass by Claude Code. Every entry was checked again in the second, independent review (docs/review/mutation-review.md): probes, fuzzing and exhaustive comparison for the equivalent ones. That review moved eight mutants: six left this file because a conforming test now kills them (tests/review/), and four equivalent verdicts were limited to current CPython releases. No human sign-off is recorded.",
  "categories": {
-  "equivalent": "No input changes any verdict on a supported Python version (dead code, memoisation only, a split that cannot yield more parts, a character already allowed).",
-  "marker-only": "Not equivalent, but the only inputs that tell the mutant apart contain mutmut's own XX marker (e.g. the made-up TLD 'xxcomxx').",
-  "outside the specification": "The versions differ only in undocumented behaviour (a hidden cache switch, the wording of an error text), on inputs where the original already contradicts its specification, or where the standards leave the verdict open."
+  "equivalent": "No input changes any verdict on a Python version the library supports (dead code, memoisation only, a split that cannot yield more parts, a character already allowed).",
+  "equivalent on current CPython": "No input changes a verdict on CPython 3.11.12+, 3.12.9+ and 3.13.2+ (3.13.9 was used here), where urlsplit() itself rejects a malformed bracketed host. On earlier 3.11 to 3.13 releases, which the library's requires-python >= 3.11 admits, an input such as http://[::1]]/ tells the mutant apart.",
+  "marker-only": "Not equivalent, but the only inputs that tell the mutant apart are names made up from mutmut's own XX marker (the top-level domain 'xxcomxx'); no real or plausible input does.",
+  "outside the specification": "The versions differ only in undocumented behaviour (the wording of an error text)."
  },
  "mutants": {
   "email:61.1": {
@@ -15,11 +16,6 @@
    "category": "equivalent",
    "reason": "removing @lru_cache from _username_regex only drops memoization of a compiled regex; every call still returns an equivalent pattern, so validation results are identical for all inputs.",
    "llm_answer": "url:14.0#a1"
-  },
-  "url:20.1": {
-   "category": "outside the specification",
-   "reason": "the only test found was rejected in review (R1): asserts that a raw non-ASCII user name is valid; RFC 3986 3.2.1 requires percent-encoding in userinfo",
-   "llm_answer": "url:20.1#a1"
   },
   "url:27.0": {
    "category": "equivalent",
@@ -62,14 +58,16 @@
    "llm_answer": "url:86.4#a1"
   },
   "url:109.0": {
-   "category": "equivalent",
+   "category": "equivalent on current CPython",
    "reason": "the mutant only differs when the bracketed host begins with \"[\" followed by \"X\" (or a second \"[\"), but urlsplit already rejects any bracketed host that is not a valid IP literal with ValueError, so such inputs return a ValidationError in both versions before line 109 is reached.",
-   "llm_answer": "url:109.0#a2"
+   "llm_answer": "url:109.0#a2",
+   "review_note": "second review: equivalent only where urlsplit() rejects the malformed bracket host (CPython 3.11.12+, 3.12.9+, 3.13.2+). On Python 3.10.0, whose urlsplit() treats brackets like 3.11.0 to 3.11.3, url('http://[X::1]/') or url('http://[::1]]/') is rejected by the original and accepted by the mutant."
   },
   "url:109.3": {
-   "category": "equivalent",
+   "category": "equivalent on current CPython",
    "reason": "replacing a second \"]\" only matters if the netloc has two \"]\" and no \"]:\", but urlsplit rejects with ValueError any bracketed host followed by anything other than nothing or \":port\", so such input is rejected identically in both versions before line 109 runs.",
-   "llm_answer": "url:109.3#a2"
+   "llm_answer": "url:109.3#a2",
+   "review_note": "second review: equivalent only where urlsplit() rejects the malformed bracket host (CPython 3.11.12+, 3.12.9+, 3.13.2+). On Python 3.10.0, whose urlsplit() treats brackets like 3.11.0 to 3.11.3, url('http://[X::1]/') or url('http://[::1]]/') is rejected by the original and accepted by the mutant."
   },
   "url:120.1": {
    "category": "equivalent",
@@ -77,14 +75,16 @@
    "llm_answer": "url:120.1#a1"
   },
   "url:125.0": {
-   "category": "equivalent",
+   "category": "equivalent on current CPython",
    "reason": "the mutant only differs when the host after \"@\" starts with \"[X\" (or \"[[\"), but urlsplit validates the bracketed host after the last \"@\" as an IP literal and raises ValueError for such input, so both versions return a ValidationError before line 125 is reached.",
-   "llm_answer": "url:125.0#a2"
+   "llm_answer": "url:125.0#a2",
+   "review_note": "second review: equivalent only where urlsplit() rejects the malformed bracket host (CPython 3.11.12+, 3.12.9+, 3.13.2+). On Python 3.10.0, whose urlsplit() treats brackets like 3.11.0 to 3.11.3, url('http://[X::1]/') or url('http://[::1]]/') is rejected by the original and accepted by the mutant."
   },
   "url:125.3": {
-   "category": "equivalent",
+   "category": "equivalent on current CPython",
    "reason": "a second \"]\" in the host after \"@\" without a following \":port\" is rejected by urlsplit with ValueError (only nothing or \":port\" may follow the closing bracket), and with \"]:\" present the else branch is not taken, so the two versions never receive different hosts.",
-   "llm_answer": "url:125.3#a2"
+   "llm_answer": "url:125.3#a2",
+   "review_note": "second review: equivalent only where urlsplit() rejects the malformed bracket host (CPython 3.11.12+, 3.12.9+, 3.13.2+). On Python 3.10.0, whose urlsplit() treats brackets like 3.11.0 to 3.11.3, url('http://[X::1]/') or url('http://[::1]]/') is rejected by the original and accepted by the mutant."
   },
   "url:142.0": {
    "category": "equivalent",
@@ -94,22 +94,26 @@
   "url:153.0": {
    "category": "equivalent",
    "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` lacks `separator`); on supported Pythons it is unreachable, and its body `optional_segments &= True` is a no-op anyway.",
-   "llm_answer": "url:153.0#a1"
+   "llm_answer": "url:153.0#a1",
+   "review_note": "second review: the branch cannot run when `strict_query` is a bool, as documented; only an argument whose truth test raises TypeError would reach it. The model's reason (Python older than 3.9.2) is true but not the whole condition."
   },
   "url:154.0": {
    "category": "equivalent",
    "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions.",
-   "llm_answer": "url:154.0#a1"
+   "llm_answer": "url:154.0#a1",
+   "review_note": "second review: the branch cannot run when `strict_query` is a bool, as documented; only an argument whose truth test raises TypeError would reach it. The model's reason (Python older than 3.9.2) is true but not the whole condition."
   },
   "url:154.1": {
    "category": "equivalent",
    "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions.",
-   "llm_answer": "url:154.1#a1"
+   "llm_answer": "url:154.1#a1",
+   "review_note": "second review: the branch cannot run when `strict_query` is a bool, as documented; only an argument whose truth test raises TypeError would reach it. The model's reason (Python older than 3.9.2) is true but not the whole condition."
   },
   "url:154.2": {
    "category": "equivalent",
    "reason": "the mutated line is in the `except TypeError` fallback that only runs on Python < 3.9.2 (where `parse_qs` has no `separator` argument); on supported Python versions it is never executed, so no input can distinguish the two versions.",
-   "llm_answer": "url:154.2#a1"
+   "llm_answer": "url:154.2#a1",
+   "review_note": "second review: the branch cannot run when `strict_query` is a bool, as documented; only an argument whose truth test raises TypeError would reach it. The model's reason (Python older than 3.9.2) is true but not the whole condition."
   },
   "hostname:15.0": {
    "category": "equivalent",
@@ -120,16 +124,6 @@
    "category": "equivalent",
    "reason": "removing `@lru_cache` from `_simple_hostname_regex` only drops memoization; each call still returns an equivalent compiled pattern (and `re` caches compiled patterns itself), so every input gets the same verdict.",
    "llm_answer": "hostname:24.0#a1"
-  },
-  "hostname:40.0": {
-   "category": "outside the specification",
-   "reason": "the mutant additionally strips leading uppercase \"X\" characters after the \"]:\" split; an IPv6 literal never contains \"X\", so the versions differ only on bracketed non-IPv6 inputs like \"[X]:80\" or \"X-host]:80\", which are not valid hostnames under RFC 3986/1123 and whose acceptance by the original is an implementation accident.",
-   "llm_answer": "hostname:40.0#a1"
-  },
-  "hostname:40.1": {
-   "category": "outside the specification",
-   "reason": "the mutant additionally strips trailing uppercase \"X\" characters from the host segment; an IPv6 literal never contains \"X\", so the versions differ only on bracketed non-IPv6 inputs like \"[X]:80\", which are not valid hostnames under RFC 3986/1123 and whose acceptance by the original is an implementation accident.",
-   "llm_answer": "hostname:40.1#a1"
   },
   "hostname:44.1": {
    "category": "equivalent",
@@ -205,21 +199,6 @@
    "category": "equivalent",
    "reason": "the changed comparison only disables the optional in-memory cache; the uncached path reads the same TLD file and returns the same membership result, so no input changes the verdict.",
    "llm_answer": "domain:35.2#a1"
-  },
-  "domain:36.0": {
-   "category": "outside the specification",
-   "reason": "the mutated line only runs when the undocumented PYVLD_CACHE_TLD environment variable is \"True\", which a test can only arrange by altering the process environment (monkeypatching); with the default environment both versions behave identically.",
-   "llm_answer": "domain:36.0#a1"
-  },
-  "domain:39.0": {
-   "category": "outside the specification",
-   "reason": "the mutated line is reached only after the TLD set has been cached, which happens only when the undocumented PYVLD_CACHE_TLD environment variable is \"True\"; arranging that requires altering the process environment (monkeypatching), and with the default environment both versions behave identically.",
-   "llm_answer": "domain:39.0#a1"
-  },
-  "domain:101.0": {
-   "category": "outside the specification",
-   "reason": "the only test found was rejected in review (R4): asserts that the TLD '1X' is valid; RFC 1123 2.1 says a TLD 'will be alphabetic', RFC 3696 2 only says 'not all-numeric'",
-   "llm_answer": "domain:101.0#a1"
   },
   "domain:101.2": {
    "category": "equivalent",
