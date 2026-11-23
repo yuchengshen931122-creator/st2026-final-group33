@@ -415,8 +415,10 @@ only), `rsplit(x, 2)` where the text contains `x` exactly once, a character adde
 regular-expression class that already contains it, a fallback branch that cannot run
 when its argument is a `bool`, as documented. The second review did not take these
 verdicts on trust. It compared the original and the mutant on generated inputs (1,100 to
-6,000 per public function that reaches the mutated line, and every Unicode code point
-for the regular-expression classes) and found no difference.
+6,000 per public function that reaches the mutated line) and, for the four mutants that
+add a character to a regular-expression class, on every code point in the affected
+positions (all of Unicode for the two in `url`, U+0000 to U+2FFF for the two in
+`domain`), and found no difference.
 
 Another {{t_equivalent_here}} are equivalent only on current CPython releases. They sit
 behind a check of bracketed hosts that `urlsplit` gained in 3.11.12, 3.12.9 and 3.13.2;
