@@ -1,0 +1,208 @@
+{
+ "module": "hostname",
+ "run": "opus-5-5",
+ "candidates": [
+  {
+   "mutant": "hostname:15.0",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/hostname/15.0.a1.response.md",
+   "claim": "removing `@lru_cache` from `_port_regex` only drops memoization; each call still returns an equivalent compiled pattern (and `re` caches compiled patterns itself), so every input gets the same verdict."
+  },
+  {
+   "mutant": "hostname:24.0",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/hostname/24.0.a1.response.md",
+   "claim": "removing `@lru_cache` from `_simple_hostname_regex` only drops memoization; each call still returns an equivalent compiled pattern (and `re` caches compiled patterns itself), so every input gets the same verdict."
+  },
+  {
+   "mutant": "hostname:30.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/30.1.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import hostname\n\n\ndef test_kill_hostname_30_1():\n    \"\"\"Simple hostnames are case-insensitive (RFC 4343), so uppercase letters are valid.\"\"\"\n    assert hostname(\"Ubuntu-PC\")\n    assert hostname(\"Ubuntu-PC:443\")\n",
+   "test": "test_kill_hostname_30_1",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_30_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:30.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:40.0",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "no_spec_test",
+   "answer": "runs/opus-5-5/hostname/40.0.a1.response.md",
+   "claim": "the mutant additionally strips leading uppercase \"X\" characters after the \"]:\" split; an IPv6 literal never contains \"X\", so the versions differ only on bracketed non-IPv6 inputs like \"[X]:80\" or \"X-host]:80\", which are not valid hostnames under RFC 3986/1123 and whose acceptance by the original is an implementation accident."
+  },
+  {
+   "mutant": "hostname:40.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "no_spec_test",
+   "answer": "runs/opus-5-5/hostname/40.1.a1.response.md",
+   "claim": "the mutant additionally strips trailing uppercase \"X\" characters from the host segment; an IPv6 literal never contains \"X\", so the versions differ only on bracketed non-IPv6 inputs like \"[X]:80\", which are not valid hostnames under RFC 3986/1123 and whose acceptance by the original is an implementation accident."
+  },
+  {
+   "mutant": "hostname:44.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/hostname/44.1.a1.response.md",
+   "claim": "this branch runs only when the value contains exactly one \":\", so `rsplit(\":\", 2)` produces the same two parts as `rsplit(\":\", 1)` for every input."
+  },
+  {
+   "mutant": "hostname:62.0",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/62.0.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_62_0():\n    \"\"\"A trailing dot is rejected by default; it is only allowed when rfc_1034=True.\"\"\"\n    assert isinstance(hostname(\"example.com.\"), ValidationError)\n    assert isinstance(hostname(\"this-pc.\"), ValidationError)\n",
+   "test": "test_kill_hostname_62_0",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_62_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:62.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:124.0",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/124.0.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_124_0():\n    \"\"\"With rfc_1034, a trailing dot does not make an invalid single-label hostname valid.\"\"\"\n    assert isinstance(hostname(\"this-pc-is-sh*t.\", rfc_1034=True), ValidationError)\n",
+   "test": "test_kill_hostname_124_0",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_124_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:124.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:124.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/124.1.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import hostname\n\n\ndef test_kill_hostname_124_1():\n    \"\"\"With rfc_1034, a valid single-label hostname followed by a trailing dot is valid.\"\"\"\n    assert hostname(\"pc-1.\", rfc_1034=True)\n    assert hostname(\"x.\", rfc_1034=True)\n",
+   "test": "test_kill_hostname_124_1",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_124_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:124.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:131.0",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/131.0.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_131_0():\n    \"\"\"Skipping IPv4 checks must not make an invalid host with a valid port pass.\"\"\"\n    assert isinstance(hostname(\"this-pc-is-sh*t:443\", skip_ipv4_addr=True), ValidationError)\n",
+   "test": "test_kill_hostname_131_0",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_131_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:131.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:131.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/131.1.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_131_1():\n    \"\"\"An IPv4 network in CIDR notation is not a host, even when followed by a valid port.\"\"\"\n    assert isinstance(hostname(\"192.168.0.0/24:80\"), ValidationError)\n",
+   "test": "test_kill_hostname_131_1",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_131_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:131.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:132.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/132.1.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_132_1():\n    \"\"\"An IPv6 network in CIDR notation is not a host, even when bracketed with a valid port.\"\"\"\n    assert isinstance(hostname(\"[2001:db8::/32]:80\"), ValidationError)\n",
+   "test": "test_kill_hostname_132_1",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_132_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:132.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:138.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/138.1.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_138_1():\n    \"\"\"An IPv4 network in CIDR notation is not a valid hostname.\"\"\"\n    assert isinstance(hostname(\"192.168.0.0/24\"), ValidationError)\n",
+   "test": "test_kill_hostname_138_1",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_138_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:138.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "hostname:139.1",
+   "module": "hostname",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/hostname/139.1.a1.response.md",
+   "code": "\"\"\"Test Hostname.\"\"\"\n\n# local\nfrom validators import ValidationError, hostname\n\n\ndef test_kill_hostname_139_1():\n    \"\"\"An IPv6 network in CIDR notation is not a valid hostname.\"\"\"\n    assert isinstance(hostname(\"2001:db8::/32\"), ValidationError)\n",
+   "test": "test_kill_hostname_139_1",
+   "F0": true,
+   "path": "g33cand/hostname/test_kill_hostname_139_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "hostname:139.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  }
+ ]
+}

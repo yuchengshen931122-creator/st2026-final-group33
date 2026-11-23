@@ -1,0 +1,334 @@
+{
+ "module": "email",
+ "run": "opus-5-5",
+ "candidates": [
+  {
+   "mutant": "email:19.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/19.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_19_0():\n    \"\"\"A trailing dot in the domain is rejected unless rfc_1034=True is passed.\"\"\"\n    assert isinstance(email(\"user@example.com.\"), ValidationError)\n    assert email(\"user@example.com.\", rfc_1034=True) is True\n",
+   "test": "test_kill_email_19_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_19_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:19.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:20.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/20.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_20_0():\n    \"\"\"An underscore-prefixed service-record domain is rejected unless rfc_2782=True is passed.\"\"\"\n    assert isinstance(email(\"user@_sip._tcp.example.com\"), ValidationError)\n    assert email(\"user@_sip._tcp.example.com\", rfc_2782=True) is True\n",
+   "test": "test_kill_email_20_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_20_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:20.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:61.1",
+   "module": "email",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/email/61.1.a1.response.md",
+   "claim": "the preceding check guarantees the value contains exactly one \"@\", so rsplit(\"@\", 1) and rsplit(\"@\", 2) always produce the same two parts."
+  },
+  {
+   "mutant": "email:63.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/63.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_63_0():\n    \"\"\"A local part of exactly 64 octets is valid (RFC 5321 section 4.5.3.1.1 limit).\"\"\"\n    assert email(\"a\" * 64 + \"@example.com\") is True\n",
+   "test": "test_kill_email_63_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_63_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:63.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:63.2",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/63.2.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_63_2():\n    \"\"\"A domain of exactly 253 characters is within the RFC 1034 limit and is valid.\"\"\"\n    domain_part = \".\".join([\"a\" * 63, \"b\" * 63, \"c\" * 63, \"d\" * 57, \"com\"])\n    assert len(domain_part) == 253\n    assert email(f\"user@{domain_part}\") is True\n",
+   "test": "test_kill_email_63_2",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_63_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:63.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:63.3",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/63.3.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_63_3():\n    \"\"\"A domain longer than 253 characters exceeds the RFC 1034 limit and is invalid.\"\"\"\n    domain_part = \".\".join([\"a\" * 63, \"b\" * 63, \"c\" * 63, \"d\" * 58, \"com\"])\n    assert len(domain_part) == 254\n    assert isinstance(email(f\"user@{domain_part}\"), ValidationError)\n",
+   "test": "test_kill_email_63_3",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_63_3.py",
+   "F1": true,
+   "F2": true,
+   "kills": [],
+   "kills_target": false,
+   "new_branches": 0,
+   "F3": false,
+   "reason": "kills no surviving mutant and covers no new branch",
+   "feedback": "The test passes on the original code AND on the mutated code, so it does not detect the mutant email:63.3."
+  },
+  {
+   "mutant": "email:63.3",
+   "module": "email",
+   "attempt": 2,
+   "kind": "no_spec_test",
+   "answer": "runs/opus-5-5/email/63.3.a2.response.md",
+   "claim": "a 254-character domain without a trailing dot is already rejected by the hostname check in both versions, so the only distinguishing input is a 253-character name plus the RFC 1034 trailing root dot (254 chars with rfc_1034=True), which RFC 1034/1035 permit (255-octet wire limit), so asserting its rejection would contradict the standard."
+  },
+  {
+   "mutant": "email:67.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/67.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_67_0():\n    \"\"\"With ipv4_address=True, a bracketed IPv4 address literal domain (RFC 5321) is valid.\"\"\"\n    assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n",
+   "test": "test_kill_email_67_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_67_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:68.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/68.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_68_0():\n    \"\"\"With ipv4_address=True, a bracketed IPv4 address literal domain (RFC 5321) is valid.\"\"\"\n    assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n",
+   "test": "test_kill_email_68_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_68_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:68.1",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/68.1.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_68_1():\n    \"\"\"An IPv4 address literal in brackets is a valid domain when ipv4_address is set (RFC 5321).\"\"\"\n    assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n",
+   "test": "test_kill_email_68_1",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_68_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:68.2",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/68.2.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_68_2():\n    \"\"\"An IP address literal must be enclosed in both brackets (RFC 5321 address-literal).\"\"\"\n    assert isinstance(email(\"user@[192.168.0.1\", ipv4_address=True), ValidationError)\n    assert isinstance(email(\"user@192.168.0.1]\", ipv4_address=True), ValidationError)\n",
+   "test": "test_kill_email_68_2",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_68_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:68.2",
+    "email:72.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:70.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/70.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_70_0():\n    \"\"\"The bracketed address literal must be exactly an IPv4 address, with no extra characters (RFC 5321).\"\"\"\n    assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n    assert isinstance(email(\"user@[X192.168.0.1]\", ipv4_address=True), ValidationError)\n",
+   "test": "test_kill_email_70_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_70_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.0",
+    "email:70.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:70.1",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/70.1.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_70_1():\n    \"\"\"The bracketed address literal must be exactly an IPv4 address, with no extra characters (RFC 5321).\"\"\"\n    assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n    assert isinstance(email(\"user@[192.168.0.1X]\", ipv4_address=True), ValidationError)\n",
+   "test": "test_kill_email_70_1",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_70_1.py",
+   "F1": false,
+   "reason": "fails on the original code",
+   "feedback": "The test FAILS on the original (correct) code:\n\n```\ndef test_kill_email_70_1():\n        \"\"\"The bracketed address literal must be exactly an IPv4 address, with no extra characters (RFC 5321).\"\"\"\n        assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n>       assert isinstance(email(\"user@[192.168.0.1X]\", ipv4_address=True), ValidationError)\nE       AssertionError: assert False\nE        +  where False = isinstance(True, ValidationError)\nE        +    where True = email('user@[192.168.0.1X]', ipv4_address=True)\n\ng33cand\\email\\test_kill_email_70_1.py:10: AssertionError\n```"
+  },
+  {
+   "mutant": "email:70.1",
+   "module": "email",
+   "attempt": 2,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/70.1.a2.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_70_1():\n    \"\"\"A bracketed IPv6 address literal containing a non-hex character is not a valid IPv6 address (RFC 5321/4291).\"\"\"\n    assert email(\"user@[2001:db8::1]\", ipv6_address=True) is True\n    assert isinstance(email(\"user@[2001:db8::X]\", ipv6_address=True), ValidationError)\n",
+   "test": "test_kill_email_70_1",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_70_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.1",
+    "email:70.2",
+    "email:78.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:70.2",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/70.2.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_70_2():\n    \"\"\"A bracketed IPv4 address literal is a valid domain when ipv4_address is set (RFC 5321).\"\"\"\n    assert email(\"user@[192.168.0.1]\", ipv4_address=True) is True\n",
+   "test": "test_kill_email_70_2",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_70_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:72.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/72.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_72_0():\n    \"\"\"An IP address domain must be written as a bracketed address literal (RFC 5321).\"\"\"\n    assert isinstance(email(\"user@192.168.0.1\", ipv4_address=True), ValidationError)\n",
+   "test": "test_kill_email_72_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_72_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:72.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:78.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/78.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import email\n\n\ndef test_kill_email_78_0():\n    \"\"\"A bracketed IPv6 address literal is a valid domain when ipv6_address is set (RFC 5321, RFC 4291).\"\"\"\n    assert email(\"user@[2001:db8::1]\", ipv6_address=True) is True\n",
+   "test": "test_kill_email_78_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_78_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:67.0",
+    "email:68.0",
+    "email:68.1",
+    "email:70.2",
+    "email:78.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "email:80.0",
+   "module": "email",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/email/80.0.a1.response.md",
+   "code": "\"\"\"Test eMail.\"\"\"\n\n# local\nfrom validators import ValidationError, email\n\n\ndef test_kill_email_80_0():\n    \"\"\"The domain of an email address cannot carry a port number (RFC 5321/5322).\"\"\"\n    assert email(\"user@example.com\") is True\n    assert isinstance(email(\"user@example.com:25\"), ValidationError)\n",
+   "test": "test_kill_email_80_0",
+   "F0": true,
+   "path": "g33cand/email/test_kill_email_80_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "email:80.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "module": "domain",
+ "run": "opus-5-5",
+ "candidates": [
+  {
+   "mutant": "domain:20.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.0.a1.response.md",
+   "claim": "\"COM\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains COM, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.1",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.1.a1.response.md",
+   "claim": "\"ORG\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains ORG, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.2",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.2.a1.response.md",
+   "claim": "\"RU\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains RU, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.3",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.3.a1.response.md",
+   "claim": "\"DE\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains DE, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.4",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.4.a1.response.md",
+   "claim": "\"NET\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains NET, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.5",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.5.a1.response.md",
+   "claim": "\"BR\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains BR, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.6",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.6.a1.response.md",
+   "claim": "\"UK\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains UK, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.7",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.7.a1.response.md",
+   "claim": "\"JP\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains JP, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.8",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.8.a1.response.md",
+   "claim": "\"FR\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains FR, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:20.9",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/20.9.a1.response.md",
+   "claim": "\"IT\" is only a fast-path entry in the popular cache; on a miss, check() falls back to the full IANA list (_tld.txt), which also contains IT, so every input gets the same verdict."
+  },
+  {
+   "mutant": "domain:26.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/26.0.a1.response.md",
+   "claim": "the only extra entry the mutant adds is the TLD file's header comment line (mixed case, with \"#\", spaces and commas); lookups use an upper-cased encoded label, and any label with such characters is rejected by the regex anyway, so no input changes the verdict."
+  },
+  {
+   "mutant": "domain:35.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/35.0.a1.response.md",
+   "claim": "the environment variable only chooses between caching the TLD list in a set or scanning the same file each call; both paths return the same membership result, so validation verdicts are identical."
+  },
+  {
+   "mutant": "domain:35.1",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/35.1.a1.response.md",
+   "claim": "inverting the condition only swaps whether the TLD list is cached in a set or re-read from the same file; both give the same membership answer, so every domain() verdict is unchanged."
+  },
+  {
+   "mutant": "domain:35.2",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/35.2.a1.response.md",
+   "claim": "the changed comparison only disables the optional in-memory cache; the uncached path reads the same TLD file and returns the same membership result, so no input changes the verdict."
+  },
+  {
+   "mutant": "domain:36.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "no_spec_test",
+   "answer": "runs/opus-5-5/domain/36.0.a1.response.md",
+   "claim": "the mutated line only runs when the undocumented PYVLD_CACHE_TLD environment variable is \"True\", which a test can only arrange by altering the process environment (monkeypatching); with the default environment both versions behave identically."
+  },
+  {
+   "mutant": "domain:39.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "no_spec_test",
+   "answer": "runs/opus-5-5/domain/39.0.a1.response.md",
+   "claim": "the mutated line is reached only after the TLD set has been cached, which happens only when the undocumented PYVLD_CACHE_TLD environment variable is \"True\"; arranging that requires altering the process environment (monkeypatching), and with the default environment both versions behave identically."
+  },
+  {
+   "mutant": "domain:54.1",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/54.1.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import domain\n\n\ndef test_kill_domain_54_1():\n    \"\"\"An uppercase IDN containing the letter X is valid, since domain names are case-insensitive.\"\"\"\n    assert domain(\"EXÄMPLE.COM\")\n",
+   "test": "test_kill_domain_54_1",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_54_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:54.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:60.2",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/60.2.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import ValidationError, domain\n\n\ndef test_kill_domain_60_2():\n    \"\"\"A trailing dot is rejected unless rfc_1034 is explicitly enabled.\"\"\"\n    assert isinstance(domain(\"example.com.\"), ValidationError)\n",
+   "test": "test_kill_domain_60_2",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_60_2.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:60.2"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:60.3",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/60.3.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import ValidationError, domain\n\n\ndef test_kill_domain_60_3():\n    \"\"\"Underscores are rejected unless rfc_2782 (service record) is explicitly enabled.\"\"\"\n    assert isinstance(domain(\"_example.com\"), ValidationError)\n",
+   "test": "test_kill_domain_60_3",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_60_3.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:60.3"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:95.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/95.0.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import ValidationError, domain\n\n\ndef test_kill_domain_95_0():\n    \"\"\"An empty string is not a valid domain name.\"\"\"\n    assert isinstance(domain(\"\"), ValidationError)\n",
+   "test": "test_kill_domain_95_0",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_95_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:95.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:101.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/101.0.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import domain\n\n\ndef test_kill_domain_101_0():\n    \"\"\"A TLD that mixes digits with a trailing uppercase letter is not all-numeric and is valid.\"\"\"\n    assert domain(\"example.1X\")\n",
+   "test": "test_kill_domain_101_0",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_101_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:101.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:101.2",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/101.2.a1.response.md",
+   "claim": "rsplit(\".\", 2)[-1] and rsplit(\".\", 1)[-1] always return the same last segment (the text after the final dot), so the all-numeric TLD check is unchanged for every input."
+  },
+  {
+   "mutant": "domain:106.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/106.0.a1.response.md",
+   "claim": "the extra \"X\" characters only land inside regex character classes that already contain a-z under re.IGNORECASE (and \"-X\" after the 0-9 range is a literal hyphen, not a range), so every class matches exactly the same set of characters."
+  },
+  {
+   "mutant": "domain:106.1",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/106.1.a1.response.md",
+   "claim": "\"XXXX\" is only inserted into regex character classes that already contain a-z under re.IGNORECASE (and the \"-X\" after 0-9 is a literal hyphen followed by X, not a range), so the label pattern matches exactly the same strings when rfc_2782 is False."
+  },
+  {
+   "mutant": "domain:110.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/110.0.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import ValidationError, domain\n\n\ndef test_kill_domain_110_0():\n    \"\"\"A domain name longer than 253 characters is invalid (RFC 1035), whatever its last letter.\"\"\"\n    value = \".\".join([\"a\" * 63] * 3) + \".\" + \"a\" * 57 + \".abcX\"\n    assert len(value) == 254\n    assert isinstance(domain(value), ValidationError)\n",
+   "test": "test_kill_domain_110_0",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_110_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:110.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:116.1",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/116.1.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import ValidationError, domain\n\n\ndef test_kill_domain_116_1():\n    \"\"\"With consider_tld, the whole last label must be an IANA TLD, so \"comX\" is rejected.\"\"\"\n    assert isinstance(domain(\"example.comX\", consider_tld=True), ValidationError)\n",
+   "test": "test_kill_domain_116_1",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_116_1.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:116.1"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:116.3",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "equivalent",
+   "answer": "runs/opus-5-5/domain/116.3.a1.response.md",
+   "claim": "rsplit(\".\", 2)[-1] and rsplit(\".\", 1)[-1] both return the text after the last dot, so the TLD passed to the IANA lookup is identical for every input."
+  },
+  {
+   "mutant": "domain:116.4",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/domain/116.4.a1.response.md",
+   "code": "\"\"\"Test Domain.\"\"\"\n\n# local\nfrom validators import ValidationError, domain\n\n\ndef test_kill_domain_116_4():\n    \"\"\"A single-label name is not a valid domain, also when consider_tld is set.\"\"\"\n    assert isinstance(domain(\"com\", consider_tld=True), ValidationError)\n",
+   "test": "test_kill_domain_116_4",
+   "F0": true,
+   "path": "g33cand/domain/test_kill_domain_116_4.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "domain:116.4"
+   ],
+   "kills_target": true,
+   "F3": true
+  },
+  {
+   "mutant": "domain:135.0",
+   "module": "domain",
+   "attempt": 1,
+   "kind": "no_spec_test",
+   "answer": "runs/opus-5-5/domain/135.0.a1.response.md",
+   "claim": "the mutant only changes the wording of the internal UnicodeError message; the docstring documents only that a UnicodeError occurs (and the validator turns it into a ValidationError), not its exact text, so no documented behaviour distinguishes the two versions."
+  }
+ ]
+}

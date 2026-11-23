@@ -1,0 +1,24 @@
+{
+ "module": "card",
+ "run": "opus-5-5",
+ "candidates": [
+  {
+   "mutant": "card:33.0",
+   "module": "card",
+   "attempt": 1,
+   "kind": "test",
+   "answer": "runs/opus-5-5/card/33.0.a1.response.md",
+   "code": "\"\"\"Test Card.\"\"\"\n\n# local\nfrom validators import ValidationError, card_number\n\n\ndef test_kill_card_33_0():\n    \"\"\"An empty string is not a valid card number.\"\"\"\n    assert isinstance(card_number(\"\"), ValidationError)\n",
+   "test": "test_kill_card_33_0",
+   "F0": true,
+   "path": "g33cand/card/test_kill_card_33_0.py",
+   "F1": true,
+   "F2": true,
+   "kills": [
+    "card:33.0"
+   ],
+   "kills_target": true,
+   "F3": true
+  }
+ ]
+}
