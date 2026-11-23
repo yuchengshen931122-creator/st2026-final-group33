@@ -1,0 +1,449 @@
+{
+ "module": "email",
+ "total": 47,
+ "killed": 31,
+ "survived": 16,
+ "timeouts": 0,
+ "score": 0.6596,
+ "mutants": [
+  {
+   "id": "email:11.0",
+   "line": 11,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.96
+  },
+  {
+   "id": "email:14.0",
+   "line": 14,
+   "old": "/,",
+   "new": "*,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.78
+  },
+  {
+   "id": "email:16.0",
+   "line": 16,
+   "old": "ipv6_address: bool = False,",
+   "new": "ipv6_address: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.4
+  },
+  {
+   "id": "email:17.0",
+   "line": 17,
+   "old": "ipv4_address: bool = False,",
+   "new": "ipv4_address: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.99
+  },
+  {
+   "id": "email:18.0",
+   "line": 18,
+   "old": "simple_host: bool = False,",
+   "new": "simple_host: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.77
+  },
+  {
+   "id": "email:19.0",
+   "line": 19,
+   "old": "rfc_1034: bool = False,",
+   "new": "rfc_1034: bool = True,",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.3,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -16,7 +16,7 @@\n     ipv6_address: bool = False,\n     ipv4_address: bool = False,\n     simple_host: bool = False,\n-    rfc_1034: bool = False,\n+    rfc_1034: bool = True,\n     rfc_2782: bool = False,\n ):\n     \"\"\"Validate an email address.\n"
+  },
+  {
+   "id": "email:20.0",
+   "line": 20,
+   "old": "rfc_2782: bool = False,",
+   "new": "rfc_2782: bool = True,",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.47,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -17,7 +17,7 @@\n     ipv4_address: bool = False,\n     simple_host: bool = False,\n     rfc_1034: bool = False,\n-    rfc_2782: bool = False,\n+    rfc_2782: bool = True,\n ):\n     \"\"\"Validate an email address.\n \n"
+  },
+  {
+   "id": "email:58.0",
+   "line": 58,
+   "old": "if not value or value.count(\"@\") != 1:",
+   "new": "if  value or value.count(\"@\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.7
+  },
+  {
+   "id": "email:58.1",
+   "line": 58,
+   "old": "if not value or value.count(\"@\") != 1:",
+   "new": "if not value or value.count(\"XX@XX\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "email:58.2",
+   "line": 58,
+   "old": "if not value or value.count(\"@\") != 1:",
+   "new": "if not value or value.count(\"@\") == 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.25
+  },
+  {
+   "id": "email:58.3",
+   "line": 58,
+   "old": "if not value or value.count(\"@\") != 1:",
+   "new": "if not value or value.count(\"@\") != 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.98
+  },
+  {
+   "id": "email:58.4",
+   "line": 58,
+   "old": "if not value or value.count(\"@\") != 1:",
+   "new": "if not value and value.count(\"@\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.03
+  },
+  {
+   "id": "email:59.0",
+   "line": 59,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.75
+  },
+  {
+   "id": "email:61.0",
+   "line": 61,
+   "old": "username_part, domain_part = value.rsplit(\"@\", 1)",
+   "new": "username_part, domain_part = value.rsplit(\"XX@XX\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.89
+  },
+  {
+   "id": "email:61.1",
+   "line": 61,
+   "old": "username_part, domain_part = value.rsplit(\"@\", 1)",
+   "new": "username_part, domain_part = value.rsplit(\"@\", 2)",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.72,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -58,7 +58,7 @@\n     if not value or value.count(\"@\") != 1:\n         return False\n \n-    username_part, domain_part = value.rsplit(\"@\", 1)\n+    username_part, domain_part = value.rsplit(\"@\", 2)\n \n     if len(username_part) > 64 or len(domain_part) > 253:\n         # ref: RFC 1034 and 5231\n"
+  },
+  {
+   "id": "email:61.2",
+   "line": 61,
+   "old": "username_part, domain_part = value.rsplit(\"@\", 1)",
+   "new": "username_part, domain_part = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.01
+  },
+  {
+   "id": "email:63.0",
+   "line": 63,
+   "old": "if len(username_part) > 64 or len(domain_part) > 253:",
+   "new": "if len(username_part) >= 64 or len(domain_part) > 253:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.65,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -60,7 +60,7 @@\n \n     username_part, domain_part = value.rsplit(\"@\", 1)\n \n-    if len(username_part) > 64 or len(domain_part) > 253:\n+    if len(username_part) >= 64 or len(domain_part) > 253:\n         # ref: RFC 1034 and 5231\n         return False\n \n"
+  },
+  {
+   "id": "email:63.1",
+   "line": 63,
+   "old": "if len(username_part) > 64 or len(domain_part) > 253:",
+   "new": "if len(username_part) > 65 or len(domain_part) > 253:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.64
+  },
+  {
+   "id": "email:63.2",
+   "line": 63,
+   "old": "if len(username_part) > 64 or len(domain_part) > 253:",
+   "new": "if len(username_part) > 64 or len(domain_part) >= 253:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.22,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -60,7 +60,7 @@\n \n     username_part, domain_part = value.rsplit(\"@\", 1)\n \n-    if len(username_part) > 64 or len(domain_part) > 253:\n+    if len(username_part) > 64 or len(domain_part) >= 253:\n         # ref: RFC 1034 and 5231\n         return False\n \n"
+  },
+  {
+   "id": "email:63.3",
+   "line": 63,
+   "old": "if len(username_part) > 64 or len(domain_part) > 253:",
+   "new": "if len(username_part) > 64 or len(domain_part) > 254:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.79,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -60,7 +60,7 @@\n \n     username_part, domain_part = value.rsplit(\"@\", 1)\n \n-    if len(username_part) > 64 or len(domain_part) > 253:\n+    if len(username_part) > 64 or len(domain_part) > 254:\n         # ref: RFC 1034 and 5231\n         return False\n \n"
+  },
+  {
+   "id": "email:63.4",
+   "line": 63,
+   "old": "if len(username_part) > 64 or len(domain_part) > 253:",
+   "new": "if len(username_part) > 64 and len(domain_part) > 253:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.84
+  },
+  {
+   "id": "email:65.0",
+   "line": 65,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.35
+  },
+  {
+   "id": "email:67.0",
+   "line": 67,
+   "old": "if ipv6_address or ipv4_address:",
+   "new": "if ipv6_address and ipv4_address:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.23,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -64,7 +64,7 @@\n         # ref: RFC 1034 and 5231\n         return False\n \n-    if ipv6_address or ipv4_address:\n+    if ipv6_address and ipv4_address:\n         if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n             # ref: RFC 5321\n             domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n"
+  },
+  {
+   "id": "email:68.0",
+   "line": 68,
+   "old": "if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):",
+   "new": "if domain_part.startswith(\"XX[XX\") and domain_part.endswith(\"]\"):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.46,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -65,7 +65,7 @@\n         return False\n \n     if ipv6_address or ipv4_address:\n-        if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n+        if domain_part.startswith(\"XX[XX\") and domain_part.endswith(\"]\"):\n             # ref: RFC 5321\n             domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n         else:\n"
+  },
+  {
+   "id": "email:68.1",
+   "line": 68,
+   "old": "if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):",
+   "new": "if domain_part.startswith(\"[\") and domain_part.endswith(\"XX]XX\"):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.16,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -65,7 +65,7 @@\n         return False\n \n     if ipv6_address or ipv4_address:\n-        if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n+        if domain_part.startswith(\"[\") and domain_part.endswith(\"XX]XX\"):\n             # ref: RFC 5321\n             domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n         else:\n"
+  },
+  {
+   "id": "email:68.2",
+   "line": 68,
+   "old": "if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):",
+   "new": "if domain_part.startswith(\"[\") or domain_part.endswith(\"]\"):",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.22,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -65,7 +65,7 @@\n         return False\n \n     if ipv6_address or ipv4_address:\n-        if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n+        if domain_part.startswith(\"[\") or domain_part.endswith(\"]\"):\n             # ref: RFC 5321\n             domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n         else:\n"
+  },
+  {
+   "id": "email:70.0",
+   "line": 70,
+   "old": "domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")",
+   "new": "domain_part = domain_part.lstrip(\"XX[XX\").rstrip(\"]\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.23,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -67,7 +67,7 @@\n     if ipv6_address or ipv4_address:\n         if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n             # ref: RFC 5321\n-            domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n+            domain_part = domain_part.lstrip(\"XX[XX\").rstrip(\"]\")\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "email:70.1",
+   "line": 70,
+   "old": "domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")",
+   "new": "domain_part = domain_part.lstrip(\"[\").rstrip(\"XX]XX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.4,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -67,7 +67,7 @@\n     if ipv6_address or ipv4_address:\n         if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n             # ref: RFC 5321\n-            domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n+            domain_part = domain_part.lstrip(\"[\").rstrip(\"XX]XX\")\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "email:70.2",
+   "line": 70,
+   "old": "domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")",
+   "new": "domain_part = None",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.04,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -67,7 +67,7 @@\n     if ipv6_address or ipv4_address:\n         if domain_part.startswith(\"[\") and domain_part.endswith(\"]\"):\n             # ref: RFC 5321\n-            domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n+            domain_part = None\n         else:\n             return False\n \n"
+  },
+  {
+   "id": "email:72.0",
+   "line": 72,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.22,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -69,7 +69,7 @@\n             # ref: RFC 5321\n             domain_part = domain_part.lstrip(\"[\").rstrip(\"]\")\n         else:\n-            return False\n+            return True\n \n     return (\n         bool(\n"
+  },
+  {
+   "id": "email:78.0",
+   "line": 78,
+   "old": "skip_ipv6_addr=not ipv6_address,",
+   "new": "skip_ipv6_addr= ipv6_address,",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.21,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -75,7 +75,7 @@\n         bool(\n             hostname(\n                 domain_part,\n-                skip_ipv6_addr=not ipv6_address,\n+                skip_ipv6_addr= ipv6_address,\n                 skip_ipv4_addr=not ipv4_address,\n                 may_have_port=False,\n                 maybe_simple=simple_host,\n"
+  },
+  {
+   "id": "email:79.0",
+   "line": 79,
+   "old": "skip_ipv4_addr=not ipv4_address,",
+   "new": "skip_ipv4_addr= ipv4_address,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.16
+  },
+  {
+   "id": "email:80.0",
+   "line": 80,
+   "old": "may_have_port=False,",
+   "new": "may_have_port=True,",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.75,
+   "diff": "--- a/src/validators/email.py\n+++ b/src/validators/email.py\n@@ -77,7 +77,7 @@\n                 domain_part,\n                 skip_ipv6_addr=not ipv6_address,\n                 skip_ipv4_addr=not ipv4_address,\n-                may_have_port=False,\n+                may_have_port=True,\n                 maybe_simple=simple_host,\n                 rfc_1034=rfc_1034,\n                 rfc_2782=rfc_2782,\n"
+  },
+  {
+   "id": "email:88.0",
+   "line": 88,
+   "old": "r\"(^[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF]\"",
+   "new": "r\"XX(^[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF]XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.71
+  },
+  {
+   "id": "email:90.0",
+   "line": 90,
+   "old": "+ r\"|[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+\"",
+   "new": "- r\"|[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.64
+  },
+  {
+   "id": "email:90.1",
+   "line": 90,
+   "old": "+ r\"|[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+\"",
+   "new": "+ r\"XX|[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.55
+  },
+  {
+   "id": "email:91.0",
+   "line": 91,
+   "old": "+ r\"(\\.[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+)*$\"",
+   "new": "- r\"(\\.[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+)*$\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.78
+  },
+  {
+   "id": "email:91.1",
+   "line": 91,
+   "old": "+ r\"(\\.[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+)*$\"",
+   "new": "+ r\"XX(\\.[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF0-9a-z!#$%&'*+/=?^_`{}|~\\-]+)*$XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.9
+  },
+  {
+   "id": "email:93.0",
+   "line": 93,
+   "old": "+ r'|^\"('",
+   "new": "- r'|^\"('",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.74
+  },
+  {
+   "id": "email:93.1",
+   "line": 93,
+   "old": "+ r'|^\"('",
+   "new": "+ r'XX|^\"(XX'",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.86
+  },
+  {
+   "id": "email:94.0",
+   "line": 94,
+   "old": "+ r\"[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF\\001-\\010\\013\\014\\016-\\037\"",
+   "new": "- r\"[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF\\001-\\010\\013\\014\\016-\\037\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.26
+  },
+  {
+   "id": "email:94.1",
+   "line": 94,
+   "old": "+ r\"[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF\\001-\\010\\013\\014\\016-\\037\"",
+   "new": "+ r\"XX[\\u0100-\\u017F\\u0180-\\u024F\\u00A0-\\u00FF\\001-\\010\\013\\014\\016-\\037XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.04
+  },
+  {
+   "id": "email:95.0",
+   "line": 95,
+   "old": "+ r\"!#-\\[\\]-\\177]|\\\\[\\011.]\"",
+   "new": "- r\"!#-\\[\\]-\\177]|\\\\[\\011.]\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.83
+  },
+  {
+   "id": "email:95.1",
+   "line": 95,
+   "old": "+ r\"!#-\\[\\]-\\177]|\\\\[\\011.]\"",
+   "new": "+ r\"XX!#-\\[\\]-\\177]|\\\\[\\011.]XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.52
+  },
+  {
+   "id": "email:96.0",
+   "line": 96,
+   "old": "+ r')*\")$',",
+   "new": "- r')*\")$',",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.61
+  },
+  {
+   "id": "email:96.1",
+   "line": 96,
+   "old": "+ r')*\")$',",
+   "new": "+ r'XX)*\")$XX',",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.99
+  },
+  {
+   "id": "email:100.0",
+   "line": 100,
+   "old": "else False",
+   "new": "else True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.34
+  }
+ ]
+}

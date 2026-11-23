@@ -1,0 +1,46 @@
+{
+ "module": "_extremes",
+ "total": 4,
+ "killed": 4,
+ "survived": 0,
+ "timeouts": 0,
+ "score": 1.0,
+ "mutants": [
+  {
+   "id": "_extremes:8.0",
+   "line": 8,
+   "old": "\n@total_ordering",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.88
+  },
+  {
+   "id": "_extremes:26.0",
+   "line": 26,
+   "old": "return other is not AbsMax",
+   "new": "return other is  AbsMax",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.17
+  },
+  {
+   "id": "_extremes:29.0",
+   "line": 29,
+   "old": "\n@total_ordering",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.72
+  },
+  {
+   "id": "_extremes:47.0",
+   "line": 47,
+   "old": "return other is not AbsMin",
+   "new": "return other is  AbsMin",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.27
+  }
+ ]
+}

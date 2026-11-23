@@ -1,0 +1,44 @@
+{
+ "email": {
+  "mutmut_cli": {
+   "killed": 31,
+   "survived": 16,
+   "timeout": 0,
+   "suspicious": 0,
+   "skipped": 0
+  },
+  "our_runner": {
+   "killed": 31,
+   "survived": 16
+  },
+  "identical_verdict_for_every_mutant": true
+ },
+ "hostname": {
+  "mutmut_cli": {
+   "killed": 38,
+   "survived": 14,
+   "timeout": 0,
+   "suspicious": 0,
+   "skipped": 0
+  },
+  "our_runner": {
+   "killed": 38,
+   "survived": 14
+  },
+  "identical_verdict_for_every_mutant": true
+ },
+ "ip_address": {
+  "mutmut_cli": {
+   "killed": 35,
+   "survived": 6,
+   "timeout": 0,
+   "suspicious": 0,
+   "skipped": 0
+  },
+  "our_runner": {
+   "killed": 35,
+   "survived": 6
+  },
+  "identical_verdict_for_every_mutant": true
+ }
+}

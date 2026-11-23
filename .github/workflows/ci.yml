@@ -1,0 +1,95 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      full_baseline:
+        description: "Also re-run the full baseline mutation run (2,778 mutants, about 60 min)"
+        type: boolean
+        default: false
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Lint, tests, coverage
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Lint (same ruff rules as upstream)
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Upstream suite on the pinned commit
+        working-directory: target/validators
+        run: python -m pytest -q -p no:cacheprovider .
+      - name: Our tests (specification track and LLM track)
+        run: |
+          if ls tests/*/test_*.py >/dev/null 2>&1; then
+            python -m pytest -q -p no:cacheprovider tests
+          else
+            echo "no tests in this revision yet"
+          fi
+      - name: Every registered finding still reproduces
+        run: |
+          if [ -f docs/findings.json ]; then python -m pipeline.findings; fi
+      - name: Branch coverage for the four test sets
+        run: |
+          python -m pipeline.coverage_report
+          python -m pipeline.evaluate --coverage-table >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: coverage
+          path: results/coverage/
+
+  mutation:
+    name: Mutation re-check
+    # 119 mutants against our tests take about 15 minutes on a hosted runner, so this job
+    # runs on main and on demand, not on every pull request.
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    needs: tests
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Full baseline (manual runs only)
+        if: ${{ inputs.full_baseline }}
+        run: python -m pipeline.baseline --workers 4
+      - name: Which baseline survivors do our tests kill?
+        run: |
+          if ls tests/*/test_*.py >/dev/null 2>&1; then
+            cp results/summary.json recorded-summary.json 2>/dev/null || true
+            python -m pipeline.killmatrix --workers 4
+            python -m pipeline.evaluate --mutation-table >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "no tests in this revision yet"
+          fi
+      - name: Fail if fewer survivors are killed than the committed result
+        run: |
+          if [ -f results/summary.json ] && [ -f results/killmatrix.json ]; then
+            python -m pipeline.evaluate --check-regression
+          fi
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: killmatrix
+          path: results/killmatrix.json
+          if-no-files-found: ignore

@@ -1,0 +1,788 @@
+{
+ "module": "i18n/es",
+ "total": 86,
+ "killed": 82,
+ "survived": 4,
+ "timeouts": 0,
+ "score": 0.9535,
+ "mutants": [
+  {
+   "id": "i18n/es:12.0",
+   "line": 12,
+   "old": "if len(value) != 9:",
+   "new": "if len(value) == 9:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.85
+  },
+  {
+   "id": "i18n/es:12.1",
+   "line": 12,
+   "old": "if len(value) != 9:",
+   "new": "if len(value) != 10:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.16
+  },
+  {
+   "id": "i18n/es:13.0",
+   "line": 13,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.0
+  },
+  {
+   "id": "i18n/es:14.0",
+   "line": 14,
+   "old": "value = value.upper()",
+   "new": "value = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.69
+  },
+  {
+   "id": "i18n/es:15.0",
+   "line": 15,
+   "old": "table = \"TRWAGMYFPDXBNJZSQVHLCKE\"",
+   "new": "table = \"XXTRWAGMYFPDXBNJZSQVHLCKEXX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.29
+  },
+  {
+   "id": "i18n/es:15.1",
+   "line": 15,
+   "old": "table = \"TRWAGMYFPDXBNJZSQVHLCKE\"",
+   "new": "table = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.92
+  },
+  {
+   "id": "i18n/es:18.0",
+   "line": 18,
+   "old": "numbers = number_by_letter.get(value[0], value[0]) + value[1:8]",
+   "new": "numbers = number_by_letter.get(value[1], value[0]) + value[1:8]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.54
+  },
+  {
+   "id": "i18n/es:18.1",
+   "line": 18,
+   "old": "numbers = number_by_letter.get(value[0], value[0]) + value[1:8]",
+   "new": "numbers = number_by_letter.get(value[0], value[1]) + value[1:8]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.7
+  },
+  {
+   "id": "i18n/es:18.2",
+   "line": 18,
+   "old": "numbers = number_by_letter.get(value[0], value[0]) + value[1:8]",
+   "new": "numbers = number_by_letter.get(value[0], value[0]) - value[1:8]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.85
+  },
+  {
+   "id": "i18n/es:18.3",
+   "line": 18,
+   "old": "numbers = number_by_letter.get(value[0], value[0]) + value[1:8]",
+   "new": "numbers = number_by_letter.get(value[0], value[0]) + value[2:8]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.52
+  },
+  {
+   "id": "i18n/es:18.4",
+   "line": 18,
+   "old": "numbers = number_by_letter.get(value[0], value[0]) + value[1:8]",
+   "new": "numbers = number_by_letter.get(value[0], value[0]) + value[1:9]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "i18n/es:18.5",
+   "line": 18,
+   "old": "numbers = number_by_letter.get(value[0], value[0]) + value[1:8]",
+   "new": "numbers = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.52
+  },
+  {
+   "id": "i18n/es:20.0",
+   "line": 20,
+   "old": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) % 23]",
+   "new": "return numbers.isascii() and numbers.isdigit() and value[9] == table[int(numbers) % 23]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "i18n/es:20.1",
+   "line": 20,
+   "old": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) % 23]",
+   "new": "return numbers.isascii() and numbers.isdigit() and value[8] != table[int(numbers) % 23]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.24
+  },
+  {
+   "id": "i18n/es:20.2",
+   "line": 20,
+   "old": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) % 23]",
+   "new": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) / 23]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "i18n/es:20.3",
+   "line": 20,
+   "old": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) % 23]",
+   "new": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) % 24]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.97
+  },
+  {
+   "id": "i18n/es:20.4",
+   "line": 20,
+   "old": "return numbers.isascii() and numbers.isdigit() and value[8] == table[int(numbers) % 23]",
+   "new": "return numbers.isascii() or numbers.isdigit() and value[8] == table[int(numbers) % 23]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.31
+  },
+  {
+   "id": "i18n/es:23.0",
+   "line": 23,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.71
+  },
+  {
+   "id": "i18n/es:24.0",
+   "line": 24,
+   "old": "def es_cif(value: str, /):",
+   "new": "def es_cif(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.1
+  },
+  {
+   "id": "i18n/es:54.0",
+   "line": 54,
+   "old": "if not value or len(value) != 9:",
+   "new": "if  value or len(value) != 9:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.43
+  },
+  {
+   "id": "i18n/es:54.1",
+   "line": 54,
+   "old": "if not value or len(value) != 9:",
+   "new": "if not value or len(value) == 9:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.86
+  },
+  {
+   "id": "i18n/es:54.2",
+   "line": 54,
+   "old": "if not value or len(value) != 9:",
+   "new": "if not value or len(value) != 10:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.61
+  },
+  {
+   "id": "i18n/es:54.3",
+   "line": 54,
+   "old": "if not value or len(value) != 9:",
+   "new": "if not value and len(value) != 9:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.39
+  },
+  {
+   "id": "i18n/es:55.0",
+   "line": 55,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.64
+  },
+  {
+   "id": "i18n/es:56.0",
+   "line": 56,
+   "old": "value = value.upper()",
+   "new": "value = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.7
+  },
+  {
+   "id": "i18n/es:57.0",
+   "line": 57,
+   "old": "table = \"JABCDEFGHI\"",
+   "new": "table = \"XXJABCDEFGHIXX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.19
+  },
+  {
+   "id": "i18n/es:57.1",
+   "line": 57,
+   "old": "table = \"JABCDEFGHI\"",
+   "new": "table = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.34
+  },
+  {
+   "id": "i18n/es:58.0",
+   "line": 58,
+   "old": "first_chr = value[0]",
+   "new": "first_chr = value[1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.5
+  },
+  {
+   "id": "i18n/es:58.1",
+   "line": 58,
+   "old": "first_chr = value[0]",
+   "new": "first_chr = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.25
+  },
+  {
+   "id": "i18n/es:59.0",
+   "line": 59,
+   "old": "doi_body = value[1:8]",
+   "new": "doi_body = value[2:8]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.18
+  },
+  {
+   "id": "i18n/es:59.1",
+   "line": 59,
+   "old": "doi_body = value[1:8]",
+   "new": "doi_body = value[1:9]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.51
+  },
+  {
+   "id": "i18n/es:59.2",
+   "line": 59,
+   "old": "doi_body = value[1:8]",
+   "new": "doi_body = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.44
+  },
+  {
+   "id": "i18n/es:60.0",
+   "line": 60,
+   "old": "control = value[8]",
+   "new": "control = value[9]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.55
+  },
+  {
+   "id": "i18n/es:60.1",
+   "line": 60,
+   "old": "control = value[8]",
+   "new": "control = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.93
+  },
+  {
+   "id": "i18n/es:61.0",
+   "line": 61,
+   "old": "if not doi_body.isascii() or not doi_body.isdigit():",
+   "new": "if  doi_body.isascii() or not doi_body.isdigit():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.75
+  },
+  {
+   "id": "i18n/es:61.1",
+   "line": 61,
+   "old": "if not doi_body.isascii() or not doi_body.isdigit():",
+   "new": "if not doi_body.isascii() or  doi_body.isdigit():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.51
+  },
+  {
+   "id": "i18n/es:61.2",
+   "line": 61,
+   "old": "if not doi_body.isascii() or not doi_body.isdigit():",
+   "new": "if not doi_body.isascii() and not doi_body.isdigit():",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.89
+  },
+  {
+   "id": "i18n/es:62.0",
+   "line": 62,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.52
+  },
+  {
+   "id": "i18n/es:64.0",
+   "line": 64,
+   "old": "10",
+   "new": "11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.65
+  },
+  {
+   "id": "i18n/es:65.0",
+   "line": 65,
+   "old": "- sum(",
+   "new": "+ sum(",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.49
+  },
+  {
+   "id": "i18n/es:68.0",
+   "line": 68,
+   "old": "sum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)",
+   "new": "sum(map(int, str(int(char) / 2))) if index % 2 == 0 else int(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "i18n/es:68.1",
+   "line": 68,
+   "old": "sum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)",
+   "new": "sum(map(int, str(int(char) * 3))) if index % 2 == 0 else int(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.42
+  },
+  {
+   "id": "i18n/es:68.2",
+   "line": 68,
+   "old": "sum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)",
+   "new": "sum(map(int, str(int(char) * 2))) if index / 2 == 0 else int(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.59
+  },
+  {
+   "id": "i18n/es:68.3",
+   "line": 68,
+   "old": "sum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)",
+   "new": "sum(map(int, str(int(char) * 2))) if index % 3 == 0 else int(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.7
+  },
+  {
+   "id": "i18n/es:68.4",
+   "line": 68,
+   "old": "sum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)",
+   "new": "sum(map(int, str(int(char) * 2))) if index % 2 != 0 else int(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.6
+  },
+  {
+   "id": "i18n/es:68.5",
+   "line": 68,
+   "old": "sum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)",
+   "new": "sum(map(int, str(int(char) * 2))) if index % 2 == 1 else int(char)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.35
+  },
+  {
+   "id": "i18n/es:71.0",
+   "line": 71,
+   "old": "% 10",
+   "new": "/ 10",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.38
+  },
+  {
+   "id": "i18n/es:71.1",
+   "line": 71,
+   "old": "% 10",
+   "new": "% 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.29
+  },
+  {
+   "id": "i18n/es:72.0",
+   "line": 72,
+   "old": ") % 10",
+   "new": ") / 10",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.1
+  },
+  {
+   "id": "i18n/es:72.1",
+   "line": 72,
+   "old": ") % 10",
+   "new": ") % 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.38
+  },
+  {
+   "id": "i18n/es:72.2",
+   "line": 72,
+   "old": "res = (\n10\n- sum(\n# Multiply each positionally even doi\n# digit by 2 and sum it all together\nsum(map(int, str(int(char) * 2))) if index % 2 == 0 else int(char)\nfor index, char in enumerate(doi_body)\n)\n% 10\n) % 10",
+   "new": "res = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.47
+  },
+  {
+   "id": "i18n/es:73.0",
+   "line": 73,
+   "old": "if first_chr in \"ABEH\":  # Number type",
+   "new": "if first_chr not in \"ABEH\":  # Number type",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.35
+  },
+  {
+   "id": "i18n/es:73.1",
+   "line": 73,
+   "old": "if first_chr in \"ABEH\":  # Number type",
+   "new": "if first_chr in \"XXABEHXX\":  # Number type",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.96,
+   "diff": "--- a/src/validators/i18n/es.py\n+++ b/src/validators/i18n/es.py\n@@ -70,7 +70,7 @@\n         )\n         % 10\n     ) % 10\n-    if first_chr in \"ABEH\":  # Number type\n+    if first_chr in \"XXABEHXX\":  # Number type\n         return str(res) == control\n     if first_chr in \"PSQW\":  # Letter type\n         return table[res] == control\n"
+  },
+  {
+   "id": "i18n/es:74.0",
+   "line": 74,
+   "old": "return str(res) == control",
+   "new": "return str(res) != control",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  },
+  {
+   "id": "i18n/es:75.0",
+   "line": 75,
+   "old": "if first_chr in \"PSQW\":  # Letter type",
+   "new": "if first_chr not in \"PSQW\":  # Letter type",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.11
+  },
+  {
+   "id": "i18n/es:75.1",
+   "line": 75,
+   "old": "if first_chr in \"PSQW\":  # Letter type",
+   "new": "if first_chr in \"XXPSQWXX\":  # Letter type",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.06,
+   "diff": "--- a/src/validators/i18n/es.py\n+++ b/src/validators/i18n/es.py\n@@ -72,7 +72,7 @@\n     ) % 10\n     if first_chr in \"ABEH\":  # Number type\n         return str(res) == control\n-    if first_chr in \"PSQW\":  # Letter type\n+    if first_chr in \"XXPSQWXX\":  # Letter type\n         return table[res] == control\n     return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False\n \n"
+  },
+  {
+   "id": "i18n/es:76.0",
+   "line": 76,
+   "old": "return table[res] == control",
+   "new": "return table[res] != control",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.4
+  },
+  {
+   "id": "i18n/es:77.0",
+   "line": 77,
+   "old": "return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False",
+   "new": "return control not in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "i18n/es:77.1",
+   "line": 77,
+   "old": "return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False",
+   "new": "return control in {str(res), table[res]} if first_chr not in \"CDFGJNRUV\" else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.47
+  },
+  {
+   "id": "i18n/es:77.2",
+   "line": 77,
+   "old": "return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False",
+   "new": "return control in {str(res), table[res]} if first_chr in \"XXCDFGJNRUVXX\" else False",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.62,
+   "diff": "--- a/src/validators/i18n/es.py\n+++ b/src/validators/i18n/es.py\n@@ -74,7 +74,7 @@\n         return str(res) == control\n     if first_chr in \"PSQW\":  # Letter type\n         return table[res] == control\n-    return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False\n+    return control in {str(res), table[res]} if first_chr in \"XXCDFGJNRUVXX\" else False\n \n \n @validator\n"
+  },
+  {
+   "id": "i18n/es:77.3",
+   "line": 77,
+   "old": "return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else False",
+   "new": "return control in {str(res), table[res]} if first_chr in \"CDFGJNRUV\" else True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.44
+  },
+  {
+   "id": "i18n/es:80.0",
+   "line": 80,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.48
+  },
+  {
+   "id": "i18n/es:81.0",
+   "line": 81,
+   "old": "def es_nif(value: str, /):",
+   "new": "def es_nif(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.39
+  },
+  {
+   "id": "i18n/es:106.0",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = {\"XXLXX\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.43
+  },
+  {
+   "id": "i18n/es:106.1",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = {\"L\": \"XX0XX\", \"M\": \"0\", \"K\": \"0\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.04
+  },
+  {
+   "id": "i18n/es:106.2",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = {\"L\": \"0\", \"XXMXX\": \"0\", \"K\": \"0\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.11
+  },
+  {
+   "id": "i18n/es:106.3",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = {\"L\": \"0\", \"M\": \"XX0XX\", \"K\": \"0\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.32
+  },
+  {
+   "id": "i18n/es:106.4",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"XXKXX\": \"0\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.15
+  },
+  {
+   "id": "i18n/es:106.5",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"XX0XX\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.97
+  },
+  {
+   "id": "i18n/es:106.6",
+   "line": 106,
+   "old": "number_by_letter = {\"L\": \"0\", \"M\": \"0\", \"K\": \"0\"}",
+   "new": "number_by_letter = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.54
+  },
+  {
+   "id": "i18n/es:110.0",
+   "line": 110,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.3
+  },
+  {
+   "id": "i18n/es:111.0",
+   "line": 111,
+   "old": "def es_nie(value: str, /):",
+   "new": "def es_nie(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.83
+  },
+  {
+   "id": "i18n/es:136.0",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = {\"XXXXX\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.23
+  },
+  {
+   "id": "i18n/es:136.1",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = {\"X\": \"XX0XX\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.98
+  },
+  {
+   "id": "i18n/es:136.2",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = {\"X\": \"0\", \"XXYXX\": \"1\", \"Z\": \"2\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.61
+  },
+  {
+   "id": "i18n/es:136.3",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = {\"X\": \"0\", \"Y\": \"XX1XX\", \"Z\": \"2\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.78
+  },
+  {
+   "id": "i18n/es:136.4",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"XXZXX\": \"2\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.08
+  },
+  {
+   "id": "i18n/es:136.5",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"XX2XX\"}",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.6
+  },
+  {
+   "id": "i18n/es:136.6",
+   "line": 136,
+   "old": "number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}",
+   "new": "number_by_letter = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.61
+  },
+  {
+   "id": "i18n/es:138.0",
+   "line": 138,
+   "old": "if value and value[0] in number_by_letter:",
+   "new": "if value and value[1] in number_by_letter:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.89
+  },
+  {
+   "id": "i18n/es:138.1",
+   "line": 138,
+   "old": "if value and value[0] in number_by_letter:",
+   "new": "if value and value[0] not in number_by_letter:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.91
+  },
+  {
+   "id": "i18n/es:138.2",
+   "line": 138,
+   "old": "if value and value[0] in number_by_letter:",
+   "new": "if value or value[0] in number_by_letter:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.71,
+   "diff": "--- a/src/validators/i18n/es.py\n+++ b/src/validators/i18n/es.py\n@@ -135,7 +135,7 @@\n     \"\"\"\n     number_by_letter = {\"X\": \"0\", \"Y\": \"1\", \"Z\": \"2\"}\n     # NIE must must start with X Y or Z\n-    if value and value[0] in number_by_letter:\n+    if value or value[0] in number_by_letter:\n         return _nif_nie_validation(value, number_by_letter)\n     return False\n \n"
+  },
+  {
+   "id": "i18n/es:140.0",
+   "line": 140,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.52
+  },
+  {
+   "id": "i18n/es:143.0",
+   "line": 143,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.77
+  },
+  {
+   "id": "i18n/es:144.0",
+   "line": 144,
+   "old": "def es_doi(value: str, /):",
+   "new": "def es_doi(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.2
+  },
+  {
+   "id": "i18n/es:168.0",
+   "line": 168,
+   "old": "return es_nie(value) or es_nif(value) or es_cif(value)",
+   "new": "return es_nie(value) and es_nif(value) or es_cif(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.83
+  }
+ ]
+}

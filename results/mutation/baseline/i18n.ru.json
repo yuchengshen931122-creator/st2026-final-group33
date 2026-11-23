@@ -1,0 +1,734 @@
+{
+ "module": "i18n/ru",
+ "total": 80,
+ "killed": 76,
+ "survived": 4,
+ "timeouts": 0,
+ "score": 0.95,
+ "mutants": [
+  {
+   "id": "i18n/ru:6.0",
+   "line": 6,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.65
+  },
+  {
+   "id": "i18n/ru:33.0",
+   "line": 33,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.47
+  },
+  {
+   "id": "i18n/ru:34.0",
+   "line": 34,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.82,
+   "diff": "--- a/src/validators/i18n/ru.py\n+++ b/src/validators/i18n/ru.py\n@@ -31,7 +31,7 @@\n         - For 12-digit INN: checks both 11th and 12th control digits\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n \n     try:\n         digits = list(map(int, value))\n"
+  },
+  {
+   "id": "i18n/ru:37.0",
+   "line": 37,
+   "old": "digits = list(map(int, value))",
+   "new": "digits = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.59
+  },
+  {
+   "id": "i18n/ru:39.0",
+   "line": 39,
+   "old": "if len(digits) == 10:",
+   "new": "if len(digits) != 10:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.06
+  },
+  {
+   "id": "i18n/ru:39.1",
+   "line": 39,
+   "old": "if len(digits) == 10:",
+   "new": "if len(digits) == 11:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.89
+  },
+  {
+   "id": "i18n/ru:40.0",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [3, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.24
+  },
+  {
+   "id": "i18n/ru:40.1",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 5, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.11
+  },
+  {
+   "id": "i18n/ru:40.2",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 11, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.1
+  },
+  {
+   "id": "i18n/ru:40.3",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 4, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.63
+  },
+  {
+   "id": "i18n/ru:40.4",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 3, 6, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.57
+  },
+  {
+   "id": "i18n/ru:40.5",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 3, 5, 10, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.24
+  },
+  {
+   "id": "i18n/ru:40.6",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 3, 5, 9, 5, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.32
+  },
+  {
+   "id": "i18n/ru:40.7",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 7, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.22
+  },
+  {
+   "id": "i18n/ru:40.8",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 9, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.26
+  },
+  {
+   "id": "i18n/ru:40.9",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.42
+  },
+  {
+   "id": "i18n/ru:40.10",
+   "line": 40,
+   "old": "weight_coefs = [2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.14
+  },
+  {
+   "id": "i18n/ru:41.0",
+   "line": 41,
+   "old": "control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) % 11",
+   "new": "control_number = sum([d / w for d, w in zip(digits, weight_coefs)]) % 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.83
+  },
+  {
+   "id": "i18n/ru:41.1",
+   "line": 41,
+   "old": "control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) % 11",
+   "new": "control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) / 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.07
+  },
+  {
+   "id": "i18n/ru:41.2",
+   "line": 41,
+   "old": "control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) % 11",
+   "new": "control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) % 12",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.78
+  },
+  {
+   "id": "i18n/ru:41.3",
+   "line": 41,
+   "old": "control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) % 11",
+   "new": "control_number = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.84
+  },
+  {
+   "id": "i18n/ru:43.0",
+   "line": 43,
+   "old": "(control_number % 10) == digits[-1]",
+   "new": "(control_number / 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.39
+  },
+  {
+   "id": "i18n/ru:43.1",
+   "line": 43,
+   "old": "(control_number % 10) == digits[-1]",
+   "new": "(control_number % 11) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.38
+  },
+  {
+   "id": "i18n/ru:43.2",
+   "line": 43,
+   "old": "(control_number % 10) == digits[-1]",
+   "new": "(control_number % 10) != digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.17
+  },
+  {
+   "id": "i18n/ru:43.3",
+   "line": 43,
+   "old": "(control_number % 10) == digits[-1]",
+   "new": "(control_number % 10) == digits[+1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.17
+  },
+  {
+   "id": "i18n/ru:43.4",
+   "line": 43,
+   "old": "(control_number % 10) == digits[-1]",
+   "new": "(control_number % 10) == digits[-2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.05
+  },
+  {
+   "id": "i18n/ru:44.0",
+   "line": 44,
+   "old": "if control_number > 9",
+   "new": "if control_number >= 9",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.48,
+   "diff": "--- a/src/validators/i18n/ru.py\n+++ b/src/validators/i18n/ru.py\n@@ -41,7 +41,7 @@\n             control_number = sum([d * w for d, w in zip(digits, weight_coefs)]) % 11\n             return (\n                 (control_number % 10) == digits[-1]\n-                if control_number > 9\n+                if control_number >= 9\n                 else control_number == digits[-1]\n             )\n         # person\n"
+  },
+  {
+   "id": "i18n/ru:44.1",
+   "line": 44,
+   "old": "if control_number > 9",
+   "new": "if control_number > 10",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.82
+  },
+  {
+   "id": "i18n/ru:45.0",
+   "line": 45,
+   "old": "else control_number == digits[-1]",
+   "new": "else control_number != digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.62
+  },
+  {
+   "id": "i18n/ru:45.1",
+   "line": 45,
+   "old": "else control_number == digits[-1]",
+   "new": "else control_number == digits[+1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.72
+  },
+  {
+   "id": "i18n/ru:45.2",
+   "line": 45,
+   "old": "else control_number == digits[-1]",
+   "new": "else control_number == digits[-2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.82
+  },
+  {
+   "id": "i18n/ru:48.0",
+   "line": 48,
+   "old": "elif len(digits) == 12:",
+   "new": "elif len(digits) != 12:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.82
+  },
+  {
+   "id": "i18n/ru:48.1",
+   "line": 48,
+   "old": "elif len(digits) == 12:",
+   "new": "elif len(digits) == 13:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.82
+  },
+  {
+   "id": "i18n/ru:49.0",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [8, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.69
+  },
+  {
+   "id": "i18n/ru:49.1",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 3, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.85
+  },
+  {
+   "id": "i18n/ru:49.2",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 5, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.37
+  },
+  {
+   "id": "i18n/ru:49.3",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 11, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.4
+  },
+  {
+   "id": "i18n/ru:49.4",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 4, 5, 9, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.51
+  },
+  {
+   "id": "i18n/ru:49.5",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 6, 9, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.97
+  },
+  {
+   "id": "i18n/ru:49.6",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 10, 4, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "i18n/ru:49.7",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 5, 6, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.02
+  },
+  {
+   "id": "i18n/ru:49.8",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 7, 8, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.0
+  },
+  {
+   "id": "i18n/ru:49.9",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 9, 0, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.15
+  },
+  {
+   "id": "i18n/ru:49.10",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 1, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.31
+  },
+  {
+   "id": "i18n/ru:49.11",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "i18n/ru:49.12",
+   "line": 49,
+   "old": "weight_coefs1 = [7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0, 0]",
+   "new": "weight_coefs1 = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.37
+  },
+  {
+   "id": "i18n/ru:50.0",
+   "line": 50,
+   "old": "control_number1 = sum([d * w for d, w in zip(digits, weight_coefs1)]) % 11",
+   "new": "control_number1 = sum([d / w for d, w in zip(digits, weight_coefs1)]) % 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "i18n/ru:50.1",
+   "line": 50,
+   "old": "control_number1 = sum([d * w for d, w in zip(digits, weight_coefs1)]) % 11",
+   "new": "control_number1 = sum([d * w for d, w in zip(digits, weight_coefs1)]) / 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.22
+  },
+  {
+   "id": "i18n/ru:50.2",
+   "line": 50,
+   "old": "control_number1 = sum([d * w for d, w in zip(digits, weight_coefs1)]) % 11",
+   "new": "control_number1 = sum([d * w for d, w in zip(digits, weight_coefs1)]) % 12",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.45
+  },
+  {
+   "id": "i18n/ru:50.3",
+   "line": 50,
+   "old": "control_number1 = sum([d * w for d, w in zip(digits, weight_coefs1)]) % 11",
+   "new": "control_number1 = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.23
+  },
+  {
+   "id": "i18n/ru:51.0",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [4, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.35
+  },
+  {
+   "id": "i18n/ru:51.1",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 8, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.66
+  },
+  {
+   "id": "i18n/ru:51.2",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 3, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.8
+  },
+  {
+   "id": "i18n/ru:51.3",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 5, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.21
+  },
+  {
+   "id": "i18n/ru:51.4",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 11, 3, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.61
+  },
+  {
+   "id": "i18n/ru:51.5",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 4, 5, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.38
+  },
+  {
+   "id": "i18n/ru:51.6",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 6, 9, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.62
+  },
+  {
+   "id": "i18n/ru:51.7",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 10, 4, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.05
+  },
+  {
+   "id": "i18n/ru:51.8",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 5, 6, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.38
+  },
+  {
+   "id": "i18n/ru:51.9",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 7, 8, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "i18n/ru:51.10",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 9, 0]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.4
+  },
+  {
+   "id": "i18n/ru:51.11",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.68
+  },
+  {
+   "id": "i18n/ru:51.12",
+   "line": 51,
+   "old": "weight_coefs2 = [3, 7, 2, 4, 10, 3, 5, 9, 4, 6, 8, 0]",
+   "new": "weight_coefs2 = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.25
+  },
+  {
+   "id": "i18n/ru:52.0",
+   "line": 52,
+   "old": "control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) % 11",
+   "new": "control_number2 = sum([d / w for d, w in zip(digits, weight_coefs2)]) % 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.68
+  },
+  {
+   "id": "i18n/ru:52.1",
+   "line": 52,
+   "old": "control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) % 11",
+   "new": "control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) / 11",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.57
+  },
+  {
+   "id": "i18n/ru:52.2",
+   "line": 52,
+   "old": "control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) % 11",
+   "new": "control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) % 12",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.25
+  },
+  {
+   "id": "i18n/ru:52.3",
+   "line": 52,
+   "old": "control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) % 11",
+   "new": "control_number2 = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.77
+  },
+  {
+   "id": "i18n/ru:53.0",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 / 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.31
+  },
+  {
+   "id": "i18n/ru:53.1",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 11) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.82
+  },
+  {
+   "id": "i18n/ru:53.2",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) != digits[-2] and (control_number2 % 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.6
+  },
+  {
+   "id": "i18n/ru:53.3",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[+2] and (control_number2 % 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.96
+  },
+  {
+   "id": "i18n/ru:53.4",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-3] and (control_number2 % 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.69
+  },
+  {
+   "id": "i18n/ru:53.5",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-2] and (control_number2 / 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.46
+  },
+  {
+   "id": "i18n/ru:53.6",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-2] and (control_number2 % 11) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.03
+  },
+  {
+   "id": "i18n/ru:53.7",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) != digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.98
+  },
+  {
+   "id": "i18n/ru:53.8",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[+1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.2
+  },
+  {
+   "id": "i18n/ru:53.9",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-2]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.05
+  },
+  {
+   "id": "i18n/ru:53.10",
+   "line": 53,
+   "old": "return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]",
+   "new": "return (control_number1 % 10) == digits[-2] or (control_number2 % 10) == digits[-1]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.85
+  },
+  {
+   "id": "i18n/ru:55.0",
+   "line": 55,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.92,
+   "diff": "--- a/src/validators/i18n/ru.py\n+++ b/src/validators/i18n/ru.py\n@@ -52,6 +52,6 @@\n             control_number2 = sum([d * w for d, w in zip(digits, weight_coefs2)]) % 11\n             return (control_number1 % 10) == digits[-2] and (control_number2 % 10) == digits[-1]\n         else:\n-            return False\n+            return True\n     except ValueError:\n         return False\n"
+  },
+  {
+   "id": "i18n/ru:57.0",
+   "line": 57,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.78,
+   "diff": "--- a/src/validators/i18n/ru.py\n+++ b/src/validators/i18n/ru.py\n@@ -54,4 +54,4 @@\n         else:\n             return False\n     except ValueError:\n-        return False\n+        return True\n"
+  }
+ ]
+}

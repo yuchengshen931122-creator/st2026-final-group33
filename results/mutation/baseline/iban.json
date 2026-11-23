@@ -1,0 +1,182 @@
+{
+ "module": "iban",
+ "total": 19,
+ "killed": 18,
+ "survived": 1,
+ "timeouts": 0,
+ "score": 0.9474,
+ "mutants": [
+  {
+   "id": "iban:12.0",
+   "line": 12,
+   "old": "return char if char.isdigit() else str(10 + ord(char.upper()) - ord(\"A\"))",
+   "new": "return char if char.isdigit() else str(11 + ord(char.upper()) - ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.12
+  },
+  {
+   "id": "iban:12.1",
+   "line": 12,
+   "old": "return char if char.isdigit() else str(10 + ord(char.upper()) - ord(\"A\"))",
+   "new": "return char if char.isdigit() else str(10 - ord(char.upper()) - ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.25
+  },
+  {
+   "id": "iban:12.2",
+   "line": 12,
+   "old": "return char if char.isdigit() else str(10 + ord(char.upper()) - ord(\"A\"))",
+   "new": "return char if char.isdigit() else str(10 + ord(char.upper()) + ord(\"A\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.73
+  },
+  {
+   "id": "iban:12.3",
+   "line": 12,
+   "old": "return char if char.isdigit() else str(10 + ord(char.upper()) - ord(\"A\"))",
+   "new": "return char if char.isdigit() else str(10 + ord(char.upper()) - ord(\"XXAXX\"))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.29
+  },
+  {
+   "id": "iban:18.0",
+   "line": 18,
+   "old": "rearranged = value[4:] + value[:4]",
+   "new": "rearranged = value[5:] + value[:4]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.05
+  },
+  {
+   "id": "iban:18.1",
+   "line": 18,
+   "old": "rearranged = value[4:] + value[:4]",
+   "new": "rearranged = value[4:] - value[:4]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.23
+  },
+  {
+   "id": "iban:18.2",
+   "line": 18,
+   "old": "rearranged = value[4:] + value[:4]",
+   "new": "rearranged = value[4:] + value[:5]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.23
+  },
+  {
+   "id": "iban:18.3",
+   "line": 18,
+   "old": "rearranged = value[4:] + value[:4]",
+   "new": "rearranged = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.98
+  },
+  {
+   "id": "iban:19.0",
+   "line": 19,
+   "old": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 == 1",
+   "new": "return int(\"XXXX\".join(_char_value(char) for char in rearranged)) % 97 == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.47
+  },
+  {
+   "id": "iban:19.1",
+   "line": 19,
+   "old": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 == 1",
+   "new": "return int(\"\".join(_char_value(char) for char in rearranged)) / 97 == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.05
+  },
+  {
+   "id": "iban:19.2",
+   "line": 19,
+   "old": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 == 1",
+   "new": "return int(\"\".join(_char_value(char) for char in rearranged)) % 98 == 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.13
+  },
+  {
+   "id": "iban:19.3",
+   "line": 19,
+   "old": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 == 1",
+   "new": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 != 1",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.94
+  },
+  {
+   "id": "iban:19.4",
+   "line": 19,
+   "old": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 == 1",
+   "new": "return int(\"\".join(_char_value(char) for char in rearranged)) % 97 == 2",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.18
+  },
+  {
+   "id": "iban:22.0",
+   "line": 22,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.08
+  },
+  {
+   "id": "iban:23.0",
+   "line": 23,
+   "old": "def iban(value: str, /):",
+   "new": "def iban(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.94
+  },
+  {
+   "id": "iban:42.0",
+   "line": 42,
+   "old": "re.match(r\"^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$\", value, re.IGNORECASE | re.ASCII)",
+   "new": "re.match(r\"XX^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$XX\", value, re.IGNORECASE | re.ASCII)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.16
+  },
+  {
+   "id": "iban:42.1",
+   "line": 42,
+   "old": "re.match(r\"^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$\", value, re.IGNORECASE | re.ASCII)",
+   "new": "re.match(r\"^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$\", value, re.IGNORECASE & re.ASCII)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.25
+  },
+  {
+   "id": "iban:43.0",
+   "line": 43,
+   "old": "re.match(r\"^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$\", value, re.IGNORECASE | re.ASCII)\nand _mod_check(value)",
+   "new": "re.match(r\"^[a-z]{2}[0-9]{2}[a-z0-9]{11,30}$\", value, re.IGNORECASE | re.ASCII) or _mod_check(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.42
+  },
+  {
+   "id": "iban:46.0",
+   "line": 46,
+   "old": "else False",
+   "new": "else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.92,
+   "diff": "--- a/src/validators/iban.py\n+++ b/src/validators/iban.py\n@@ -43,5 +43,5 @@\n             and _mod_check(value)\n         )\n         if value\n-        else False\n+        else True\n     )\n"
+  }
+ ]
+}

@@ -1,0 +1,220 @@
+{
+ "module": "utils",
+ "total": 23,
+ "killed": 20,
+ "survived": 3,
+ "timeouts": 0,
+ "score": 0.8696,
+ "mutants": [
+  {
+   "id": "utils:14.0",
+   "line": 14,
+   "old": "def __init__(self, function: Callable[..., Any], arg_dict: Dict[str, Any], message: str = \"\"):",
+   "new": "def __init__(self, function: Callable[..., Any], arg_dict: Dict[str, Any], message: str = \"XXXX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.09
+  },
+  {
+   "id": "utils:17.0",
+   "line": 17,
+   "old": "self.reason = message",
+   "new": "self.reason = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.34
+  },
+  {
+   "id": "utils:18.0",
+   "line": 18,
+   "old": "self.func = function",
+   "new": "self.func = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.48
+  },
+  {
+   "id": "utils:24.0",
+   "line": 24,
+   "old": "f\"ValidationError(func={self.func.__name__}, \"",
+   "new": "f\"XXValidationError(func={self.func.__name__}, XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.37
+  },
+  {
+   "id": "utils:25.0",
+   "line": 25,
+   "old": "+ f\"args={ ({k: v for (k, v) in self.__dict__.items() if k != 'func'}) })\"",
+   "new": "- f\"args={ ({k: v for (k, v) in self.__dict__.items() if k != 'func'}) })\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.54
+  },
+  {
+   "id": "utils:25.1",
+   "line": 25,
+   "old": "+ f\"args={ ({k: v for (k, v) in self.__dict__.items() if k != 'func'}) })\"",
+   "new": "+ f\"args={ ({k: v for (k, v) in self.__dict__.items() if k == 'func'}) })\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.66
+  },
+  {
+   "id": "utils:25.2",
+   "line": 25,
+   "old": "+ f\"args={ ({k: v for (k, v) in self.__dict__.items() if k != 'func'}) })\"",
+   "new": "+ f\"args={ ({k: v for (k, v) in self.__dict__.items() if k != 'XXfuncXX'}) })\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "utils:25.3",
+   "line": 25,
+   "old": "+ f\"args={ ({k: v for (k, v) in self.__dict__.items() if k != 'func'}) })\"",
+   "new": "+ f\"XXargs={ ({k: v for (k, v) in self.__dict__.items() if k != 'func'}) })XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.49
+  },
+  {
+   "id": "utils:34.0",
+   "line": 34,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.43
+  },
+  {
+   "id": "utils:40.0",
+   "line": 40,
+   "old": "list(zip(dict.fromkeys(chain(getfullargspec(func)[0], kwargs.keys())), args))",
+   "new": "list(zip(dict.fromkeys(chain(getfullargspec(func)[1], kwargs.keys())), args))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "utils:41.0",
+   "line": 41,
+   "old": "+ list(kwargs.items())",
+   "new": "- list(kwargs.items())",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.17
+  },
+  {
+   "id": "utils:73.0",
+   "line": 73,
+   "old": "@wraps(func)",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.1,
+   "diff": "--- a/src/validators/utils.py\n+++ b/src/validators/utils.py\n@@ -70,7 +70,6 @@\n         (ValidationError): If `r_ve` or `RAISE_VALIDATION_ERROR` is `True`\n     \"\"\"\n \n-    @wraps(func)\n     def wrapper(*args: Any, **kwargs: Any):\n         raise_validation_error = bool(kwargs.pop(\"r_ve\", False))\n         if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"True\":\n"
+  },
+  {
+   "id": "utils:75.0",
+   "line": 75,
+   "old": "raise_validation_error = bool(kwargs.pop(\"r_ve\", False))",
+   "new": "raise_validation_error = bool(kwargs.pop(\"XXr_veXX\", False))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.77
+  },
+  {
+   "id": "utils:75.1",
+   "line": 75,
+   "old": "raise_validation_error = bool(kwargs.pop(\"r_ve\", False))",
+   "new": "raise_validation_error = bool(kwargs.pop(\"r_ve\", True))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.91
+  },
+  {
+   "id": "utils:75.2",
+   "line": 75,
+   "old": "raise_validation_error = bool(kwargs.pop(\"r_ve\", False))",
+   "new": "raise_validation_error = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.75
+  },
+  {
+   "id": "utils:76.0",
+   "line": 76,
+   "old": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"True\":",
+   "new": "if environ.get(\"XXRAISE_VALIDATION_ERRORXX\", \"False\") == \"True\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 11.18
+  },
+  {
+   "id": "utils:76.1",
+   "line": 76,
+   "old": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"True\":",
+   "new": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"XXFalseXX\") == \"True\":",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.78,
+   "diff": "--- a/src/validators/utils.py\n+++ b/src/validators/utils.py\n@@ -73,7 +73,7 @@\n     @wraps(func)\n     def wrapper(*args: Any, **kwargs: Any):\n         raise_validation_error = bool(kwargs.pop(\"r_ve\", False))\n-        if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"True\":\n+        if environ.get(\"RAISE_VALIDATION_ERROR\", \"XXFalseXX\") == \"True\":\n             raise_validation_error = True\n \n         try:\n"
+  },
+  {
+   "id": "utils:76.2",
+   "line": 76,
+   "old": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"True\":",
+   "new": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") != \"True\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.67
+  },
+  {
+   "id": "utils:76.3",
+   "line": 76,
+   "old": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"True\":",
+   "new": "if environ.get(\"RAISE_VALIDATION_ERROR\", \"False\") == \"XXTrueXX\":",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.55
+  },
+  {
+   "id": "utils:77.0",
+   "line": 77,
+   "old": "raise_validation_error = True",
+   "new": "raise_validation_error = False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.3
+  },
+  {
+   "id": "utils:77.1",
+   "line": 77,
+   "old": "raise_validation_error = True",
+   "new": "raise_validation_error = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.04
+  },
+  {
+   "id": "utils:82.0",
+   "line": 82,
+   "old": "return True",
+   "new": "return False",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.91,
+   "diff": "--- a/src/validators/utils.py\n+++ b/src/validators/utils.py\n@@ -79,7 +79,7 @@\n         try:\n             if raise_validation_error:\n                 if func(*args, **kwargs):\n-                    return True\n+                    return False\n                 else:\n                     raise ValidationError(func, _func_args_as_dict(func, *args, **kwargs))\n             else:\n"
+  },
+  {
+   "id": "utils:87.0",
+   "line": 87,
+   "old": "True",
+   "new": "False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.17
+  }
+ ]
+}

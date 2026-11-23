@@ -1,0 +1,283 @@
+{
+ "module": "crypto_addresses/btc_address",
+ "total": 30,
+ "killed": 27,
+ "survived": 3,
+ "timeouts": 0,
+ "score": 0.9,
+ "mutants": [
+  {
+   "id": "crypto_addresses/btc_address:13.0",
+   "line": 13,
+   "old": "alphabet = \"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz\"",
+   "new": "alphabet = \"XX123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyzXX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.4
+  },
+  {
+   "id": "crypto_addresses/btc_address:13.1",
+   "line": 13,
+   "old": "alphabet = \"123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz\"",
+   "new": "alphabet = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.26
+  },
+  {
+   "id": "crypto_addresses/btc_address:14.0",
+   "line": 14,
+   "old": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "new": "return sum((59**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.39
+  },
+  {
+   "id": "crypto_addresses/btc_address:14.1",
+   "line": 14,
+   "old": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "new": "return sum((58*enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.33
+  },
+  {
+   "id": "crypto_addresses/btc_address:14.2",
+   "line": 14,
+   "old": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "new": "return sum((58**enm) / alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.44
+  },
+  {
+   "id": "crypto_addresses/btc_address:14.3",
+   "line": 14,
+   "old": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "new": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::+1]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.4
+  },
+  {
+   "id": "crypto_addresses/btc_address:14.4",
+   "line": 14,
+   "old": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-1]))",
+   "new": "return sum((58**enm) * alphabet.index(idx) for enm, idx in enumerate(addr[::-2]))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.32
+  },
+  {
+   "id": "crypto_addresses/btc_address:19.0",
+   "line": 19,
+   "old": "if len(addr) not in range(25, 35):",
+   "new": "if len(addr)  in range(25, 35):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.44
+  },
+  {
+   "id": "crypto_addresses/btc_address:19.1",
+   "line": 19,
+   "old": "if len(addr) not in range(25, 35):",
+   "new": "if len(addr) not in range(26, 35):",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.67,
+   "diff": "--- a/src/validators/crypto_addresses/btc_address.py\n+++ b/src/validators/crypto_addresses/btc_address.py\n@@ -16,7 +16,7 @@\n \n def _validate_old_btc_address(addr: str):\n     \"\"\"Validate P2PKH and P2SH type address.\"\"\"\n-    if len(addr) not in range(25, 35):\n+    if len(addr) not in range(26, 35):\n         return False\n     decoded_bytes = _decode_base58(addr).to_bytes(25, \"big\")\n     header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]\n"
+  },
+  {
+   "id": "crypto_addresses/btc_address:19.2",
+   "line": 19,
+   "old": "if len(addr) not in range(25, 35):",
+   "new": "if len(addr) not in range(25, 36):",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.41,
+   "diff": "--- a/src/validators/crypto_addresses/btc_address.py\n+++ b/src/validators/crypto_addresses/btc_address.py\n@@ -16,7 +16,7 @@\n \n def _validate_old_btc_address(addr: str):\n     \"\"\"Validate P2PKH and P2SH type address.\"\"\"\n-    if len(addr) not in range(25, 35):\n+    if len(addr) not in range(25, 36):\n         return False\n     decoded_bytes = _decode_base58(addr).to_bytes(25, \"big\")\n     header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]\n"
+  },
+  {
+   "id": "crypto_addresses/btc_address:20.0",
+   "line": 20,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.1
+  },
+  {
+   "id": "crypto_addresses/btc_address:21.0",
+   "line": 21,
+   "old": "decoded_bytes = _decode_base58(addr).to_bytes(25, \"big\")",
+   "new": "decoded_bytes = _decode_base58(addr).to_bytes(26, \"big\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.5
+  },
+  {
+   "id": "crypto_addresses/btc_address:21.1",
+   "line": 21,
+   "old": "decoded_bytes = _decode_base58(addr).to_bytes(25, \"big\")",
+   "new": "decoded_bytes = _decode_base58(addr).to_bytes(25, \"XXbigXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.6
+  },
+  {
+   "id": "crypto_addresses/btc_address:21.2",
+   "line": 21,
+   "old": "decoded_bytes = _decode_base58(addr).to_bytes(25, \"big\")",
+   "new": "decoded_bytes = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.54
+  },
+  {
+   "id": "crypto_addresses/btc_address:22.0",
+   "line": 22,
+   "old": "header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]",
+   "new": "header, checksum = decoded_bytes[:+4], decoded_bytes[-4:]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.55
+  },
+  {
+   "id": "crypto_addresses/btc_address:22.1",
+   "line": 22,
+   "old": "header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]",
+   "new": "header, checksum = decoded_bytes[:-5], decoded_bytes[-4:]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.36
+  },
+  {
+   "id": "crypto_addresses/btc_address:22.2",
+   "line": 22,
+   "old": "header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]",
+   "new": "header, checksum = decoded_bytes[:-4], decoded_bytes[+4:]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.4
+  },
+  {
+   "id": "crypto_addresses/btc_address:22.3",
+   "line": 22,
+   "old": "header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]",
+   "new": "header, checksum = decoded_bytes[:-4], decoded_bytes[-5:]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.38
+  },
+  {
+   "id": "crypto_addresses/btc_address:22.4",
+   "line": 22,
+   "old": "header, checksum = decoded_bytes[:-4], decoded_bytes[-4:]",
+   "new": "header, checksum = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.4
+  },
+  {
+   "id": "crypto_addresses/btc_address:23.0",
+   "line": 23,
+   "old": "return checksum == sha256(sha256(header).digest()).digest()[:4]",
+   "new": "return checksum != sha256(sha256(header).digest()).digest()[:4]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.37
+  },
+  {
+   "id": "crypto_addresses/btc_address:23.1",
+   "line": 23,
+   "old": "return checksum == sha256(sha256(header).digest()).digest()[:4]",
+   "new": "return checksum == sha256(sha256(header).digest()).digest()[:5]",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.34
+  },
+  {
+   "id": "crypto_addresses/btc_address:26.0",
+   "line": 26,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.38
+  },
+  {
+   "id": "crypto_addresses/btc_address:27.0",
+   "line": 27,
+   "old": "def btc_address(value: str, /):",
+   "new": "def btc_address(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.41
+  },
+  {
+   "id": "crypto_addresses/btc_address:48.0",
+   "line": 48,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.25
+  },
+  {
+   "id": "crypto_addresses/btc_address:49.0",
+   "line": 49,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.4,
+   "diff": "--- a/src/validators/crypto_addresses/btc_address.py\n+++ b/src/validators/crypto_addresses/btc_address.py\n@@ -46,7 +46,7 @@\n         (ValidationError): If `value` is an invalid bitcoin address.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n \n     return (\n         # segwit pattern\n"
+  },
+  {
+   "id": "crypto_addresses/btc_address:53.0",
+   "line": 53,
+   "old": "re.compile(r\"^(bc|tb)[0-3][02-9ac-hj-np-z]{14,74}$\").fullmatch(value)",
+   "new": "re.compile(r\"XX^(bc|tb)[0-3][02-9ac-hj-np-z]{14,74}$XX\").fullmatch(value)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.86
+  },
+  {
+   "id": "crypto_addresses/btc_address:54.0",
+   "line": 54,
+   "old": "if value[:2] in (\"bc\", \"tb\")",
+   "new": "if value[:3] in (\"bc\", \"tb\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.12
+  },
+  {
+   "id": "crypto_addresses/btc_address:54.1",
+   "line": 54,
+   "old": "if value[:2] in (\"bc\", \"tb\")",
+   "new": "if value[:2] not in (\"bc\", \"tb\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.35
+  },
+  {
+   "id": "crypto_addresses/btc_address:54.2",
+   "line": 54,
+   "old": "if value[:2] in (\"bc\", \"tb\")",
+   "new": "if value[:2] in (\"XXbcXX\", \"tb\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.06
+  },
+  {
+   "id": "crypto_addresses/btc_address:54.3",
+   "line": 54,
+   "old": "if value[:2] in (\"bc\", \"tb\")",
+   "new": "if value[:2] in (\"bc\", \"XXtbXX\")",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.01
+  }
+ ]
+}

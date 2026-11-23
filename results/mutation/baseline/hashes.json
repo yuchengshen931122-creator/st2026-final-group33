@@ -1,0 +1,232 @@
+{
+ "module": "hashes",
+ "total": 24,
+ "killed": 18,
+ "survived": 6,
+ "timeouts": 0,
+ "score": 0.75,
+ "mutants": [
+  {
+   "id": "hashes:10.0",
+   "line": 10,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.61
+  },
+  {
+   "id": "hashes:11.0",
+   "line": 11,
+   "old": "def md5(value: str, /):",
+   "new": "def md5(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.56
+  },
+  {
+   "id": "hashes:28.0",
+   "line": 28,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{32}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"XX^[0-9a-f]{32}$XX\", value, re.IGNORECASE) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.49
+  },
+  {
+   "id": "hashes:28.1",
+   "line": 28,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{32}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"^[0-9a-f]{32}$\", value, re.IGNORECASE) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.57,
+   "diff": "--- a/src/validators/hashes.py\n+++ b/src/validators/hashes.py\n@@ -25,7 +25,7 @@\n         (Literal[True]): If `value` is a valid MD5 hash.\n         (ValidationError): If `value` is an invalid MD5 hash.\n     \"\"\"\n-    return re.fullmatch(r\"^[0-9a-f]{32}$\", value, re.IGNORECASE) if value else False\n+    return re.fullmatch(r\"^[0-9a-f]{32}$\", value, re.IGNORECASE) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "hashes:31.0",
+   "line": 31,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.78
+  },
+  {
+   "id": "hashes:32.0",
+   "line": 32,
+   "old": "def sha1(value: str, /):",
+   "new": "def sha1(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.85
+  },
+  {
+   "id": "hashes:49.0",
+   "line": 49,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{40}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"XX^[0-9a-f]{40}$XX\", value, re.IGNORECASE) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.68
+  },
+  {
+   "id": "hashes:49.1",
+   "line": 49,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{40}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"^[0-9a-f]{40}$\", value, re.IGNORECASE) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.69,
+   "diff": "--- a/src/validators/hashes.py\n+++ b/src/validators/hashes.py\n@@ -46,7 +46,7 @@\n         (Literal[True]): If `value` is a valid SHA1 hash.\n         (ValidationError): If `value` is an invalid SHA1 hash.\n     \"\"\"\n-    return re.fullmatch(r\"^[0-9a-f]{40}$\", value, re.IGNORECASE) if value else False\n+    return re.fullmatch(r\"^[0-9a-f]{40}$\", value, re.IGNORECASE) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "hashes:52.0",
+   "line": 52,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.45
+  },
+  {
+   "id": "hashes:53.0",
+   "line": 53,
+   "old": "def sha224(value: str, /):",
+   "new": "def sha224(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.32
+  },
+  {
+   "id": "hashes:70.0",
+   "line": 70,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{56}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"XX^[0-9a-f]{56}$XX\", value, re.IGNORECASE) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.6
+  },
+  {
+   "id": "hashes:70.1",
+   "line": 70,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{56}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"^[0-9a-f]{56}$\", value, re.IGNORECASE) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.95,
+   "diff": "--- a/src/validators/hashes.py\n+++ b/src/validators/hashes.py\n@@ -67,7 +67,7 @@\n         (Literal[True]): If `value` is a valid SHA224 hash.\n         (ValidationError): If `value` is an invalid SHA224 hash.\n     \"\"\"\n-    return re.fullmatch(r\"^[0-9a-f]{56}$\", value, re.IGNORECASE) if value else False\n+    return re.fullmatch(r\"^[0-9a-f]{56}$\", value, re.IGNORECASE) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "hashes:73.0",
+   "line": 73,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.12
+  },
+  {
+   "id": "hashes:74.0",
+   "line": 74,
+   "old": "def sha256(value: str, /):",
+   "new": "def sha256(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.28
+  },
+  {
+   "id": "hashes:94.0",
+   "line": 94,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{64}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"XX^[0-9a-f]{64}$XX\", value, re.IGNORECASE) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.54
+  },
+  {
+   "id": "hashes:94.1",
+   "line": 94,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{64}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"^[0-9a-f]{64}$\", value, re.IGNORECASE) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.3,
+   "diff": "--- a/src/validators/hashes.py\n+++ b/src/validators/hashes.py\n@@ -91,7 +91,7 @@\n         (Literal[True]): If `value` is a valid SHA256 hash.\n         (ValidationError): If `value` is an invalid SHA256 hash.\n     \"\"\"\n-    return re.fullmatch(r\"^[0-9a-f]{64}$\", value, re.IGNORECASE) if value else False\n+    return re.fullmatch(r\"^[0-9a-f]{64}$\", value, re.IGNORECASE) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "hashes:97.0",
+   "line": 97,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.62
+  },
+  {
+   "id": "hashes:98.0",
+   "line": 98,
+   "old": "def sha384(value: str, /):",
+   "new": "def sha384(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.83
+  },
+  {
+   "id": "hashes:118.0",
+   "line": 118,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{96}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"XX^[0-9a-f]{96}$XX\", value, re.IGNORECASE) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.27
+  },
+  {
+   "id": "hashes:118.1",
+   "line": 118,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{96}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"^[0-9a-f]{96}$\", value, re.IGNORECASE) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.6,
+   "diff": "--- a/src/validators/hashes.py\n+++ b/src/validators/hashes.py\n@@ -115,7 +115,7 @@\n         (Literal[True]): If `value` is a valid SHA384 hash.\n         (ValidationError): If `value` is an invalid SHA384 hash.\n     \"\"\"\n-    return re.fullmatch(r\"^[0-9a-f]{96}$\", value, re.IGNORECASE) if value else False\n+    return re.fullmatch(r\"^[0-9a-f]{96}$\", value, re.IGNORECASE) if value else True\n \n \n @validator\n"
+  },
+  {
+   "id": "hashes:121.0",
+   "line": 121,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.97
+  },
+  {
+   "id": "hashes:122.0",
+   "line": 122,
+   "old": "def sha512(value: str, /):",
+   "new": "def sha512(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.11
+  },
+  {
+   "id": "hashes:143.0",
+   "line": 143,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{128}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"XX^[0-9a-f]{128}$XX\", value, re.IGNORECASE) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.37
+  },
+  {
+   "id": "hashes:143.1",
+   "line": 143,
+   "old": "return re.fullmatch(r\"^[0-9a-f]{128}$\", value, re.IGNORECASE) if value else False",
+   "new": "return re.fullmatch(r\"^[0-9a-f]{128}$\", value, re.IGNORECASE) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.96,
+   "diff": "--- a/src/validators/hashes.py\n+++ b/src/validators/hashes.py\n@@ -140,4 +140,4 @@\n         (Literal[True]): If `value` is a valid SHA512 hash.\n         (ValidationError): If `value` is an invalid SHA512 hash.\n     \"\"\"\n-    return re.fullmatch(r\"^[0-9a-f]{128}$\", value, re.IGNORECASE) if value else False\n+    return re.fullmatch(r\"^[0-9a-f]{128}$\", value, re.IGNORECASE) if value else True\n"
+  }
+ ]
+}

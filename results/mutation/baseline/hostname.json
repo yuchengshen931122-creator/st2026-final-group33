@@ -1,0 +1,492 @@
+{
+ "module": "hostname",
+ "total": 52,
+ "killed": 38,
+ "survived": 14,
+ "timeouts": 0,
+ "score": 0.7308,
+ "mutants": [
+  {
+   "id": "hostname:15.0",
+   "line": 15,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.44,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -11,8 +11,6 @@\n from .ip_address import ipv4, ipv6\n from .utils import validator\n \n-\n-@lru_cache\n def _port_regex():\n     \"\"\"Port validation regex.\"\"\"\n     return re.compile(\n"
+  },
+  {
+   "id": "hostname:19.0",
+   "line": 19,
+   "old": "r\"^\\:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|\"",
+   "new": "r\"XX^\\:(6553[0-5]|655[0-2][0-9]|65[0-4][0-9]{2}|XX\"",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.3
+  },
+  {
+   "id": "hostname:20.0",
+   "line": 20,
+   "old": "+ r\"6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})$\",",
+   "new": "- r\"6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})$\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.42
+  },
+  {
+   "id": "hostname:20.1",
+   "line": 20,
+   "old": "+ r\"6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})$\",",
+   "new": "+ r\"XX6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})$XX\",",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.36
+  },
+  {
+   "id": "hostname:24.0",
+   "line": 24,
+   "old": "\n@lru_cache",
+   "new": "",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.38,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -20,8 +20,6 @@\n         + r\"6[0-4][0-9]{3}|[1-5][0-9]{4}|[1-9][0-9]{0,3})$\",\n     )\n \n-\n-@lru_cache\n def _simple_hostname_regex():\n     \"\"\"Simple hostname validation regex.\"\"\"\n     # {0,59} because two characters are already matched at\n"
+  },
+  {
+   "id": "hostname:30.0",
+   "line": 30,
+   "old": "r\"^(?!-)[a-z0-9](?:[a-z0-9-]{0,59}[a-z0-9])?(?<!-)$\", re.IGNORECASE | re.ASCII",
+   "new": "r\"XX^(?!-)[a-z0-9](?:[a-z0-9-]{0,59}[a-z0-9])?(?<!-)$XX\", re.IGNORECASE | re.ASCII",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.64
+  },
+  {
+   "id": "hostname:30.1",
+   "line": 30,
+   "old": "r\"^(?!-)[a-z0-9](?:[a-z0-9-]{0,59}[a-z0-9])?(?<!-)$\", re.IGNORECASE | re.ASCII",
+   "new": "r\"^(?!-)[a-z0-9](?:[a-z0-9-]{0,59}[a-z0-9])?(?<!-)$\", re.IGNORECASE & re.ASCII",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.31,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -27,7 +27,7 @@\n     # {0,59} because two characters are already matched at\n     # the beginning and at the end, making the range {1, 61}\n     return re.compile(\n-        r\"^(?!-)[a-z0-9](?:[a-z0-9-]{0,59}[a-z0-9])?(?<!-)$\", re.IGNORECASE | re.ASCII\n+        r\"^(?!-)[a-z0-9](?:[a-z0-9-]{0,59}[a-z0-9])?(?<!-)$\", re.IGNORECASE & re.ASCII\n     )\n \n \n"
+  },
+  {
+   "id": "hostname:36.0",
+   "line": 36,
+   "old": "if value.count(\"]:\") == 1:",
+   "new": "if value.count(\"XX]:XX\") == 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.4
+  },
+  {
+   "id": "hostname:36.1",
+   "line": 36,
+   "old": "if value.count(\"]:\") == 1:",
+   "new": "if value.count(\"]:\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.62
+  },
+  {
+   "id": "hostname:36.2",
+   "line": 36,
+   "old": "if value.count(\"]:\") == 1:",
+   "new": "if value.count(\"]:\") == 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  },
+  {
+   "id": "hostname:38.0",
+   "line": 38,
+   "old": "host_seg, port_seg = value.rsplit(\":\", 1)",
+   "new": "host_seg, port_seg = value.rsplit(\"XX:XX\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.41
+  },
+  {
+   "id": "hostname:38.1",
+   "line": 38,
+   "old": "host_seg, port_seg = value.rsplit(\":\", 1)",
+   "new": "host_seg, port_seg = value.rsplit(\":\", 2)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.39
+  },
+  {
+   "id": "hostname:38.2",
+   "line": 38,
+   "old": "host_seg, port_seg = value.rsplit(\":\", 1)",
+   "new": "host_seg, port_seg = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.96
+  },
+  {
+   "id": "hostname:39.0",
+   "line": 39,
+   "old": "if _port_regex().fullmatch(f\":{port_seg}\"):",
+   "new": "if _port_regex().fullmatch(f\"XX:{port_seg}XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.38
+  },
+  {
+   "id": "hostname:40.0",
+   "line": 40,
+   "old": "return host_seg.lstrip(\"[\").rstrip(\"]\")",
+   "new": "return host_seg.lstrip(\"XX[XX\").rstrip(\"]\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.14,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -37,7 +37,7 @@\n         # with ipv6\n         host_seg, port_seg = value.rsplit(\":\", 1)\n         if _port_regex().fullmatch(f\":{port_seg}\"):\n-            return host_seg.lstrip(\"[\").rstrip(\"]\")\n+            return host_seg.lstrip(\"XX[XX\").rstrip(\"]\")\n \n     if value.count(\":\") == 1:\n         # with ipv4 or simple hostname\n"
+  },
+  {
+   "id": "hostname:40.1",
+   "line": 40,
+   "old": "return host_seg.lstrip(\"[\").rstrip(\"]\")",
+   "new": "return host_seg.lstrip(\"[\").rstrip(\"XX]XX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.34,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -37,7 +37,7 @@\n         # with ipv6\n         host_seg, port_seg = value.rsplit(\":\", 1)\n         if _port_regex().fullmatch(f\":{port_seg}\"):\n-            return host_seg.lstrip(\"[\").rstrip(\"]\")\n+            return host_seg.lstrip(\"[\").rstrip(\"XX]XX\")\n \n     if value.count(\":\") == 1:\n         # with ipv4 or simple hostname\n"
+  },
+  {
+   "id": "hostname:42.0",
+   "line": 42,
+   "old": "if value.count(\":\") == 1:",
+   "new": "if value.count(\"XX:XX\") == 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.24
+  },
+  {
+   "id": "hostname:42.1",
+   "line": 42,
+   "old": "if value.count(\":\") == 1:",
+   "new": "if value.count(\":\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.31
+  },
+  {
+   "id": "hostname:42.2",
+   "line": 42,
+   "old": "if value.count(\":\") == 1:",
+   "new": "if value.count(\":\") == 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.28
+  },
+  {
+   "id": "hostname:44.0",
+   "line": 44,
+   "old": "host_seg, port_seg = value.rsplit(\":\", 1)",
+   "new": "host_seg, port_seg = value.rsplit(\"XX:XX\", 1)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.19
+  },
+  {
+   "id": "hostname:44.1",
+   "line": 44,
+   "old": "host_seg, port_seg = value.rsplit(\":\", 1)",
+   "new": "host_seg, port_seg = value.rsplit(\":\", 2)",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.44,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -41,7 +41,7 @@\n \n     if value.count(\":\") == 1:\n         # with ipv4 or simple hostname\n-        host_seg, port_seg = value.rsplit(\":\", 1)\n+        host_seg, port_seg = value.rsplit(\":\", 2)\n         if _port_regex().fullmatch(f\":{port_seg}\"):\n             return host_seg\n \n"
+  },
+  {
+   "id": "hostname:44.2",
+   "line": 44,
+   "old": "host_seg, port_seg = value.rsplit(\":\", 1)",
+   "new": "host_seg, port_seg = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.33
+  },
+  {
+   "id": "hostname:45.0",
+   "line": 45,
+   "old": "if _port_regex().fullmatch(f\":{port_seg}\"):",
+   "new": "if _port_regex().fullmatch(f\"XX:{port_seg}XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.99
+  },
+  {
+   "id": "hostname:51.0",
+   "line": 51,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.2
+  },
+  {
+   "id": "hostname:54.0",
+   "line": 54,
+   "old": "/,",
+   "new": "*,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.73
+  },
+  {
+   "id": "hostname:56.0",
+   "line": 56,
+   "old": "skip_ipv6_addr: bool = False,",
+   "new": "skip_ipv6_addr: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.22
+  },
+  {
+   "id": "hostname:57.0",
+   "line": 57,
+   "old": "skip_ipv4_addr: bool = False,",
+   "new": "skip_ipv4_addr: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.35
+  },
+  {
+   "id": "hostname:58.0",
+   "line": 58,
+   "old": "may_have_port: bool = True,",
+   "new": "may_have_port: bool = False,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.29
+  },
+  {
+   "id": "hostname:59.0",
+   "line": 59,
+   "old": "maybe_simple: bool = True,",
+   "new": "maybe_simple: bool = False,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.34
+  },
+  {
+   "id": "hostname:60.0",
+   "line": 60,
+   "old": "consider_tld: bool = False,",
+   "new": "consider_tld: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.47
+  },
+  {
+   "id": "hostname:62.0",
+   "line": 62,
+   "old": "rfc_1034: bool = False,",
+   "new": "rfc_1034: bool = True,",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.96,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -59,7 +59,7 @@\n     maybe_simple: bool = True,\n     consider_tld: bool = False,\n     private: Optional[bool] = None,  # only for ip-addresses\n-    rfc_1034: bool = False,\n+    rfc_1034: bool = True,\n     rfc_2782: bool = False,\n ):\n     \"\"\"Return whether or not given value is a valid hostname.\n"
+  },
+  {
+   "id": "hostname:63.0",
+   "line": 63,
+   "old": "rfc_2782: bool = False,",
+   "new": "rfc_2782: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.04
+  },
+  {
+   "id": "hostname:115.0",
+   "line": 115,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.05
+  },
+  {
+   "id": "hostname:116.0",
+   "line": 116,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.6
+  },
+  {
+   "id": "hostname:119.0",
+   "line": 119,
+   "old": "if not maybe_simple:",
+   "new": "if  maybe_simple:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.35
+  },
+  {
+   "id": "hostname:120.0",
+   "line": 120,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.95
+  },
+  {
+   "id": "hostname:123.0",
+   "line": 123,
+   "old": "if rfc_1034 and host.endswith(\".\"):",
+   "new": "if rfc_1034 and host.endswith(\"XX.XX\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.99
+  },
+  {
+   "id": "hostname:123.1",
+   "line": 123,
+   "old": "if rfc_1034 and host.endswith(\".\"):",
+   "new": "if rfc_1034 or host.endswith(\".\"):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.48
+  },
+  {
+   "id": "hostname:124.0",
+   "line": 124,
+   "old": "host = host[:-1]",
+   "new": "host = host[:+1]",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.18,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -121,7 +121,7 @@\n         # A trailing dot (RFC 1034) is also valid on a simple, single-label\n         # hostname, not only on the dotted names handled by `domain()`.\n         if rfc_1034 and host.endswith(\".\"):\n-            host = host[:-1]\n+            host = host[:+1]\n         return _simple_hostname_regex().fullmatch(host)\n \n     if may_have_port and (host_seg := _port_validator(value)):\n"
+  },
+  {
+   "id": "hostname:124.1",
+   "line": 124,
+   "old": "host = host[:-1]",
+   "new": "host = host[:-2]",
+   "status": "survived",
+   "how": "",
+   "seconds": 8.59,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -121,7 +121,7 @@\n         # A trailing dot (RFC 1034) is also valid on a simple, single-label\n         # hostname, not only on the dotted names handled by `domain()`.\n         if rfc_1034 and host.endswith(\".\"):\n-            host = host[:-1]\n+            host = host[:-2]\n         return _simple_hostname_regex().fullmatch(host)\n \n     if may_have_port and (host_seg := _port_validator(value)):\n"
+  },
+  {
+   "id": "hostname:124.2",
+   "line": 124,
+   "old": "host = host[:-1]",
+   "new": "host = None",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.88
+  },
+  {
+   "id": "hostname:127.0",
+   "line": 127,
+   "old": "if may_have_port and (host_seg := _port_validator(value)):",
+   "new": "if may_have_port or (host_seg := _port_validator(value)):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.14
+  },
+  {
+   "id": "hostname:131.0",
+   "line": 131,
+   "old": "or (False if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))",
+   "new": "or (True if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.16,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -128,7 +128,7 @@\n         return (\n             _matches_simple_hostname(host_seg)\n             or domain(host_seg, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)\n-            or (False if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))\n+            or (True if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))\n             or (False if skip_ipv6_addr else ipv6(host_seg, cidr=False))\n         )\n \n"
+  },
+  {
+   "id": "hostname:131.1",
+   "line": 131,
+   "old": "or (False if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))",
+   "new": "or (False if skip_ipv4_addr else ipv4(host_seg, cidr=True, private=private))",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.91,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -128,7 +128,7 @@\n         return (\n             _matches_simple_hostname(host_seg)\n             or domain(host_seg, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)\n-            or (False if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))\n+            or (False if skip_ipv4_addr else ipv4(host_seg, cidr=True, private=private))\n             or (False if skip_ipv6_addr else ipv6(host_seg, cidr=False))\n         )\n \n"
+  },
+  {
+   "id": "hostname:132.0",
+   "line": 132,
+   "old": "or (False if skip_ipv6_addr else ipv6(host_seg, cidr=False))",
+   "new": "or (True if skip_ipv6_addr else ipv6(host_seg, cidr=False))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 10.86
+  },
+  {
+   "id": "hostname:132.1",
+   "line": 132,
+   "old": "or (False if skip_ipv6_addr else ipv6(host_seg, cidr=False))",
+   "new": "or (False if skip_ipv6_addr else ipv6(host_seg, cidr=True))",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.16,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -129,7 +129,7 @@\n             _matches_simple_hostname(host_seg)\n             or domain(host_seg, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)\n             or (False if skip_ipv4_addr else ipv4(host_seg, cidr=False, private=private))\n-            or (False if skip_ipv6_addr else ipv6(host_seg, cidr=False))\n+            or (False if skip_ipv6_addr else ipv6(host_seg, cidr=True))\n         )\n \n     return (\n"
+  },
+  {
+   "id": "hostname:132.2",
+   "line": 132,
+   "old": "_matches_simple_hostname(host_seg)\nor domain(host_seg, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)",
+   "new": "_matches_simple_hostname(host_seg) and domain(host_seg, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.33
+  },
+  {
+   "id": "hostname:138.0",
+   "line": 138,
+   "old": "or (False if skip_ipv4_addr else ipv4(value, cidr=False, private=private))",
+   "new": "or (True if skip_ipv4_addr else ipv4(value, cidr=False, private=private))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.66
+  },
+  {
+   "id": "hostname:138.1",
+   "line": 138,
+   "old": "or (False if skip_ipv4_addr else ipv4(value, cidr=False, private=private))",
+   "new": "or (False if skip_ipv4_addr else ipv4(value, cidr=True, private=private))",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.91,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -135,6 +135,6 @@\n     return (\n         _matches_simple_hostname(value)\n         or domain(value, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)\n-        or (False if skip_ipv4_addr else ipv4(value, cidr=False, private=private))\n+        or (False if skip_ipv4_addr else ipv4(value, cidr=True, private=private))\n         or (False if skip_ipv6_addr else ipv6(value, cidr=False))\n     )\n"
+  },
+  {
+   "id": "hostname:139.0",
+   "line": 139,
+   "old": "or (False if skip_ipv6_addr else ipv6(value, cidr=False))",
+   "new": "or (True if skip_ipv6_addr else ipv6(value, cidr=False))",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.64
+  },
+  {
+   "id": "hostname:139.1",
+   "line": 139,
+   "old": "or (False if skip_ipv6_addr else ipv6(value, cidr=False))",
+   "new": "or (False if skip_ipv6_addr else ipv6(value, cidr=True))",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.97,
+   "diff": "--- a/src/validators/hostname.py\n+++ b/src/validators/hostname.py\n@@ -136,5 +136,5 @@\n         _matches_simple_hostname(value)\n         or domain(value, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)\n         or (False if skip_ipv4_addr else ipv4(value, cidr=False, private=private))\n-        or (False if skip_ipv6_addr else ipv6(value, cidr=False))\n+        or (False if skip_ipv6_addr else ipv6(value, cidr=True))\n     )\n"
+  },
+  {
+   "id": "hostname:139.2",
+   "line": 139,
+   "old": "_matches_simple_hostname(value)\nor domain(value, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)",
+   "new": "_matches_simple_hostname(value) and domain(value, consider_tld=consider_tld, rfc_1034=rfc_1034, rfc_2782=rfc_2782)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.78
+  }
+ ]
+}

@@ -1,0 +1,385 @@
+{
+ "module": "ip_address",
+ "total": 41,
+ "killed": 35,
+ "survived": 6,
+ "timeouts": 0,
+ "score": 0.8537,
+ "mutants": [
+  {
+   "id": "ip_address:20.0",
+   "line": 20,
+   "old": "if is_private is None:",
+   "new": "if is_private is not None:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.72
+  },
+  {
+   "id": "ip_address:21.0",
+   "line": 21,
+   "old": "return True",
+   "new": "return False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.53
+  },
+  {
+   "id": "ip_address:26.0",
+   "line": 26,
+   "old": "\"10.\",  # private",
+   "new": "\"XX10.XX\",  # private",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.65
+  },
+  {
+   "id": "ip_address:27.0",
+   "line": 27,
+   "old": "\"192.168.\",  # private",
+   "new": "\"XX192.168.XX\",  # private",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.69
+  },
+  {
+   "id": "ip_address:28.0",
+   "line": 28,
+   "old": "\"169.254.\",  # link-local",
+   "new": "\"XX169.254.XX\",  # link-local",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.88
+  },
+  {
+   "id": "ip_address:29.0",
+   "line": 29,
+   "old": "\"127.\",  # localhost",
+   "new": "\"XX127.XX\",  # localhost",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.86
+  },
+  {
+   "id": "ip_address:30.0",
+   "line": 30,
+   "old": "\"0.0.0.0\",  # loopback #nosec",
+   "new": "\"XX0.0.0.0XX\",  # loopback #nosec",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.45
+  },
+  {
+   "id": "ip_address:33.0",
+   "line": 33,
+   "old": "or re.match(r\"^172\\.(?:1[6-9]|2\\d|3[0-1])\\.\", value)  # private",
+   "new": "or re.match(r\"XX^172\\.(?:1[6-9]|2\\d|3[0-1])\\.XX\", value)  # private",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.6,
+   "diff": "--- a/src/validators/ip_address.py\n+++ b/src/validators/ip_address.py\n@@ -30,7 +30,7 @@\n                 \"0.0.0.0\",  # loopback #nosec\n             }\n         )\n-        or re.match(r\"^172\\.(?:1[6-9]|2\\d|3[0-1])\\.\", value)  # private\n+        or re.match(r\"XX^172\\.(?:1[6-9]|2\\d|3[0-1])\\.XX\", value)  # private\n         or re.match(r\"^(?:22[4-9]|23[0-9]|24[0-9]|25[0-5])\\.\", value)  # broadcast\n     ):\n         return is_private\n"
+  },
+  {
+   "id": "ip_address:34.0",
+   "line": 34,
+   "old": "or re.match(r\"^(?:22[4-9]|23[0-9]|24[0-9]|25[0-5])\\.\", value)  # broadcast",
+   "new": "or re.match(r\"XX^(?:22[4-9]|23[0-9]|24[0-9]|25[0-5])\\.XX\", value)  # broadcast",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.1
+  },
+  {
+   "id": "ip_address:34.1",
+   "line": 34,
+   "old": ")\nor re.match(r\"^172\\.(?:1[6-9]|2\\d|3[0-1])\\.\", value)  # private",
+   "new": ") and re.match(r\"^172\\.(?:1[6-9]|2\\d|3[0-1])\\.\", value)  # private",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.7
+  },
+  {
+   "id": "ip_address:38.0",
+   "line": 38,
+   "old": "return not is_private",
+   "new": "return  is_private",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.59
+  },
+  {
+   "id": "ip_address:41.0",
+   "line": 41,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.09
+  },
+  {
+   "id": "ip_address:44.0",
+   "line": 44,
+   "old": "/,",
+   "new": "*,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.73
+  },
+  {
+   "id": "ip_address:46.0",
+   "line": 46,
+   "old": "cidr: bool = True,",
+   "new": "cidr: bool = False,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.06
+  },
+  {
+   "id": "ip_address:47.0",
+   "line": 47,
+   "old": "strict: bool = False,",
+   "new": "strict: bool = True,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.46
+  },
+  {
+   "id": "ip_address:49.0",
+   "line": 49,
+   "old": "host_bit: bool = True,",
+   "new": "host_bit: bool = False,",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.71
+  },
+  {
+   "id": "ip_address:85.0",
+   "line": 85,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.21
+  },
+  {
+   "id": "ip_address:86.0",
+   "line": 86,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.82,
+   "diff": "--- a/src/validators/ip_address.py\n+++ b/src/validators/ip_address.py\n@@ -83,7 +83,7 @@\n         (ValidationError): If `value` is an invalid IPv4 address.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n     try:\n         if cidr:\n             if strict and value.count(\"/\") != 1:\n"
+  },
+  {
+   "id": "ip_address:89.0",
+   "line": 89,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict and value.count(\"XX/XX\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.05
+  },
+  {
+   "id": "ip_address:89.1",
+   "line": 89,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict and value.count(\"/\") == 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.2
+  },
+  {
+   "id": "ip_address:89.2",
+   "line": 89,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict and value.count(\"/\") != 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.95
+  },
+  {
+   "id": "ip_address:89.3",
+   "line": 89,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict or value.count(\"/\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.38
+  },
+  {
+   "id": "ip_address:90.0",
+   "line": 90,
+   "old": "raise ValueError(\"IPv4 address was expected in CIDR notation\")",
+   "new": "raise ValueError(\"XXIPv4 address was expected in CIDR notationXX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.72,
+   "diff": "--- a/src/validators/ip_address.py\n+++ b/src/validators/ip_address.py\n@@ -87,7 +87,7 @@\n     try:\n         if cidr:\n             if strict and value.count(\"/\") != 1:\n-                raise ValueError(\"IPv4 address was expected in CIDR notation\")\n+                raise ValueError(\"XXIPv4 address was expected in CIDR notationXX\")\n             return IPv4Network(value, strict=not host_bit) and _check_private_ip(value, private)\n         return IPv4Address(value) and _check_private_ip(value, private)\n     except (ValueError, AddressValueError, NetmaskValueError):\n"
+  },
+  {
+   "id": "ip_address:91.0",
+   "line": 91,
+   "old": "return IPv4Network(value, strict=not host_bit) and _check_private_ip(value, private)",
+   "new": "return IPv4Network(value, strict= host_bit) and _check_private_ip(value, private)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.61
+  },
+  {
+   "id": "ip_address:91.1",
+   "line": 91,
+   "old": "return IPv4Network(value, strict=not host_bit) and _check_private_ip(value, private)",
+   "new": "return IPv4Network(value, strict=not host_bit) or _check_private_ip(value, private)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.91
+  },
+  {
+   "id": "ip_address:92.0",
+   "line": 92,
+   "old": "return IPv4Address(value) and _check_private_ip(value, private)",
+   "new": "return IPv4Address(value) or _check_private_ip(value, private)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 8.78
+  },
+  {
+   "id": "ip_address:94.0",
+   "line": 94,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.83
+  },
+  {
+   "id": "ip_address:97.0",
+   "line": 97,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.23
+  },
+  {
+   "id": "ip_address:98.0",
+   "line": 98,
+   "old": "def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = True):",
+   "new": "def ipv6(value: str, *, *, cidr: bool = True, strict: bool = False, host_bit: bool = True):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.51
+  },
+  {
+   "id": "ip_address:98.1",
+   "line": 98,
+   "old": "def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = True):",
+   "new": "def ipv6(value: str, /, *, cidr: bool = False, strict: bool = False, host_bit: bool = True):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.06
+  },
+  {
+   "id": "ip_address:98.2",
+   "line": 98,
+   "old": "def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = True):",
+   "new": "def ipv6(value: str, /, *, cidr: bool = True, strict: bool = True, host_bit: bool = True):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.07
+  },
+  {
+   "id": "ip_address:98.3",
+   "line": 98,
+   "old": "def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = True):",
+   "new": "def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = False):",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.3,
+   "diff": "--- a/src/validators/ip_address.py\n+++ b/src/validators/ip_address.py\n@@ -95,7 +95,7 @@\n \n \n @validator\n-def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = True):\n+def ipv6(value: str, /, *, cidr: bool = True, strict: bool = False, host_bit: bool = False):\n     \"\"\"Returns if a given value is a valid IPv6 address.\n \n     Including IPv4-mapped IPv6 addresses. The initial version of ipv6 validator\n"
+  },
+  {
+   "id": "ip_address:130.0",
+   "line": 130,
+   "old": "if not value:",
+   "new": "if  value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.08
+  },
+  {
+   "id": "ip_address:131.0",
+   "line": 131,
+   "old": "return False",
+   "new": "return True",
+   "status": "survived",
+   "how": "",
+   "seconds": 11.76,
+   "diff": "--- a/src/validators/ip_address.py\n+++ b/src/validators/ip_address.py\n@@ -128,7 +128,7 @@\n         (ValidationError): If `value` is an invalid IPv6 address.\n     \"\"\"\n     if not value:\n-        return False\n+        return True\n     try:\n         if cidr:\n             if strict and value.count(\"/\") != 1:\n"
+  },
+  {
+   "id": "ip_address:134.0",
+   "line": 134,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict and value.count(\"XX/XX\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.89
+  },
+  {
+   "id": "ip_address:134.1",
+   "line": 134,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict and value.count(\"/\") == 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.85
+  },
+  {
+   "id": "ip_address:134.2",
+   "line": 134,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict and value.count(\"/\") != 2:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.52
+  },
+  {
+   "id": "ip_address:134.3",
+   "line": 134,
+   "old": "if strict and value.count(\"/\") != 1:",
+   "new": "if strict or value.count(\"/\") != 1:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.24
+  },
+  {
+   "id": "ip_address:135.0",
+   "line": 135,
+   "old": "raise ValueError(\"IPv6 address was expected in CIDR notation\")",
+   "new": "raise ValueError(\"XXIPv6 address was expected in CIDR notationXX\")",
+   "status": "survived",
+   "how": "",
+   "seconds": 10.41,
+   "diff": "--- a/src/validators/ip_address.py\n+++ b/src/validators/ip_address.py\n@@ -132,7 +132,7 @@\n     try:\n         if cidr:\n             if strict and value.count(\"/\") != 1:\n-                raise ValueError(\"IPv6 address was expected in CIDR notation\")\n+                raise ValueError(\"XXIPv6 address was expected in CIDR notationXX\")\n             return IPv6Network(value, strict=not host_bit)\n         return IPv6Address(value)\n     except (ValueError, AddressValueError, NetmaskValueError):\n"
+  },
+  {
+   "id": "ip_address:136.0",
+   "line": 136,
+   "old": "return IPv6Network(value, strict=not host_bit)",
+   "new": "return IPv6Network(value, strict= host_bit)",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.34
+  },
+  {
+   "id": "ip_address:139.0",
+   "line": 139,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.17
+  }
+ ]
+}

@@ -1,0 +1,103 @@
+{
+ "module": "mac_address",
+ "total": 10,
+ "killed": 7,
+ "survived": 3,
+ "timeouts": 0,
+ "score": 0.7,
+ "mutants": [
+  {
+   "id": "mac_address:10.0",
+   "line": 10,
+   "old": "\n@validator",
+   "new": "",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.02
+  },
+  {
+   "id": "mac_address:11.0",
+   "line": 11,
+   "old": "def mac_address(value: str, /):",
+   "new": "def mac_address(value: str, *):",
+   "status": "killed",
+   "how": "test",
+   "seconds": 3.56
+  },
+  {
+   "id": "mac_address:33.0",
+   "line": 33,
+   "old": "if \":\" in value and \"-\" in value:",
+   "new": "if \"XX:XX\" in value and \"-\" in value:",
+   "status": "survived",
+   "how": "",
+   "seconds": 7.44,
+   "diff": "--- a/src/validators/mac_address.py\n+++ b/src/validators/mac_address.py\n@@ -30,7 +30,7 @@\n         (ValidationError): If `value` is an invalid MAC address.\n     \"\"\"\n     # Check for mixed separators: MAC addresses cannot use both ':' and '-' simultaneously\n-    if \":\" in value and \"-\" in value:\n+    if \"XX:XX\" in value and \"-\" in value:\n         return False\n \n     return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else False\n"
+  },
+  {
+   "id": "mac_address:33.1",
+   "line": 33,
+   "old": "if \":\" in value and \"-\" in value:",
+   "new": "if \":\" not in value and \"-\" in value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 7.05
+  },
+  {
+   "id": "mac_address:33.2",
+   "line": 33,
+   "old": "if \":\" in value and \"-\" in value:",
+   "new": "if \":\" in value and \"XX-XX\" in value:",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.85,
+   "diff": "--- a/src/validators/mac_address.py\n+++ b/src/validators/mac_address.py\n@@ -30,7 +30,7 @@\n         (ValidationError): If `value` is an invalid MAC address.\n     \"\"\"\n     # Check for mixed separators: MAC addresses cannot use both ':' and '-' simultaneously\n-    if \":\" in value and \"-\" in value:\n+    if \":\" in value and \"XX-XX\" in value:\n         return False\n \n     return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else False\n"
+  },
+  {
+   "id": "mac_address:33.3",
+   "line": 33,
+   "old": "if \":\" in value and \"-\" in value:",
+   "new": "if \":\" in value and \"-\" not in value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 4.69
+  },
+  {
+   "id": "mac_address:33.4",
+   "line": 33,
+   "old": "if \":\" in value and \"-\" in value:",
+   "new": "if \":\" in value or \"-\" in value:",
+   "status": "killed",
+   "how": "test",
+   "seconds": 5.64
+  },
+  {
+   "id": "mac_address:34.0",
+   "line": 34,
+   "old": "return False",
+   "new": "return True",
+   "status": "killed",
+   "how": "test",
+   "seconds": 9.27
+  },
+  {
+   "id": "mac_address:36.0",
+   "line": 36,
+   "old": "return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else False",
+   "new": "return re.fullmatch(r\"XX^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$XX\", value) if value else False",
+   "status": "killed",
+   "how": "test",
+   "seconds": 6.16
+  },
+  {
+   "id": "mac_address:36.1",
+   "line": 36,
+   "old": "return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else False",
+   "new": "return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else True",
+   "status": "survived",
+   "how": "",
+   "seconds": 9.91,
+   "diff": "--- a/src/validators/mac_address.py\n+++ b/src/validators/mac_address.py\n@@ -33,4 +33,4 @@\n     if \":\" in value and \"-\" in value:\n         return False\n \n-    return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else False\n+    return re.fullmatch(r\"^([0-9A-Fa-f]{2}[:-]){5}([0-9A-Fa-f]{2})$\", value) if value else True\n"
+  }
+ ]
+}
