@@ -502,15 +502,15 @@ November 2026 from the group leader's account, and one security report on 24 Nov
 
 | Finding | Ours | Older upstream item on the same subject |
 |---|---|---|
-| F-01 quoted pairs | issue #582, PR #585 | issue #580 and PR #581 by another contributor, opened 19 minutes earlier |
-| F-05 repeated brackets (e-mail part) | issue #583, PR #586 | PR #535 by a maintainer, 22 October; covers `email` and `hostname` |
-| scheme of a URI compared case-sensitively (module `uri`, outside the six targets) | issue #584, PR #587 | PR #538, 22 October |
-| F-09 `private` ignored for IPv6 hosts | Security discussion #591 | PRs #451 to #453, closed unmerged on 10 October |
+| F-01 quoted pairs | issue #582, PR #585 (closed by us) | issue #580 and PR #581 by another contributor, opened 19 minutes earlier |
+| F-05 repeated brackets (e-mail part) | issue #583, PR #586 (closed by us) | PR #535 by a project collaborator, 22 October; covers `email` and `hostname` |
+| scheme of a URI compared case-sensitively (module `uri`, outside the six targets) | issue #584, PR #587 (closed by us) | PR #538, 22 October |
+| F-09 `private` ignored for IPv6 hosts | Security discussion #591 (open) | PRs #451 to #453, closed unmerged on 10 October |
 
-Each pull request contains a fix and a regression test that fails before and passes
-after it, passes the project's own checks (pytest, ruff, pyright), and states that an AI
-assistant was used. None has been reviewed by a maintainer, so goal G2 ("at least one
-merged") is not met.
+Each pull request contained a fix and a regression test that fails before and passes
+after it, passed the project's own checks (pytest, ruff, pyright), and stated that an AI
+assistant was used. None was reviewed by a maintainer, and none is merged, so goal G2
+("at least one merged") is not met.
 
 The second review showed that this part of the project was done poorly. The three pairs
 of 21 November were sent without a search of the tracker, and each repeats an item that
@@ -519,13 +519,29 @@ same pattern in `url.py`, which would make `url()` accept a backslash and a doub
 in the user name, against RFC 3986. #586 would newly accept `user@[2001:db8::1%]]`. A
 duplicate costs volunteer maintainers time, and a duplicate with a fault costs more.
 
-What follows from this is written out in `docs/upstream/pending-corrections.md`: close
-the three pairs in favour of the older items, with the two faults named, and add the
-history to #591. These are public comments under a team member's account; they had not
-been posted when this report was built. Three further reports that had been drafted
-(F-04, F-08 and the `hostname` part of F-05) were deleted when the search found open
-pull requests for them. One draft remains, the missing length checks of `card_number`
-(F-11, F-12), for which we found no upstream item.
+We corrected this on 24 November. Both faults were first confirmed by running upstream
+`master`, our branches and the older pull requests side by side. Then the three pairs
+were closed, each with a comment that points to the older item and names the fault, and
+the history was added to #591 (`docs/upstream/corrections.md` has the texts and links).
+Three further reports that had been drafted (F-04, F-08 and the `hostname` part of F-05)
+were deleted when the search found open pull requests for them.
+
+Finally we prepared three contributions the way this should have been done from the
+start: search the tracker first, one problem per pull request, regression tests, and
+upstream's own tool chain (pytest, Ruff, Pyright, Bandit) before anything is sent.
+
+| Finding | Prepared pull request | Why this one |
+|---|---|---|
+| F-09 | apply `private` to IPv6 hosts in `hostname()` and `url()`; 45 new test cases | the single pull request the maintainer asked for when closing #451 to #453; IPv4 behaviour untouched |
+| F-13 | reject IDN labels that start or end with a hyphen; 19 new test cases | no upstream item, open or closed |
+| F-11, F-12 | reject card numbers of fewer than 8 or more than 19 digits; 9 new test cases | no upstream item, open or closed |
+
+Each branch passes upstream's full suite and checks, merges without conflict with every
+open upstream pull request that touches the same files, and makes exactly the
+strict-xfail tests of its finding pass when our own tests are run against the patched
+library (6, 4 and 5 cases), with everything else unchanged. The branches, patches and
+descriptions are in `docs/upstream/prepared/`; `docs/upstream/README.md` records whether
+they have been opened. Whether they are merged is the maintainers' decision.
 
 ### Independent second review
 
@@ -663,7 +679,7 @@ equivalence verdicts) was, at the group leader's direction, carried out by two
 independent AI agent sessions instead, one for each member's part. It is recorded as an
 AI review (Section 4.8 and `docs/review/`), not as the members' own work, and nothing in
 the repository is committed or signed in their names. What remains for the members
-themselves is to read the two review reports, to decide about the upstream corrections
+themselves is to read the two review reports, to follow the upstream pull requests
 (Section 4.7) and to present the work; `docs/TEAM_REVIEW.zh-TW.md` is a guide to the
 material.
 

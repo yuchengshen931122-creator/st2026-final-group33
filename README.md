@@ -151,9 +151,14 @@ the report describe this in full.
 
 Three issues with fix pull requests were opened in python-validators/validators on 21
 November 2026 (#582/#585, #583/#586, #584/#587), and finding F-09 was raised in its
-Security discussions on 24 November (#591). None is merged. The second review found that
-each of the three pairs repeats an older upstream item (#580/#581, #535, #538) and that
-two of the pull requests have a fault; the corrections are written out in
-[`docs/upstream/pending-corrections.md`](docs/upstream/pending-corrections.md) and wait
-for the account owner's decision. [`docs/upstream/README.md`](docs/upstream/README.md)
-lists what was sent, what upstream already knew, and the one report still in draft.
+Security discussions on 24 November (#591). The second review found that each of the
+three pairs repeated an older upstream item (#580/#581, #535, #538) and that two of the
+pull requests had a fault. We closed all three on 24 November with a comment that says
+so ([`docs/upstream/corrections.md`](docs/upstream/corrections.md)).
+
+Three fixes are prepared the way it should have been done: tracker searched first, one
+problem each, regression tests, upstream's own checks passed
+([`docs/upstream/prepared/`](docs/upstream/prepared/README.md)): the `private` flag for
+IPv6 hosts (F-09, the pull request a maintainer asked for), IDN labels with a hyphen at
+either end (F-13) and the length of card numbers (F-11, F-12).
+[`docs/upstream/README.md`](docs/upstream/README.md) records what has been opened.
