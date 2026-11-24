@@ -17,6 +17,8 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-11-24 | Reproduction from a fresh clone in a fresh virtual environment: lint, 921 test cases, 21 findings, kill matrix (69 of 119), coverage, cross-check with `mutmut run` and the full baseline (2,778 of 2,778 verdicts identical) | `python -m pipeline.*` as listed in the README; CI run on `main` |
 | 2026-11-24 | Second, independent review by two fresh AI agent sessions (measurement and survivors; findings, upstream reports, LLM test review, test design): 188 items checked, 20 disagreements, 3 unsure | `docs/review/mutation-review.md`, `docs/review/findings-and-llm-review.md` |
 | 2026-11-24 | Follow-up of the review: 4 more LLM tests rejected and the same assertions removed from the specification track; 7 follow-up tests (`tests/review/`) kill 8 more survivors; 4 equivalence verdicts limited to current CPython; findings F-01, F-02, F-06, F-21 corrected; 8 findings marked as known upstream; three duplicate drafts deleted; cross-check made mutant by mutant and re-run (140 of 140 identical); report and slides rebuilt | `docs/review/summary.json`, `llm/REVIEW.md`, `docs/findings.md`, `docs/upstream/README.md`, `results/crosscheck.json` |
+| 2026-11-24 | Upstream corrections posted: our three duplicate issue and pull-request pairs (#582/#585, #583/#586, #584/#587) closed with comments that point to the older items and name the two faults; history added to discussion #591 | `docs/upstream/corrections.md` |
+| 2026-11-24 | Three upstream fixes prepared on local branches (F-09 `private` for IPv6 hosts; F-13 IDN labels with an edge hyphen; F-11 and F-12 card number length), each with tests, checked with upstream's pytest, Ruff, Pyright and Bandit, and tested for merge conflicts with the open upstream pull requests | `docs/upstream/prepared/` |
 
 ## Test results over time
 
@@ -36,10 +38,8 @@ killed is not killed any more.
 
 ## Open
 
-- Upstream: the corrections in [`docs/upstream/pending-corrections.md`](upstream/pending-corrections.md)
-  (close our three duplicate issue and pull-request pairs in favour of the older items, add
-  the history to discussion #591) and the draft about the length of card numbers are public
-  posts under a team member's account and wait for that person's decision.
+- Upstream: the three prepared pull requests in [`docs/upstream/prepared/`](upstream/prepared/README.md)
+  are opened on the account owner's go-ahead; after that they wait for a maintainer.
 - No review decision has been confirmed by hand by a team member. The second review was
   made by AI agents (`docs/review/`); [`docs/TEAM_REVIEW.zh-TW.md`](TEAM_REVIEW.zh-TW.md)
   says how a member can spot-check and record it under their own name (issue #19).

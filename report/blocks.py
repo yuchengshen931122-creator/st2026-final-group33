@@ -229,8 +229,9 @@ def b_goals() -> str:
         [
             "G2",
             "≥ 3 upstream pull requests, ≥ 1 merged",
-            "3 issues with fix pull requests and 1 security report were sent; each repeats or "
-            "follows an older upstream item, none is merged (Section 4.7)",
+            "3 issues with fix pull requests were sent and later closed by us as duplicates of "
+            "older upstream items; 1 security report is open; 3 new pull requests are prepared "
+            "(Section 4.7). None merged",
             "not met",
         ],
         [

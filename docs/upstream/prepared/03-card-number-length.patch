@@ -1,0 +1,96 @@
+From b0d62fdccc925d603cd97b02aa9e5bfd1bff12ef Mon Sep 17 00:00:00 2001
+From: Group33 (author identity is set when the branch is pushed)
+ <300126469+yuchengshen931122-creator@users.noreply.github.com>
+Date: Tue, 24 Nov 2026 08:46:59 +0800
+Subject: [PATCH] Reject card numbers of impossible length in card_number()
+
+card_number() only computed the Luhn checksum, so any string of digits with a
+matching check digit was a valid card number, whatever its length:
+
+    card_number("0")                     # True
+    card_number("18")                    # True
+    card_number("62123456789012345676")  # True (20 digits)
+
+A card number has at most 19 digits and, made of an issuer identification
+number, an account number and a check digit, at least 8. Numbers outside that
+range are now rejected before the checksum. The brand validators already
+check their own length and are not affected.
+
+Co-Authored-By: Claude Fable 5.2 <noreply@anthropic.com>
+---
+ src/validators/card.py |  9 ++++++++-
+ tests/test_card.py     | 24 ++++++++++++++++++++++++
+ 2 files changed, 32 insertions(+), 1 deletion(-)
+
+diff --git a/src/validators/card.py b/src/validators/card.py
+index 484a9dc..2538f5e 100644
+--- a/src/validators/card.py
++++ b/src/validators/card.py
+@@ -11,7 +11,8 @@ from .utils import validator
+ def card_number(value: str, /):
+     """Return whether or not given value is a valid generic card number.
+ 
+-    This validator is based on [Luhn's algorithm][1].
++    This validator is based on [Luhn's algorithm][1]. Numbers of fewer than 8
++    or more than 19 digits are rejected, since no card number has such a length.
+ 
+     [1]: https://github.com/mmcloughlin/luhn
+ 
+@@ -20,6 +21,8 @@ def card_number(value: str, /):
+         True
+         >>> card_number('4242424242424241')
+         ValidationError(func=card_number, args={'value': '4242424242424241'})
++        >>> card_number('18')
++        ValidationError(func=card_number, args={'value': '18'})
+ 
+     Args:
+         value:
+@@ -31,6 +34,10 @@ def card_number(value: str, /):
+     """
+     if not value:
+         return False
++    if not 8 <= len(value) <= 19:
++        # an issuer identification number, an account number and a check digit
++        # take at least 8 digits; the longest card number has 19
++        return False
+     try:
+         digits = list(map(int, value))
+         odd_sum = sum(digits[-1::-2])
+diff --git a/tests/test_card.py b/tests/test_card.py
+index c17f5d9..e6b3240 100644
+--- a/tests/test_card.py
++++ b/tests/test_card.py
+@@ -43,6 +43,30 @@ def test_returns_true_on_valid_card_number(value: str):
+     assert card_number(value)
+ 
+ 
++# every value below passes the Luhn check, so only its length decides
++@pytest.mark.parametrize("value", ["40128886", "6212345678901234569"])
++def test_returns_true_on_card_number_of_shortest_and_longest_length(value: str):
++    """Test returns true on card numbers of 8 and of 19 digits."""
++    assert card_number(value)
++
++
++@pytest.mark.parametrize(
++    "value",
++    [
++        "0",
++        "00",
++        "18",
++        "0000000",
++        "4012886",
++        "62123456789012345676",
++        "00000000000000000000000000000000",
++    ],
++)
++def test_returns_failed_validation_on_card_number_of_impossible_length(value: str):
++    """Test returns failed validation on card numbers of fewer than 8 or more than 19 digits."""
++    assert isinstance(card_number(value), ValidationError)
++
++
+ @pytest.mark.parametrize(
+     "value",
+     [
+-- 
+2.55.0.windows.2
+

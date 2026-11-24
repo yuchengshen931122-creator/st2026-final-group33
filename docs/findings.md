@@ -14,19 +14,19 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 
 | ID | Module | Class | Severity | Finding | Upstream |
 |---|---|---|---|---|---|
-| F-01 | email | defect | medium | A quoted pair is accepted only for backslash-TAB and backslash-dot | issue #582, PR #585 (open). Another contributor had reported the same regression 19 minutes earlier (issue #580, PR #581) |
+| F-01 | email | defect | medium | A quoted pair is accepted only for backslash-TAB and backslash-dot | issue #582 and PR #585, closed by us on 2026-11-24 in favour of issue #580 and PR #581, which another contributor had opened 19 minutes earlier for the same regression |
 | F-02 | email | defect | low | A space inside a quoted local part is rejected | not reported; no open upstream item found on 2026-11-24 |
 | F-03 | email | deviation | low | An @ inside a quoted local part is rejected | not reported (upstream decision, PR #515 closed) |
 | F-04 | email | defect | medium | The standard IPv6 address literal `[IPv6:...]` is rejected | already known: PR #526 (open since 2026-10-22; a maintainer intends to merge it). Not reported by us |
-| F-05 | email, hostname | defect | medium | Repeated or unbalanced brackets around an address are accepted | email: issue #583, PR #586 (open). Both parts are covered by the maintainers' earlier PR #535 (open since 2026-10-22) |
+| F-05 | email, hostname | defect | medium | Repeated or unbalanced brackets around an address are accepted | email: issue #583 and PR #586, closed by us on 2026-11-24 in favour of PR #535 (open since 2026-10-22), which covers both parts |
 | F-06 | email | defect | low | With `rfc_1034=True`, `email()` rejects the longest name once it carries the root dot, although it accepts the same name without the dot | not reported; no open upstream item found on 2026-11-24 |
 | F-07 | email, hostname | defect | medium | Brackets are accepted around a host that is not an IPv6 address (`hostname`) or not an address literal (`email`) | already known: covered by the maintainers' PR #535 (open since 2026-10-22). Not reported by us |
 | F-08 | hostname, email, url | defect | medium | A single-label host name of 62 or 63 characters is rejected | already known: PR #544 (open since 2026-10-23). Not reported by us |
-| F-09 | hostname, url | defect | high | `private=False` does not reject private or loopback IPv6 hosts | security discussion #591 (open, raised 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 |
+| F-09 | hostname, url | defect | high | `private=False` does not reject private or loopback IPv6 hosts | security discussion #591 (open, raised 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 with a request for a single reworked one; that pull request is prepared in docs/upstream/prepared/ |
 | F-10 | card | defect | medium | Non-ASCII digits are accepted in card numbers | already known: issue #567, PR #568 (open since 2026-11-14). Not reported by us |
-| F-11 | card | defect | low | `card_number` has no minimum length | not reported; no open upstream item found on 2026-11-24; draft in docs/upstream/ |
-| F-12 | card | defect | low | `card_number` has no maximum length | not reported; no open upstream item found on 2026-11-24; draft in docs/upstream/ |
-| F-13 | domain | defect | low | An internationalised label may start or end with a hyphen | not reported; no open upstream item found on 2026-11-24 |
+| F-11 | card | defect | low | `card_number` has no minimum length | not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/ |
+| F-12 | card | defect | low | `card_number` has no maximum length | not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/ |
+| F-13 | domain | defect | low | An internationalised label may start or end with a hyphen | not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/ |
 | F-14 | ip_address | deviation | low | A dotted netmask is accepted where CIDR notation is required | not reported; no open upstream item found on 2026-11-24 |
 | F-15 | url | deviation | low | An empty port is rejected | not reported; no open upstream item found on 2026-11-24 |
 | F-16 | url | defect | low | A percent sign without two hex digits is accepted | not reported; no open upstream item found on 2026-11-24 |
@@ -42,7 +42,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** RFC 5321 4.1.2: quoted-pairSMTP = %d92 %d32-126; RFC 5322 3.2.1
 - **Cause:** the character class `\\[\011.]` treats `.` as a literal dot (regression of upstream commit af69a68, 2024-04-02). The same line was changed in `url.py`, where it only makes `url()` stricter, in the direction of RFC 3986, so `url` is not affected
 - **Tests:** strict-xfail cases tagged BUG-EMAIL-1 in `tests/spec/`
-- **Upstream:** issue #582, PR #585 (open). Another contributor had reported the same regression 19 minutes earlier (issue #580, PR #581)
+- **Upstream:** issue #582 and PR #585, closed by us on 2026-11-24 in favour of issue #580 and PR #581, which another contributor had opened 19 minutes earlier for the same regression
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -90,7 +90,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** RFC 5321 4.1.3 (one bracket pair); RFC 3986 3.2.2: IP-literal = "[" ( IPv6address / IPvFuture ) "]"
 - **Cause:** `lstrip('[').rstrip(']')` removes any number of brackets
 - **Tests:** strict-xfail cases tagged BUG-EMAIL-5, BUG-HOSTNAME-2 in `tests/spec/`
-- **Upstream:** email: issue #583, PR #586 (open). Both parts are covered by the maintainers' earlier PR #535 (open since 2026-10-22)
+- **Upstream:** email: issue #583 and PR #586, closed by us on 2026-11-24 in favour of PR #535 (open since 2026-10-22), which covers both parts
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -146,7 +146,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** docstring: "Embedded IP address is public if False, private/local if True"; RFC 4291 2.5.3 (::1), RFC 4193 (fc00::/7)
 - **Cause:** `private` is only passed to ipv4(); ipv6() has no such parameter, so every IPv6 literal passes. A caller that uses `private=False` to keep requests away from internal hosts (SSRF guard) can be bypassed with an IPv6 literal.
 - **Tests:** strict-xfail cases tagged BUG-HOSTNAME-4, BUG-URL-7 in `tests/spec/`
-- **Upstream:** security discussion #591 (open, raised 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10
+- **Upstream:** security discussion #591 (open, raised 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 with a request for a single reworked one; that pull request is prepared in docs/upstream/prepared/
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -174,7 +174,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** ISO/IEC 7812-1:2017: a PAN has at least 10 digits, 8 before 2017 (secondary sources; the standard is not freely available)
 - **Cause:** only the Luhn sum is checked
 - **Tests:** strict-xfail cases tagged BUG-CARD-2 in `tests/spec/`
-- **Upstream:** not reported; no open upstream item found on 2026-11-24; draft in docs/upstream/
+- **Upstream:** not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -187,7 +187,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** ISO/IEC 7812-1: a PAN has at most 19 digits (secondary sources; the standard is not freely available)
 - **Cause:** only the Luhn sum is checked
 - **Tests:** strict-xfail cases tagged BUG-CARD-3 in `tests/spec/`
-- **Upstream:** not reported; no open upstream item found on 2026-11-24; draft in docs/upstream/
+- **Upstream:** not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -199,7 +199,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** RFC 5891 4.2.3.1; RFC 3490 4.1 step 3(b); RFC 3696 2
 - **Cause:** the hyphen rule is applied after IDNA encoding, when the label has become `xn---bcher-4ya`
 - **Tests:** strict-xfail cases tagged BUG-DOMAIN-1 in `tests/spec/`
-- **Upstream:** not reported; no open upstream item found on 2026-11-24
+- **Upstream:** not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/
 
 | Expression | Specified | Actual | |
 |---|---|---|---|

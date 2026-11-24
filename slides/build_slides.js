@@ -478,7 +478,7 @@ pres.addSection({ title: section });
 // ====================================================================== 18 project
 {
   const s = slide("Project management, upstream, and use of AI",
-    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；修正說明已經寫好、尚未張貼，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；原本規劃由組員做的人工複核，改由兩個獨立的 AI agent 進行，紀錄在 docs/review，沒有以組員名義提交任何東西。所有數字都是執行 repo 裡的腳本產生的。`);
+    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；我們已經自己把這三組關閉並留言說明，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。之後我們照正確的做法重新準備了三個修正：F-09（維護者自己要求的那一個 PR）、IDN 連字號、卡號長度，每一個都先搜尋過上游、附回歸測試、通過上游自己的 pytest、Ruff、Pyright 和 Bandit。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；原本規劃由組員做的人工複核，改由兩個獨立的 AI agent 進行，紀錄在 docs/review，沒有以組員名義提交任何東西。所有數字都是執行 repo 裡的腳本產生的。`);
   bullets(s, [
     "One GitHub repository: 19 issues in 5 milestones, work merged through pull requests",
     `CI on every pull request: lint (upstream rules), upstream suite, our ${N.our_cases} test cases, coverage; mutation re-check on main`,
@@ -487,7 +487,7 @@ pres.addSection({ title: section });
   text(s, "Upstream (python-validators/validators)", { x: 6.9, y: 1.75, w: 5.75, h: 0.4, fontSize: 19, bold: true });
   bullets(s, [
     "Sent: 3 issues with fix pull requests (#582/#585, #583/#586, #584/#587) and security report #591. None merged: goal G2 is not met",
-    "Each of the three repeats an older upstream item, and two have a fault. Corrections are written, not yet posted. Lesson: search first",
+    "Each of the three repeated an older upstream item, two with a fault: closed by us with an explanation. Three new fixes (F-09, F-13, card length) are prepared the right way: search first",
   ], { x: 6.9, y: 2.3, w: 5.75, h: 2.4, fontSize: 17 });
   text(s, "Use of AI, stated plainly", { x: MX, y: 4.9, w: 11.9, h: 0.4, fontSize: 19, bold: true });
   text(s, "The LLM track is the experiment (Claude Opus 5.5; prompts and raw answers are in the repository). Claude Code also assisted with the pipeline, the first drafts of the specification-based tests, the report and these slides, and made the first pass of the review. The second review was made by two independent AI agent sessions in place of the members' manual review; no decision has been confirmed by hand.", { x: MX, y: 5.4, w: 11.9, h: 1.4, fontSize: 17, color: C.text2 });
