@@ -1,6 +1,6 @@
 # Reject card numbers of impossible length in card_number()
 
-Findings F-11 and F-12 · local branch `card-number-length` · patch: [03-card-number-length.patch](03-card-number-length.patch)
+Findings F-11 and F-12 · local branch `card-number-length` · patch: [03-card-number-length.patch](03-card-number-length.patch) · opened as [#594](https://github.com/python-validators/validators/pull/594) on 2026-11-24
 
 The text below is the pull-request description.
 

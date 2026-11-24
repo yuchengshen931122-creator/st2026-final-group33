@@ -155,7 +155,7 @@ pres.addSection({ title: section });
 // ====================================================================== 3 target and goals
 {
   const s = slide("Target: python-validators/validators",
-    `目標專案是 validators，一個 MIT 授權的 Python 函式庫，判斷字串是不是合法的 email、URL、網域、IP、卡號等等。選它有三個原因：每個函式都是「字串進、合法或不合法出」，很適合做等價分割和邊界值；正確行為寫在 RFC 和 ISO 標準裡，有獨立的 oracle；而且專案的 CI 沒有量覆蓋率也沒有量 mutation score。右邊是提案的三個目標和目前狀態：G1 達成；G2 沒有達成，三個 PR 開了，但事後發現都跟上游已有的 PR 重複，也沒有被合併；G3 就是今天報告的主體。`);
+    `目標專案是 validators，一個 MIT 授權的 Python 函式庫，判斷字串是不是合法的 email、URL、網域、IP、卡號等等。選它有三個原因：每個函式都是「字串進、合法或不合法出」，很適合做等價分割和邊界值；正確行為寫在 RFC 和 ISO 標準裡，有獨立的 oracle；而且專案的 CI 沒有量覆蓋率也沒有量 mutation score。右邊是提案的三個目標和目前狀態：G1 達成；G2 還沒有達成：最早開的三個 PR 事後發現都跟上游已有的 PR 重複，我們自己關掉了，之後重新開了三個，還在等維護者審查；G3 就是今天報告的主體。`);
   bullets(s, [
     "Open-source Python library (MIT, about 1,100 stars): is this string a valid e-mail address, URL, domain, IP address, card number ...?",
     "Every function maps a string to valid / invalid: partitions and boundaries are easy to state",
@@ -164,7 +164,7 @@ pres.addSection({ title: section });
   ], { x: MX, y: 1.85, w: 5.9, h: 4.6, fontSize: 20 });
   tbl(s, ["Goal (from the proposal)", "Status"], [
     ["G1  ≥ 95% branch coverage and ≥ 50% of non-equivalent survivors killed, in 4–6 modules", { text: `${FULL} of 6 modules at 100%; ${pct(T.share_of_non_equivalent_killed)} killed`, bold: true }],
-    ["G2  ≥ 3 upstream pull requests, ≥ 1 merged", { text: "not met: 3 opened, all repeat older ones", bold: true }],
+    ["G2  ≥ 3 upstream pull requests, ≥ 1 merged", { text: "not met yet: 3 duplicates closed, 3 new ones open", bold: true }],
     ["G3  compare LLM-generated tests with EP / BVA tests", { text: "done (this talk)", bold: true }],
   ], { x: 7.0, y: 1.9, w: 5.63, colW: [3.4, 2.23], fontSize: 17 });
 }
@@ -421,7 +421,7 @@ pres.addSection({ title: section });
 // ====================================================================== 15 F-09
 {
   const s = slide("F-09: private=False lets every IPv6 address through",
-    `最嚴重的一個。文件說 private 這個參數：False 表示嵌入的 IP 必須是公開位址。伺服器端程式可以用 url(u, private=False) 來拒絕指向內部網路的網址，這是防 SSRF 的常見做法。IPv4 沒問題，127.0.0.1 會被拒絕。但是 IPv6 完全沒檢查：::1 loopback、IPv4-mapped 的 loopback、fd00 開頭的內網位址，全部回傳合法。原因是 private 只傳給 ipv4 函式。這是 hostname 的決策表第 17 條規則找到的：主機種類是 IPv6，乘上 private 旗標。這個缺口上游並非完全不知道：今年四月有人提過替 ipv6() 加 private 參數的 PR（#451 到 #453），十月被關閉，要求重做成一個；我們補上的是它對 hostname() 和 url() 的後果。因為它會削弱安全過濾，我們依照專案的 security policy，回報在它的 Security 討論區（#591）。`);
+    `最嚴重的一個。文件說 private 這個參數：False 表示嵌入的 IP 必須是公開位址。伺服器端程式可以用 url(u, private=False) 來拒絕指向內部網路的網址，這是防 SSRF 的常見做法。IPv4 沒問題，127.0.0.1 會被拒絕。但是 IPv6 完全沒檢查：::1 loopback、IPv4-mapped 的 loopback、fd00 開頭的內網位址，全部回傳合法。原因是 private 只傳給 ipv4 函式。這是 hostname 的決策表第 17 條規則找到的：主機種類是 IPv6，乘上 private 旗標。這個缺口上游並非完全不知道：今年四月有人提過替 ipv6() 加 private 參數的 PR（#451 到 #453），十月被關閉，要求重做成一個；我們補上的是它對 hostname() 和 url() 的後果。因為它會削弱安全過濾，我們依照專案的 security policy，回報在它的 Security 討論區（#591），並且照維護者當時的要求開了一個 PR（#592）：IPv4 的行為完全不動，只替 IPv6 補上對應的範圍。`);
   text(s, "Docstring: “Embedded IP address is public if False, private/local if True.”  A server can use it to refuse URLs that point into its own network (SSRF guard).", { x: MX, y: 1.7, w: 11.9, h: 0.95, fontSize: 20 });
   codeBox(s, [
     ['url("http://127.0.0.1/", private=False)             ValidationError   # correct', HEX.accent5],
@@ -433,7 +433,7 @@ pres.addSection({ title: section });
     "Cause: the flag is passed to ipv4() only; ipv6() has no such parameter",
     "Found by a decision table: kind of host (IPv6) × flag private (rule HN-DT-17)",
     "No mutant can show it: there is no code to mutate",
-    "Raised in the Security discussions (#591); PRs #451–#453 for an ipv6() parameter were closed unmerged",
+    "Raised in Security discussion #591; our fix is PR #592 (earlier PRs #451–#453 were closed unmerged)",
   ], { x: MX, y: 5.0, w: 11.9, h: 1.9, fontSize: 18 });
 }
 
@@ -478,7 +478,7 @@ pres.addSection({ title: section });
 // ====================================================================== 18 project
 {
   const s = slide("Project management, upstream, and use of AI",
-    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；我們已經自己把這三組關閉並留言說明，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。之後我們照正確的做法重新準備了三個修正：F-09（維護者自己要求的那一個 PR）、IDN 連字號、卡號長度，每一個都先搜尋過上游、附回歸測試、通過上游自己的 pytest、Ruff、Pyright 和 Bandit。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；原本規劃由組員做的人工複核，改由兩個獨立的 AI agent 進行，紀錄在 docs/review，沒有以組員名義提交任何東西。所有數字都是執行 repo 裡的腳本產生的。`);
+    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；我們已經自己把這三組關閉並留言說明，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。之後我們照正確的做法重新開了三個 PR（#592 到 #594）：F-09（維護者自己要求的那一個 PR）、IDN 連字號、卡號長度，每一個都先搜尋過上游、附回歸測試、送出前通過上游自己的 pytest、Ruff、Pyright 和 Bandit。目前都還在等維護者審查。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；原本規劃由組員做的人工複核，改由兩個獨立的 AI agent 進行，紀錄在 docs/review，沒有以組員名義提交任何東西。所有數字都是執行 repo 裡的腳本產生的。`);
   bullets(s, [
     "One GitHub repository: 19 issues in 5 milestones, work merged through pull requests",
     `CI on every pull request: lint (upstream rules), upstream suite, our ${N.our_cases} test cases, coverage; mutation re-check on main`,
@@ -487,7 +487,7 @@ pres.addSection({ title: section });
   text(s, "Upstream (python-validators/validators)", { x: 6.9, y: 1.75, w: 5.75, h: 0.4, fontSize: 19, bold: true });
   bullets(s, [
     "Sent: 3 issues with fix pull requests (#582/#585, #583/#586, #584/#587) and security report #591. None merged: goal G2 is not met",
-    "Each of the three repeated an older upstream item, two with a fault: closed by us with an explanation. Three new fixes (F-09, F-13, card length) are prepared the right way: search first",
+    "Each of the three repeated an older upstream item, two with a fault: closed by us with an explanation. Three new pull requests (#592–#594: F-09, F-13, card length) were then opened the right way: search first",
   ], { x: 6.9, y: 2.3, w: 5.75, h: 2.4, fontSize: 17 });
   text(s, "Use of AI, stated plainly", { x: MX, y: 4.9, w: 11.9, h: 0.4, fontSize: 19, bold: true });
   text(s, "The LLM track is the experiment (Claude Opus 5.5; prompts and raw answers are in the repository). Claude Code also assisted with the pipeline, the first drafts of the specification-based tests, the report and these slides, and made the first pass of the review. The second review was made by two independent AI agent sessions in place of the members' manual review; no decision has been confirmed by hand.", { x: MX, y: 5.4, w: 11.9, h: 1.4, fontSize: 17, color: C.text2 });

@@ -1,6 +1,6 @@
 # Apply the private flag to IPv6 hosts in hostname() and url()
 
-Finding F-09 · local branch `ipv6-private-flag` · patch: [01-ipv6-private-flag.patch](01-ipv6-private-flag.patch)
+Finding F-09 · local branch `ipv6-private-flag` · patch: [01-ipv6-private-flag.patch](01-ipv6-private-flag.patch) · opened as [#592](https://github.com/python-validators/validators/pull/592) on 2026-11-24
 
 The text below is the pull-request description.
 

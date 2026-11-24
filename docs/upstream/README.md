@@ -1,7 +1,7 @@
 # Upstream reports
 
 What has been sent to python-validators/validators, how it relates to what upstream
-already had, what was corrected, and what is prepared but not opened. Every reproduction
+already had, what was corrected, and what was opened afterwards. Every reproduction
 is taken from `docs/findings.json` and is re-run by `python -m pipeline.findings`. The
 upstream state was read from GitHub on 2026-11-24.
 
@@ -42,18 +42,22 @@ Three reports that had been drafted here were therefore deleted instead of sent:
 63-character host label (PR #544), brackets in `hostname()` (PR #535) and the tagged
 IPv6 literal in e-mail addresses (PR #526).
 
-## Prepared, not opened
+## Opened on 2026-11-24, after the corrections
 
-Three fixes are ready on local branches, each with tests and checked with upstream's own
-tool chain: see [prepared/README.md](prepared/README.md).
+Three fixes, each prepared on its own branch with tests and checked with upstream's own
+tool chain before it was sent (how: [prepared/README.md](prepared/README.md)). They were
+opened with the account owner's approval.
 
-| Finding | Pull request | Why this one |
-|---|---|---|
-| F-09 | [Apply the private flag to IPv6 hosts in hostname() and url()](prepared/01-ipv6-private-flag.md) | the single pull request a maintainer asked for when closing #451 to #453 |
-| F-13 | [Reject IDN labels that start or end with a hyphen](prepared/02-reject-idn-edge-hyphens.md) | no upstream item; four lines |
-| F-11, F-12 | [Reject card numbers of impossible length in card_number()](prepared/03-card-number-length.md) | no upstream item; four lines |
+| Finding | Pull request | State | Why this one |
+|---|---|---|---|
+| F-09 | [#592](https://github.com/python-validators/validators/pull/592) Apply the private flag to IPv6 hosts in hostname() and url() ([description](prepared/01-ipv6-private-flag.md)) | open | the single pull request a maintainer asked for when closing #451 to #453 |
+| F-13 | [#593](https://github.com/python-validators/validators/pull/593) Reject IDN labels that start or end with a hyphen ([description](prepared/02-reject-idn-edge-hyphens.md)) | open | no upstream item; four lines |
+| F-11, F-12 | [#594](https://github.com/python-validators/validators/pull/594) Reject card numbers of impossible length in card_number() ([description](prepared/03-card-number-length.md)) | open | no upstream item; four lines |
 
-They are opened only on the account owner's go-ahead.
+Upstream's CI does not run for a pull request from a fork until a maintainer approves it
+(the workflow runs show `action_required`), so the checks listed in `prepared/README.md`
+are our own runs of the same commands. Whether and when the three are merged is the
+maintainers' decision.
 
 Not planned as bug reports: F-03, F-14, F-15 and F-21 are deviations where there is
 evidence of a choice; they would be raised as questions. F-02, F-06 and F-16 to F-20 have
