@@ -482,7 +482,8 @@ code that would check the character set and the length does not exist, so there 
 nothing for a mutation tool to mutate and nothing for a mutant-guided LLM to be pointed
 at. Mutation score measures how well the tests check the code that is there; it says
 nothing about code that should be there. (The digits, F-10, had been reported upstream
-ten days before our run, as issue #567; the two length checks have not been reported.)
+ten days before our run, as issue #567; for the two length checks we opened a pull
+request, see Section 4.7.)
 
 **F-08: a 63-character host name is rejected.** The regular expression for single-label
 host names allows 61 characters, and the comment next to it says so. RFC 1035 allows 63.
@@ -526,22 +527,25 @@ the history was added to #591 (`docs/upstream/corrections.md` has the texts and 
 Three further reports that had been drafted (F-04, F-08 and the `hostname` part of F-05)
 were deleted when the search found open pull requests for them.
 
-Finally we prepared three contributions the way this should have been done from the
+Finally we made three contributions the way this should have been done from the
 start: search the tracker first, one problem per pull request, regression tests, and
-upstream's own tool chain (pytest, Ruff, Pyright, Bandit) before anything is sent.
+upstream's own tool chain (pytest, Ruff, Pyright, Bandit) before anything is sent. They
+were opened on 24 November.
 
-| Finding | Prepared pull request | Why this one |
+| Finding | Pull request | Why this one |
 |---|---|---|
-| F-09 | apply `private` to IPv6 hosts in `hostname()` and `url()`; 45 new test cases | the single pull request the maintainer asked for when closing #451 to #453; IPv4 behaviour untouched |
-| F-13 | reject IDN labels that start or end with a hyphen; 19 new test cases | no upstream item, open or closed |
-| F-11, F-12 | reject card numbers of fewer than 8 or more than 19 digits; 9 new test cases | no upstream item, open or closed |
+| F-09 | #592: apply `private` to IPv6 hosts in `hostname()` and `url()`; 45 new test cases | the single pull request the maintainer asked for when closing #451 to #453; IPv4 behaviour untouched |
+| F-13 | #593: reject IDN labels that start or end with a hyphen; 19 new test cases | no upstream item, open or closed |
+| F-11, F-12 | #594: reject card numbers of fewer than 8 or more than 19 digits; 9 new test cases | no upstream item, open or closed |
 
 Each branch passes upstream's full suite and checks, merges without conflict with every
 open upstream pull request that touches the same files, and makes exactly the
 strict-xfail tests of its finding pass when our own tests are run against the patched
-library (6, 4 and 5 cases), with everything else unchanged. The branches, patches and
-descriptions are in `docs/upstream/prepared/`; `docs/upstream/README.md` records whether
-they have been opened. Whether they are merged is the maintainers' decision.
+library (6, 4 and 5 cases), with everything else unchanged. These are our own runs:
+upstream's CI does not start for a pull request from a fork until a maintainer approves
+it. The patches and descriptions are in `docs/upstream/prepared/`. Whether the three are
+merged is the maintainers' decision; when this report was built they were open and
+unreviewed, so goal G2 is still not met.
 
 ### Independent second review
 

@@ -156,9 +156,11 @@ three pairs repeated an older upstream item (#580/#581, #535, #538) and that two
 pull requests had a fault. We closed all three on 24 November with a comment that says
 so ([`docs/upstream/corrections.md`](docs/upstream/corrections.md)).
 
-Three fixes are prepared the way it should have been done: tracker searched first, one
-problem each, regression tests, upstream's own checks passed
-([`docs/upstream/prepared/`](docs/upstream/prepared/README.md)): the `private` flag for
-IPv6 hosts (F-09, the pull request a maintainer asked for), IDN labels with a hyphen at
-either end (F-13) and the length of card numbers (F-11, F-12).
-[`docs/upstream/README.md`](docs/upstream/README.md) records what has been opened.
+Three pull requests were then opened the way it should have been done: tracker searched
+first, one problem each, regression tests, upstream's own checks passed before sending
+([`docs/upstream/prepared/`](docs/upstream/prepared/README.md)):
+[#592](https://github.com/python-validators/validators/pull/592) applies the `private` flag to IPv6 hosts (F-09, the pull request a
+maintainer asked for), [#593](https://github.com/python-validators/validators/pull/593) rejects IDN labels with a hyphen at either end
+(F-13), and [#594](https://github.com/python-validators/validators/pull/594) checks the length of card numbers (F-11, F-12). They are open
+and wait for a maintainer; [`docs/upstream/README.md`](docs/upstream/README.md) has the
+state.

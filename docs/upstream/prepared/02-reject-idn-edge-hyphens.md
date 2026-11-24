@@ -1,6 +1,6 @@
 # Reject IDN labels that start or end with a hyphen
 
-Finding F-13 · local branch `reject-idn-edge-hyphens` · patch: [02-reject-idn-edge-hyphens.patch](02-reject-idn-edge-hyphens.patch)
+Finding F-13 · local branch `reject-idn-edge-hyphens` · patch: [02-reject-idn-edge-hyphens.patch](02-reject-idn-edge-hyphens.patch) · opened as [#593](https://github.com/python-validators/validators/pull/593) on 2026-11-24
 
 The text below is the pull-request description.
 

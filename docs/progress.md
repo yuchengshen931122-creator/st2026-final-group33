@@ -19,6 +19,7 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-11-24 | Follow-up of the review: 4 more LLM tests rejected and the same assertions removed from the specification track; 7 follow-up tests (`tests/review/`) kill 8 more survivors; 4 equivalence verdicts limited to current CPython; findings F-01, F-02, F-06, F-21 corrected; 8 findings marked as known upstream; three duplicate drafts deleted; cross-check made mutant by mutant and re-run (140 of 140 identical); report and slides rebuilt | `docs/review/summary.json`, `llm/REVIEW.md`, `docs/findings.md`, `docs/upstream/README.md`, `results/crosscheck.json` |
 | 2026-11-24 | Upstream corrections posted: our three duplicate issue and pull-request pairs (#582/#585, #583/#586, #584/#587) closed with comments that point to the older items and name the two faults; history added to discussion #591 | `docs/upstream/corrections.md` |
 | 2026-11-24 | Three upstream fixes prepared on local branches (F-09 `private` for IPv6 hosts; F-13 IDN labels with an edge hyphen; F-11 and F-12 card number length), each with tests, checked with upstream's pytest, Ruff, Pyright and Bandit, and tested for merge conflicts with the open upstream pull requests | `docs/upstream/prepared/` |
+| 2026-11-24 | The three prepared fixes opened upstream: #592 (F-09), #593 (F-13), #594 (F-11, F-12); upstream's CI waits for a maintainer's approval | [#592](https://github.com/python-validators/validators/pull/592), [#593](https://github.com/python-validators/validators/pull/593), [#594](https://github.com/python-validators/validators/pull/594), `docs/upstream/README.md` |
 
 ## Test results over time
 
@@ -38,8 +39,8 @@ killed is not killed any more.
 
 ## Open
 
-- Upstream: the three prepared pull requests in [`docs/upstream/prepared/`](upstream/prepared/README.md)
-  are opened on the account owner's go-ahead; after that they wait for a maintainer.
+- Upstream: pull requests #592, #593 and #594 and discussion #591 wait for a maintainer;
+  goal G2 (one merged) depends on that. Replies there need a person.
 - No review decision has been confirmed by hand by a team member. The second review was
   made by AI agents (`docs/review/`); [`docs/TEAM_REVIEW.zh-TW.md`](TEAM_REVIEW.zh-TW.md)
   says how a member can spot-check and record it under their own name (issue #19).

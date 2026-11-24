@@ -10,7 +10,7 @@ evidence of a choice (an upstream test pins the behaviour, a maintainer has conf
 it, or the code delegates or special-cases on purpose).
 
 8 of the 21 findings were already the subject of an upstream issue or pull
-request on 2026-11-24 (column *Upstream*); this team reported 3.
+request on 2026-11-24 (column *Upstream*); this team reported 6.
 
 | ID | Module | Class | Severity | Finding | Upstream |
 |---|---|---|---|---|---|
@@ -22,11 +22,11 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 | F-06 | email | defect | low | With `rfc_1034=True`, `email()` rejects the longest name once it carries the root dot, although it accepts the same name without the dot | not reported; no open upstream item found on 2026-11-24 |
 | F-07 | email, hostname | defect | medium | Brackets are accepted around a host that is not an IPv6 address (`hostname`) or not an address literal (`email`) | already known: covered by the maintainers' PR #535 (open since 2026-10-22). Not reported by us |
 | F-08 | hostname, email, url | defect | medium | A single-label host name of 62 or 63 characters is rejected | already known: PR #544 (open since 2026-10-23). Not reported by us |
-| F-09 | hostname, url | defect | high | `private=False` does not reject private or loopback IPv6 hosts | security discussion #591 (open, raised 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 with a request for a single reworked one; that pull request is prepared in docs/upstream/prepared/ |
+| F-09 | hostname, url | defect | high | `private=False` does not reject private or loopback IPv6 hosts | security discussion #591 (open, raised 2026-11-24) and pull request #592 (open, 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 with a request for a single reworked one; #592 is that pull request |
 | F-10 | card | defect | medium | Non-ASCII digits are accepted in card numbers | already known: issue #567, PR #568 (open since 2026-11-14). Not reported by us |
-| F-11 | card | defect | low | `card_number` has no minimum length | not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/ |
-| F-12 | card | defect | low | `card_number` has no maximum length | not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/ |
-| F-13 | domain | defect | low | An internationalised label may start or end with a hyphen | not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/ |
+| F-11 | card | defect | low | `card_number` has no minimum length | pull request #594 (open, 2026-11-24); no earlier upstream item found |
+| F-12 | card | defect | low | `card_number` has no maximum length | pull request #594 (open, 2026-11-24); no earlier upstream item found |
+| F-13 | domain | defect | low | An internationalised label may start or end with a hyphen | pull request #593 (open, 2026-11-24); no earlier upstream item found |
 | F-14 | ip_address | deviation | low | A dotted netmask is accepted where CIDR notation is required | not reported; no open upstream item found on 2026-11-24 |
 | F-15 | url | deviation | low | An empty port is rejected | not reported; no open upstream item found on 2026-11-24 |
 | F-16 | url | defect | low | A percent sign without two hex digits is accepted | not reported; no open upstream item found on 2026-11-24 |
@@ -146,7 +146,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** docstring: "Embedded IP address is public if False, private/local if True"; RFC 4291 2.5.3 (::1), RFC 4193 (fc00::/7)
 - **Cause:** `private` is only passed to ipv4(); ipv6() has no such parameter, so every IPv6 literal passes. A caller that uses `private=False` to keep requests away from internal hosts (SSRF guard) can be bypassed with an IPv6 literal.
 - **Tests:** strict-xfail cases tagged BUG-HOSTNAME-4, BUG-URL-7 in `tests/spec/`
-- **Upstream:** security discussion #591 (open, raised 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 with a request for a single reworked one; that pull request is prepared in docs/upstream/prepared/
+- **Upstream:** security discussion #591 (open, raised 2026-11-24) and pull request #592 (open, 2026-11-24). Earlier pull requests #451 to #453, which added `private` to `ipv6()`, were closed unmerged on 2026-10-10 with a request for a single reworked one; #592 is that pull request
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -174,7 +174,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** ISO/IEC 7812-1:2017: a PAN has at least 10 digits, 8 before 2017 (secondary sources; the standard is not freely available)
 - **Cause:** only the Luhn sum is checked
 - **Tests:** strict-xfail cases tagged BUG-CARD-2 in `tests/spec/`
-- **Upstream:** not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/
+- **Upstream:** pull request #594 (open, 2026-11-24); no earlier upstream item found
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -187,7 +187,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** ISO/IEC 7812-1: a PAN has at most 19 digits (secondary sources; the standard is not freely available)
 - **Cause:** only the Luhn sum is checked
 - **Tests:** strict-xfail cases tagged BUG-CARD-3 in `tests/spec/`
-- **Upstream:** not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/
+- **Upstream:** pull request #594 (open, 2026-11-24); no earlier upstream item found
 
 | Expression | Specified | Actual | |
 |---|---|---|---|
@@ -199,7 +199,7 @@ request on 2026-11-24 (column *Upstream*); this team reported 3.
 - **Reference:** RFC 5891 4.2.3.1; RFC 3490 4.1 step 3(b); RFC 3696 2
 - **Cause:** the hyphen rule is applied after IDNA encoding, when the label has become `xn---bcher-4ya`
 - **Tests:** strict-xfail cases tagged BUG-DOMAIN-1 in `tests/spec/`
-- **Upstream:** not reported; no upstream item found on 2026-11-24. A pull request is prepared in docs/upstream/prepared/
+- **Upstream:** pull request #593 (open, 2026-11-24); no earlier upstream item found
 
 | Expression | Specified | Actual | |
 |---|---|---|---|

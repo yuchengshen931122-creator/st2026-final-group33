@@ -1,8 +1,9 @@
-# Pull requests prepared for upstream (not opened)
+# Pull requests prepared for upstream (opened on 2026-11-24)
 
-Three fixes for python-validators/validators, each on a local branch cut from upstream
-`master` (`22786cc`). **Nothing here has been pushed or opened.** Each `.md` file is the
-pull-request description, each `.patch` file the complete change.
+Three fixes for python-validators/validators, each on a branch cut from upstream `master`
+(`22786cc`). They were prepared and checked here first and then opened, with the account
+owner's approval, as [#592](https://github.com/python-validators/validators/pull/592), [#593](https://github.com/python-validators/validators/pull/593) and [#594](https://github.com/python-validators/validators/pull/594). Each `.md` file is
+the pull-request description, each `.patch` file the complete change.
 
 | # | Finding | Title | Change | New test cases (failing on master) |
 |---|---|---|---|---|
@@ -42,9 +43,9 @@ For the second fix, the branch was also compared with `master` on 60,000 generat
 names: the only verdicts that change are names with a non-ASCII label that starts or ends
 with a hyphen.
 
-## Opening them
+## After opening
 
-On the account owner's go-ahead: push each branch to the fork
-`yuchengshen931122-creator/validators` and open a pull request against
-`python-validators/validators` with the description in the `.md` file. Whether and when
-they are merged is the maintainers' decision.
+The branches are in the fork `yuchengshen931122-creator/validators`. Upstream's CI does
+not run for a pull request from a fork until a maintainer approves it, so the table above
+is what stands behind the three until then. Whether and when they are merged is the
+maintainers' decision.
