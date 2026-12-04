@@ -561,7 +561,8 @@ upstream's CI does not start for a pull request from a fork until a maintainer a
 it, and by 4 December no maintainer had. Two of the three were reviewed by another
 contributor. On #594 the reviewer confirmed the behaviour and asked for nothing. On #592
 the reviewer confirmed the approach and suggested tests that pin documentation addresses
-(`2001:db8::/32`) as public, as `192.0.2.0/24` already is for IPv4; we wrote them. The
+(`2001:db8::/32`) as public, as `192.0.2.0/24` already is for IPv4; we added them to
+#592 and answered both reviews on 4 December. The
 patches and descriptions are in `docs/upstream/prepared/`. None of the three is merged,
 so goal G2 is not met.
 

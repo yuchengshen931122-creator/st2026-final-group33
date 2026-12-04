@@ -59,8 +59,9 @@ Upstream's CI does not run for a pull request from a fork until a maintainer app
 are our own runs of the same commands; on 4 December all three branches also passed
 upstream's suite on Python 3.11, 3.12, 3.13 and 3.14. By then no maintainer had reviewed
 them. A contributor reviewed #592 (agreed, suggested tests that pin the documentation
-ranges) and #594 (agreed, no request); the suggested tests and two replies are prepared in
-[review-replies.md](review-replies.md) and wait for the account owner's decision. Whether
+ranges) and #594 (agreed, no request). With the account owner's approval the suggested
+tests were pushed to #592 and both reviews were answered on 4 December
+([review-replies.md](review-replies.md)). Whether
 and when the three are merged is the maintainers' decision.
 
 Not planned as bug reports: F-03, F-14, F-15 and F-21 are deviations where there is
