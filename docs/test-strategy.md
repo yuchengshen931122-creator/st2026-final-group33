@@ -238,9 +238,9 @@ library is a git submodule pinned at one commit, tool versions are pinned in
 | EM-EP-19 | Malformed domain name: empty label, `_`, non-LDH character, all-numeric TLD, port | invalid | `user@example..com` | partly |
 | EM-EP-20 | Well-formed IPv4 literal with `ipv4_address` | valid | `user@[192.0.2.1]` | no (tested as EM-DT-07) |
 | EM-EP-21 | Well-formed IPv6 literal with `ipv6_address`: full form, upper-case hex, IPv4-mapped, each with the `IPv6:` tag that RFC 5321 4.1.3 requires | valid (BUG-EMAIL-4) | `user@[IPv6:2001:DB8::1]` | no |
-| EM-EP-22 | IPv6 literal carrying the RFC 5321 `IPv6:` tag | valid | `user@[IPv6:2001:db8::1]` | no |
+| EM-EP-22 | IPv6 literal carrying the RFC 5321 `IPv6:` tag (EM-EP-22a is the same input as EM-DT-08-ipv6) | valid (BUG-EMAIL-4) | `user@[IPv6:2001:db8::1]` | no |
 | EM-EP-23 | Malformed IPv4 literal: 3 or 5 numbers, prefix length | invalid | `user@[192.0.2]` | no |
-| EM-EP-24 | Malformed IPv6 literal: non-hex digit, two `::` | invalid | `user@[2001:db8::g]` | no |
+| EM-EP-24 | Malformed IPv6 literal: non-hex digit, two `::`. Written without the `IPv6:` tag on purpose, so that the value reaches the IPv6 parser; a tagged value is already rejected because of BUG-EMAIL-4 | invalid | `user@[2001:db8::g]` | no |
 | EM-EP-25 | Missing bracket or empty brackets | invalid | `user@[192.0.2.1` | no |
 | EM-EP-26 | Repeated brackets | invalid | `user@[[192.0.2.1]]` | no |
 | EM-EP-27 | Brackets around a host name instead of an address | invalid | `user@[example.com]` | no |
@@ -257,7 +257,7 @@ library is a git submodule pinned at one commit, tool versions are pinned in
 | EM-BV-07 | Label at most 63 octets (RFC 1035 2.3.4), dotted name | – | 63 / 64 | valid / invalid |
 | EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a` | 63 / 64 | valid, valid / invalid |
 | EM-BV-09 | IPv4 number 0..255 (RFC 5321 4.1.3, `Snum`) | `[0.0.0.0]` | `[255.255.255.255]` / `[256.255.255.255]` | valid, valid / invalid |
-| EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`) | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
+| EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`); the invalid values are untagged for the reason given at EM-EP-24 | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
 
 #### Flag interactions
 V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; all rows use the local part `user`.
@@ -341,7 +341,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | URL-EP-11 | ASCII excluded from userinfo: `"`, `\`, `<`, `^` | invalid (`<`, `^`, `"` in password: BUG-URL-4) | `http://us<er@example.com/` | no |
 | URL-EP-12 | userinfo present but host empty (RFC 9110 4.2.1) | invalid | `http://user@:8080/` | no |
 | URL-EP-13 | bracketed IPv6 literal: `::1`, `::`, with userinfo and port | valid | `http://[::1]` | partly |
-| URL-EP-14 | IPv6 without brackets, with one bracket, or followed by text | invalid | `http://::1/` | partly |
+| URL-EP-14 | IPv6 without brackets, without the opening bracket, or followed by text | invalid | `http://::1/` | partly |
 | URL-EP-15 | bracket content that is not an IPv6 address (RFC 3986 3.2.2) | invalid (zone text: BUG-URL-6) | `http://[192.0.2.1]/` | no |
 | URL-EP-16 | IPv4 look-alike with a leading-zero or hexadecimal octet (`dec-octet`; numeric top label) | invalid | `http://192.0.2.01/` | no |
 | URL-EP-17 | backslash in place of a slash | invalid | `http:\\example.com` | no |
@@ -355,7 +355,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | URL-EP-25 | ASCII excluded from the path: `"`, `<`, `\`, `^`, `[` | invalid | `http://example.com/a<b` | partly (`">`) |
 | URL-EP-26 | `key=value` fields joined by `&` or `;`, empty value, `/` and `?` in a value | valid | `http://example.com/?a=1;b=2` | partly |
 | URL-EP-27 | empty query, empty fragment | valid | `http://example.com/?` | no |
-| URL-EP-28 | query field without `=` | invalid if `strict_query`, else valid | `http://example.com/?a=1;flag` | partly (strict side only) |
+| URL-EP-28 | query field without `=` | invalid if `strict_query` (docstring and `parse_qs(strict_parsing=True)`; RFC 3986 3.4 allows the field, so the strict verdict is implementation-defined), else valid | `http://example.com/?a=1;flag` | partly (strict side only) |
 | URL-EP-29 | ASCII excluded from the query: `<`, `>`, `"` (RFC 3986 3.4) | invalid (BUG-URL-3) | `http://example.com/?a=<b>` | no |
 | URL-EP-30 | fragment of pchar, `/`, `?`; fragment right after the host (RFC 3986 3.5) | valid | `http://example.com#top` | partly |
 | URL-EP-31 | ASCII excluded from the fragment: `"`, `<`, `\`, `^`, `[` | invalid | `http://example.com/#a<b` | no |
@@ -373,7 +373,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | URL-BV-04 | IPv6 address has 8 groups (RFC 3986 3.2.2) | 8 groups (upstream) | `[1:2:3:4:5:6:7]`, `[1:2:3:4:5:6:7:8:9]` | valid / invalid |
 | URL-BV-05 | IPv6 group <= 4 hex digits (`h16 = 1*4HEXDIG`) | 4 digits (upstream) | `[00000::1]` | valid / invalid |
 | URL-BV-06 | domain label <= 63 (RFC 1035 2.3.4) | 63-character label `.com` | 64-character label `.com` | valid / invalid |
-| URL-BV-07 | host name <= 253 characters (RFC 1035 2.3.4, 255 octets on the wire) | 253 characters | 254 characters | valid / invalid |
+| URL-BV-07 | host name <= 253 characters (RFC 1035 2.3.4, 255 octets on the wire); the "above" cases of URL-BV-06 and URL-BV-07 share a test with URL-BV-08 and run with `simple_host=True`, which gives the same verdict as no flag | 253 characters | 254 characters | valid / invalid |
 | URL-BV-08 | single label <= 63 with `simple_host=True` (RFC 1034 3.5) | 63 characters (BUG-URL-8) | 64 characters | valid / invalid |
 | URL-BV-09 | edges of 172.16.0.0/12 under `private` (RFC 1918 3) | `172.16.0.0`, `172.31.255.255` | `172.15.255.255`, `172.32.0.0` | private / public |
 
@@ -426,6 +426,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | BUG-URL-9 | `url("file:")`, `url("file://")` | invalid: `file-hier-part = ( "//" auth-path ) / local-path`, both need `path-absolute` (RFC 8089 2) | `True` | `test_returns_failed_validation_on_file_url_without_path` |
 
 #### Open questions
+- Userinfo in an `http` or `https` URL (URL-EP-07): RFC 3986 3.2.1 allows it, but RFC 9110 4.2.4 deprecates it and says a recipient "SHOULD parse for userinfo and treat its presence as an error". The tests follow RFC 3986 and the docstring.
 - Port `0` and ports with leading zeros (`:080`): `port = *DIGIT` admits both, the IANA registry marks 0 as reserved, the implementation rejects both. Not asserted.
 - `#` inside a fragment (`/#a#b`) is excluded by RFC 3986 3.5 but accepted on purpose (upstream issue 403). Not asserted.
 - `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874, obsoleted by RFC 9844 in 2025) are accepted; the docstring mentions neither.
@@ -718,7 +719,7 @@ A = `www.example.org`; B = `_sip._tcp.example.com.`; C = `_sip._tcp.example.test
 | IP-EP-25 | ipv6: whitespace or newline around the address | invalid | ` ::1`, `::1\n` | no |
 | IP-EP-26 | ipv6: `%` with an empty or repeated zone id | invalid | `fe80::1%` | no |
 | IP-EP-27 | ipv6: URI bracket form | invalid | `[::1]` | no |
-| IP-EP-28 | ipv6: malformed prefix (empty, non-decimal, repeated, mask) | invalid | `::1/`, `::1/a`, `::1/64/64`, `::1/ffff::` | partly (negative only) |
+| IP-EP-28 | ipv6: malformed prefix (empty, non-decimal, repeated, mask) or empty address before the prefix (`/64`, the IPv6 counterpart of IP-EP-10) | invalid | `::1/`, `::1/a`, `::1/64/64`, `::1/ffff::` | partly (negative only) |
 
 #### Boundary values
 | ID | Boundary (source) | Just inside | On / just outside | Expected |

@@ -1,0 +1,46 @@
+From 38f7e44c5aff9985d9c7e8935b00c865d62a06e0 Mon Sep 17 00:00:00 2001
+From: Group33 (author identity is set when the branch is pushed)
+ <300126469+yuchengshen931122-creator@users.noreply.github.com>
+Date: Fri, 4 Dec 2026 22:26:00 +0800
+Subject: [PATCH] Pin the classification of IPv6 documentation ranges
+
+The documentation range 2001:db8::/32 and an IPv4-mapped documentation
+address are public, as 192.0.2.0/24 is for ipv4(). Test rows keep that
+parity from drifting in either direction (suggested in review).
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ tests/test_ip_address.py | 4 ++++
+ tests/test_url.py        | 1 +
+ 2 files changed, 5 insertions(+)
+
+diff --git a/tests/test_ip_address.py b/tests/test_ip_address.py
+index a46a7e4..72345ae 100644
+--- a/tests/test_ip_address.py
++++ b/tests/test_ip_address.py
+@@ -191,6 +191,10 @@ def test_returns_true_on_valid_private_ipv6_address(address: str):
+         # IPv4-mapped addresses follow the IPv4 address they embed
+         "::ffff:1.1.1.1",
+         "::ffff:192.169.1.1",
++        # documentation ranges are public on both sides, as 192.0.2.0/24 is for ipv4()
++        "2001:db8::1",
++        "2001:db8::/32",
++        "::ffff:192.0.2.1",
+     ],
+ )
+ def test_returns_true_on_valid_public_ipv6_address(address: str):
+diff --git a/tests/test_url.py b/tests/test_url.py
+index 6cd0d88..92d5f7e 100644
+--- a/tests/test_url.py
++++ b/tests/test_url.py
+@@ -148,6 +148,7 @@ def test_private_flag_applies_to_private_ipv6_hosts(value: str):
+         "http://[2001:4860:4860::8888]/",
+         "http://[2606:4700:4700::1111]:443/dns-query",
+         "http://[::ffff:1.1.1.1]/",
++        "http://[2001:db8::1]/",
+     ],
+ )
+ def test_private_flag_applies_to_public_ipv6_hosts(value: str):
+-- 
+2.55.0.windows.2
+

@@ -50,7 +50,7 @@
 | IP-EP-25 | ipv6: whitespace or newline around the address | invalid | ` ::1`, `::1\n` | no |
 | IP-EP-26 | ipv6: `%` with an empty or repeated zone id | invalid | `fe80::1%` | no |
 | IP-EP-27 | ipv6: URI bracket form | invalid | `[::1]` | no |
-| IP-EP-28 | ipv6: malformed prefix (empty, non-decimal, repeated, mask) | invalid | `::1/`, `::1/a`, `::1/64/64`, `::1/ffff::` | partly (negative only) |
+| IP-EP-28 | ipv6: malformed prefix (empty, non-decimal, repeated, mask) or empty address before the prefix (`/64`, the IPv6 counterpart of IP-EP-10) | invalid | `::1/`, `::1/a`, `::1/64/64`, `::1/ffff::` | partly (negative only) |
 
 ### Boundary values
 | ID | Boundary (source) | Just inside | On / just outside | Expected |

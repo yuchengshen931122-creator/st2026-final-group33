@@ -213,6 +213,7 @@ def test_returns_failed_validation_on_length_beyond_limit(value: str, flags: dic
             {"rfc_1034": True, "rfc_2782": True},
             id="EM-DT-06-1034+2782",
         ),
+        # EM-EP-20 (well-formed IPv4 literal with `ipv4_address`) is tested by this case
         pytest.param("user@[192.0.2.1]", {"ipv4_address": True}, id="EM-DT-07-ipv4"),
         pytest.param(
             "user@[192.0.2.1]",
