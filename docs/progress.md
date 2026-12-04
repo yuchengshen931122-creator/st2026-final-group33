@@ -20,6 +20,8 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-11-24 | Upstream corrections posted: our three duplicate issue and pull-request pairs (#582/#585, #583/#586, #584/#587) closed with comments that point to the older items and name the two faults; history added to discussion #591 | `docs/upstream/corrections.md` |
 | 2026-11-24 | Three upstream fixes prepared on local branches (F-09 `private` for IPv6 hosts; F-13 IDN labels with an edge hyphen; F-11 and F-12 card number length), each with tests, checked with upstream's pytest, Ruff, Pyright and Bandit, and tested for merge conflicts with the open upstream pull requests | `docs/upstream/prepared/` |
 | 2026-11-24 | The three prepared fixes opened upstream: #592 (F-09), #593 (F-13), #594 (F-11, F-12); upstream's CI waits for a maintainer's approval | [#592](https://github.com/python-validators/validators/pull/592), [#593](https://github.com/python-validators/validators/pull/593), [#594](https://github.com/python-validators/validators/pull/594), `docs/upstream/README.md` |
+| 2026-12-04 | The presentation is moved to 8 December. Final checks: 謝宜宸 and 曾彥熹 each directed an AI session for their part of the team guide (cross-check and kill matrix re-run in a fresh clone; twelve survivors spot-checked; findings and LLM review re-checked; 32 design rows traced, seven documentation fixes, three proposals decided by the group leader) | PR #40, `docs/review/xie-yichen-checks.md`, `docs/review/zeng-yanxi-checks.md` |
+| 2026-12-04 | The three upstream branches pass upstream's suite on Python 3.11 to 3.14; the four url mutants measured on eight real CPython releases; the cross-check with `mutmut run` extended to all six modules (two faults of the cross-check script fixed); the runner no longer counts an interrupted session as a kill; one boundary test added (EM-BV-08, 62 characters); future work added to the report and the slides; speaker notes for all three presenters | `results/url_bracket_versions.json`, `results/crosscheck.json`, `slides/notes/` |
 
 ## Test results over time
 
@@ -40,7 +42,9 @@ killed is not killed any more.
 ## Open
 
 - Upstream: pull requests #592, #593 and #594 and discussion #591 wait for a maintainer;
-  goal G2 (one merged) depends on that. Replies there need a person.
+  goal G2 (one merged) depends on that. A contributor reviewed #592 and #594; the extra
+  tests suggested for #592 and two replies are prepared (`docs/upstream/review-replies.md`)
+  and wait for the account owner's decision.
 - No review decision has been confirmed by hand by a team member. The second review was
   made by AI agents (`docs/review/`); [`docs/TEAM_REVIEW.zh-TW.md`](TEAM_REVIEW.zh-TW.md)
   says how a member can spot-check and record it under their own name (issue #19).

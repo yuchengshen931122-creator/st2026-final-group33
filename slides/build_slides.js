@@ -199,7 +199,7 @@ pres.addSection({ title: section });
   arrow(12.2, 4.15, 0, 0.87, true);
   text(s, "docstrings + RFCs", { x: 3.9, y: 2.1, w: 2.2, h: 0.35, fontSize: 14, color: C.text2, align: "right" });
   text(s, `${T.survivors} survivors`, { x: 3.9, y: 4.75, w: 2.2, h: 0.35, fontSize: 14, color: C.text2, align: "right" });
-  text(s, "Mutation tool: mutmut 2.5.1, run in parallel on private copies; verdicts identical to `mutmut run` on 140 mutants.", { x: MX, y: 6.1, w: 11.9, h: 0.5, fontSize: 15, color: C.text2 });
+  text(s, "Mutation tool: mutmut 2.5.1, run in parallel on private copies; verdicts identical to `mutmut run` on all 423 mutants of the six modules.", { x: MX, y: 6.1, w: 11.9, h: 0.5, fontSize: 15, color: C.text2 });
 }
 
 // ====================================================================== 5 baseline
@@ -442,7 +442,7 @@ section = "Demo and wrap-up";
 pres.addSection({ title: section });
 {
   const s = slide("Demo: one mutant through the pipeline, then one finding",
-    `Demo：執行 python demo/demo.py，大約二十秒。它會顯示一個 mutant、證明上游的 1,574 個測試在 mutant 上全部通過、顯示模型收到的提示和它回答的測試、再證明這個測試在原始程式通過而在 mutant 上失敗；最後現場重現 F-09。如果現場不方便跑，repo 裡有 sample_output.txt。`);
+    `Demo：執行 python demo/demo.py（不加 --no-pause，每講完一步按 Enter；一口氣跑完約 10 秒）。它會顯示一個 mutant、證明上游的 1,574 個測試在 mutant 上全部通過、顯示模型收到的提示和它回答的測試、再證明這個測試在原始程式通過而在 mutant 上失敗；最後現場重現 F-09。如果現場不方便跑，repo 裡有 sample_output.txt。`);
   codeBox(s, [
     "$ python demo/demo.py",
     "",
@@ -478,7 +478,7 @@ pres.addSection({ title: section });
 // ====================================================================== 18 project
 {
   const s = slide("Project management, upstream, and use of AI",
-    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；我們已經自己把這三組關閉並留言說明，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。之後我們照正確的做法重新開了三個 PR（#592 到 #594）：F-09（維護者自己要求的那一個 PR）、IDN 連字號、卡號長度，每一個都先搜尋過上游、附回歸測試、送出前通過上游自己的 pytest、Ruff、Pyright 和 Bandit。目前都還在等維護者審查。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；原本規劃由組員做的人工複核，改由兩個獨立的 AI agent 進行，紀錄在 docs/review，沒有以組員名義提交任何東西。所有數字都是執行 repo 裡的腳本產生的。`);
+    `專案管理：所有東西都在一個 GitHub repo，先把計畫開成 19 個 issue、五個里程碑，每項工作用分支和 pull request 合併，CI 會跑 lint、上游測試、我們的測試、覆蓋率，在 main 上還會重跑 mutation 檢查。上游貢獻：三個 issue 加三個修正 PR 和一個安全性回報已經送出，但第二次審查發現三組都跟上游既有的 issue 或 PR 重複，其中兩個 PR 還有瑕疵；我們已經自己把這三組關閉並留言說明，G2 沒有達成。這是這個專題做得最差的一部分，教訓是回報之前要先搜尋。之後我們照正確的做法重新開了三個 PR（#592 到 #594）：F-09（維護者自己要求的那一個 PR）、IDN 連字號、卡號長度，每一個都先搜尋過上游、附回歸測試、送出前通過上游自己的 pytest、Ruff、Pyright 和 Bandit。目前都還在等維護者審查。最後要誠實說明：這個專題大量使用 AI。LLM 路線本身就是實驗對象；Claude Code 也協助寫 pipeline、規格測試的初稿、報告和簡報，並做第一輪審查；第二輪審查由兩個獨立的 AI agent 進行，紀錄在 docs/review。最後一週，宜宸和彥熹各自在這台電腦上指揮一個 AI session 完成自己那部分的檢查，結果也在 docs/review，標明是 AI 執行、不是親手檢查。我們三個人共用一台電腦和一個 GitHub 帳號，所以 commit 紀錄看不出分工，分工寫在報告 6.2 節。所有數字都是執行 repo 裡的腳本產生的。`);
   bullets(s, [
     "One GitHub repository: 19 issues in 5 milestones, work merged through pull requests",
     `CI on every pull request: lint (upstream rules), upstream suite, our ${N.our_cases} test cases, coverage; mutation re-check on main`,
@@ -489,8 +489,31 @@ pres.addSection({ title: section });
     "Sent: 3 issues with fix pull requests (#582/#585, #583/#586, #584/#587) and security report #591. None merged: goal G2 is not met",
     "Each of the three repeated an older upstream item, two with a fault: closed by us with an explanation. Three new pull requests (#592–#594: F-09, F-13, card length) were then opened the right way: search first",
   ], { x: 6.9, y: 2.3, w: 5.75, h: 2.4, fontSize: 17 });
-  text(s, "Use of AI, stated plainly", { x: MX, y: 4.9, w: 11.9, h: 0.4, fontSize: 19, bold: true });
-  text(s, "The LLM track is the experiment (Claude Opus 5.5; prompts and raw answers are in the repository). Claude Code also assisted with the pipeline, the first drafts of the specification-based tests, the report and these slides, and made the first pass of the review. The second review was made by two independent AI agent sessions in place of the members' manual review; no decision has been confirmed by hand.", { x: MX, y: 5.4, w: 11.9, h: 1.4, fontSize: 17, color: C.text2 });
+  text(s, "Use of AI and of the team, stated plainly", { x: MX, y: 4.9, w: 11.9, h: 0.4, fontSize: 19, bold: true });
+  text(s, "The LLM track is the experiment (Claude Opus 5.5; prompts and raw answers are in the repository). Claude Code also built the pipeline, drafted the specification-based tests, the report and these slides, and made the first review; two independent AI sessions made the second. In the last week each member directed an AI session for their own part of the checks. All three of us work on one computer and one GitHub account; no review decision has been confirmed by hand.", { x: MX, y: 5.35, w: 11.9, h: 1.5, fontSize: 16, color: C.text2 });
+}
+
+// ====================================================================== 19 future work
+{
+  const s = slide("Future work",
+    `未來展望分三塊。第一是上游：先把 #592 到 #594 走完審查，維護者有意見就修；之後再把上游還不知道的七個缺陷（F-02、F-06、F-16 到 F-20）一次一個回報，每個都附修正和測試，四個偏差則當成問題提出來討論。第二是方法：LLM 路線這次只有一個模型跑一次，下一步要用 API 跑多次、多個模型，量出變異和每個被接受的測試要多少成本；也想試試把規格（docstring、RFC 段落）直接放進提示，看能不能減少違反標準的測試。另外，在原始程式上失敗的測試不該直接丟掉，應該交給人當作缺陷候選，這次唯一被 F1 丟掉的那個測試就指到一個真的缺陷。等價 mutant 方面，第二次審查用的差異比對（大量產生輸入、在多個 CPython 版本上比較）可以變成 pipeline 的固定步驟。第三是範圍和工具：過濾掉只有 XX 標記才分得出的 mutant、換一個工具比較結果有多少是工具造成的、再擴大到風險表上的下一個模組 uri。最後，請組員親手抽查一部分 AI 的審查決定，量 AI 和人的判斷有多一致。`);
+  const col = (x, w, head, items) => {
+    text(s, head, { x, y: 1.7, w, h: 0.45, fontSize: 20, bold: true });
+    bullets(s, items, { x, y: 2.25, w, h: 4.4, fontSize: 17 });
+  };
+  col(MX, 5.7, "Upstream and people", [
+    "See #592–#594 through review; fix what the maintainers ask for",
+    "Then report the 7 defects upstream does not know yet (F-02, F-06, F-16–F-20), one at a time, each with a fix and tests",
+    "Raise the 4 deviations as questions, not bug reports",
+    "Members confirm a sample of the AI review decisions by hand, to measure how far AI and human verdicts agree",
+  ]);
+  col(6.9, 5.75, "Method", [
+    "LLM track: several runs and models through the API; measure variance and cost per accepted test",
+    "Put the specification (docstring, RFC excerpt) into the prompt and see whether fewer tests contradict it",
+    "Tests that fail on the original code go to a person as defect candidates",
+    "Make the differential check for equivalent mutants (generated inputs, several CPython releases) a pipeline step",
+    "Drop marker-only mutants, compare with a second mutation tool, extend to the next module on the risk list (uri)",
+  ]);
 }
 
 (async () => {

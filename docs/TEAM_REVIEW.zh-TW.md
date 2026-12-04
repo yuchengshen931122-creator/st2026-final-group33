@@ -54,11 +54,21 @@ repo 是私有的，請先請組長把你的 GitHub 帳號加為 collaborator。
    說明和檢查結果在 `docs/upstream/prepared/`；請讀一下三份說明，
    被問到「你們對上游貢獻了什麼」時答得出來。維護者如果回覆，需要人來回應。
 
-## 3. 上台前
+## 3. 上台前（12/8 報告）
 
-1. 排練簡報（`slides/Group33_final_presentation.pptx`，每張的備忘稿有中文講稿）和 demo：
-   `python demo/demo.py`
-2. 第 13、18 張會講到 AI 的使用方式和第二次審查；請照實講，不要說成是組員親手複核的。
+教授改成 12/8 直接報告成果。分工照提案的角色，依投影片標題：
+
+| 報告人 | 投影片 |
+|---|---|
+| 沈昱成 | 開場三張（標題、Covering a branch…、Target）、LLM track、Example、A second, independent review…、What we learned、Project management…、Future work |
+| 謝宜宸 | Two tracks, measured against the same 119 surviving mutants、Baseline、Mutation score 72% → 90%…、Demo（現場操作 `python demo/demo.py`） |
+| 曾彥熹 | Test strategy: risk decides…、Specification track…、The LLM kills more mutants…、Filters are not enough…、21 findings…、F-09 |
+
+1. 每張投影片的備忘稿有中文講稿；宜宸和彥熹各自的講稿和可能被問的問題另外整理在各自的
+   session 資料夾，組長會收齊。
+2. 排練 demo：`python demo/demo.py --no-pause`，約 20 秒；現場不方便跑就用 `demo/sample_output.txt`。
+3. 講到 AI 的使用方式和兩次審查時請照實講：審查是 AI 做的，組員在最後一週指揮 AI session
+   做自己那部分的檢查，沒有任何決定是人親手確認過的。
 3. 要重建報告和簡報（需要 Windows 和 Edge）：
    `python -m pipeline.evaluate && python -m pipeline.llm_stats --run opus-5-5`
    `python report/figures.py && python report/build_report.py`

@@ -68,7 +68,7 @@
 | IP-BV-11 | 169.254.0.0/16 link-local (RFC 3927) | `169.254.0.0`, `169.254.255.255` | `169.253.255.255`, `169.255.0.0` | private / public |
 | IP-BV-12 | 127.0.0.0/8 loopback (RFC 1122 section 3.2.1.3 g) | `127.0.0.0`, `127.255.255.255` | `126.255.255.255`, `128.0.0.0` | private / public |
 | IP-BV-13 | start of class D, link-scope 224.0.0.0/24 (RFC 5771 section 4) | `224.0.0.0` | `223.255.255.255` | private / public |
-| IP-BV-14 | local-scope multicast, class E, limited broadcast (RFC 2365 section 6.1, RFC 1112 section 4, RFC 1122 section 3.2.1.3 c) | `239.255.255.255`, `240.0.0.0`, `255.255.255.255` | none (top of the address space) | private |
+| IP-BV-14 | local-scope multicast, class E, limited broadcast (RFC 2365 section 6.1, RFC 1112 section 4, RFC 1122 section 3.2.1.3 c). The docstring counts broadcast as private, and the limited broadcast address lies inside class E (240.0.0.0/4); other blocks that are not globally reachable, such as 100.64.0.0/10 or 198.18.0.0/15, are covered by no word of the docstring and are left open | `239.255.255.255`, `240.0.0.0`, `255.255.255.255` | none (top of the address space) | private |
 | IP-BV-15 | ipv6 group value 0..ffff in 1-4 digits (RFC 4291 section 2.2) | `0:0:0:0:0:0:0:0`, `ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff` | 5 digits (upstream) | valid / invalid |
 | IP-BV-16 | eight groups when `::` is absent | 8 (upstream) | `1:2:3:4:5:6:7`; 9 (upstream) | valid / invalid |
 | IP-BV-17 | at most seven groups next to `::` | `1:2:3::5:6:7:8`, `::2:3:4:5:6:7:8` | `1:2:3:4::5:6:7:8` | valid / invalid |

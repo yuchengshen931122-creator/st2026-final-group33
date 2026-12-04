@@ -61,7 +61,7 @@
 | HN-BV-01 | Simple label min length 1 (RFC 1035 §2.3.1 grammar) | 2: `ab` | on 1: `a`, `a:80`, `a.`; outside 0: see HN-EP-14, HN-EP-20 | valid; valid; invalid |
 | HN-BV-02 | Simple label max length 63 (RFC 1035 §2.3.4; RFC 1123 §2.1) | 62 × `a` | on 63: bare, with `:80`, with `.`; outside 64: same three | valid; valid; invalid. 62 and 63 fail: BUG-HOSTNAME-1 |
 | HN-BV-03 | Hyphen position in a label (RFC 952; RFC 1123 §2.1) | second and second to last: `a-b` | first `-ab`; last `ab-`, `ab-.`; alone `-` | valid; invalid |
-| HN-BV-04 | Port min 1 (0 is reserved in the IANA registry; upstream rejects `:0`) | 2 | on 1; outside 0 | valid; valid; invalid |
+| HN-BV-04 | Port min 1 (0 is reserved in the IANA registry, and an upstream test pins `_example.com:0` as invalid, so rejecting 0 is upstream's stated intent; RFC 3986 `port = *DIGIT` alone would allow it) | 2 | on 1; outside 0 | valid; valid; invalid |
 | HN-BV-05 | Port max 65535 (16-bit port field, RFC 9293 §3.1) | 65534 | on 65535; outside 65536 | valid; valid; invalid |
 | HN-BV-06 | Number of port digits changes | 9, 10, 9999, 10000 | - | valid |
 | HN-BV-07 | IPv4 octet 0-255 (RFC 3986 §3.2.2 `dec-octet`) | - | on `0.0.0.0`, `255.255.255.255`; outside `256.255.255.255`, `255.255.255.256` | valid; invalid |

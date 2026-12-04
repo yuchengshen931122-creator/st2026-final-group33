@@ -203,6 +203,502 @@
    }
   }
  },
+ "url": {
+  "mutmut_cli": {
+   "killed": 67,
+   "survived": 53
+  },
+  "our_runner": {
+   "killed": 67,
+   "survived": 53
+  },
+  "mutants_compared": 120,
+  "mutants_without_counterpart": [],
+  "different_verdict": [],
+  "identical_verdict_for_every_mutant": true,
+  "verdicts": {
+   "url:14.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:18.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:20.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:20.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:22.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:22.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:27.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:31.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:33.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:33.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:35.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:35.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:37.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:37.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:48.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:49.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:50.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:51.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:52.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:53.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:54.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:55.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:56.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:57.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:58.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:59.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:60.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:61.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:65.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:71.5": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:71.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:71.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:71.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:71.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:71.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:76.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:77.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:78.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:78.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:78.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:82.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:82.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:84.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:84.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:84.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:87.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:86.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:86.4": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:86.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:86.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:86.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:102.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:102.4": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:102.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:102.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:102.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:103.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:104.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:104.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:104.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:108.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:108.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:108.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:109.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:109.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:109.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:109.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:120.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:120.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:120.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:124.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:124.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:124.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:125.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:125.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:125.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:125.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:135.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:140.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:140.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:142.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:142.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:148.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:147.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:148.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:150.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:150.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:150.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:153.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:154.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:154.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:154.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:158.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:158.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:159.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:164.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:167.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:169.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:170.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:171.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:172.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:173.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:174.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:176.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:177.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "url:234.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:234.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:234.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:237.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:240.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:242.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.6": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:246.5": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:264.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "url:262.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   }
+  }
+ },
  "hostname": {
   "mutmut_cli": {
    "killed": 38,
@@ -427,6 +923,350 @@
    }
   }
  },
+ "domain": {
+  "mutmut_cli": {
+   "killed": 53,
+   "survived": 29
+  },
+  "our_runner": {
+   "killed": 53,
+   "survived": 29
+  },
+  "mutants_compared": 82,
+  "mutants_without_counterpart": [],
+  "different_verdict": [],
+  "identical_verdict_for_every_mutant": true,
+  "verdicts": {
+   "domain:18.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:20.10": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:20.9": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.8": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.7": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.6": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.5": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.4": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:20.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:21.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:23.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:25.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:26.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:30.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:32.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:33.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:34.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:35.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:35.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:35.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:36.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:38.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:39.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:52.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:55.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:53.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:53.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:54.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:54.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:54.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:54.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:58.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:60.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:60.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:60.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:60.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:94.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:95.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:99.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:101.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:101.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:101.2": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:101.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:101.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:104.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:106.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:106.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:106.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:107.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:107.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:107.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:109.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:109.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:109.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:110.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:110.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:110.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:112.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:116.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:116.4": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:116.5": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:116.3": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:116.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:116.1": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "domain:116.6": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:117.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:119.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:119.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:133.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:121.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:123.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:123.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:125.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:125.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:128.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:128.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:130.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:130.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "domain:135.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   }
+  }
+ },
  "ip_address": {
   "mutmut_cli": {
    "killed": 35,
@@ -602,6 +1442,346 @@
     "our_runner": "killed"
    },
    "ip_address:139.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   }
+  }
+ },
+ "card": {
+  "mutmut_cli": {
+   "killed": 80,
+   "survived": 1
+  },
+  "our_runner": {
+   "killed": 80,
+   "survived": 1
+  },
+  "mutants_compared": 81,
+  "mutants_without_counterpart": [],
+  "different_verdict": [],
+  "identical_verdict_for_every_mutant": true,
+  "verdicts": {
+   "card:10.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:11.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:32.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:33.0": {
+    "mutmut_run": "survived",
+    "our_runner": "survived"
+   },
+   "card:35.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:36.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:36.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:36.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:36.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:36.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.7": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.5": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.6": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:37.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:38.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:38.4": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:38.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:38.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:38.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:40.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:43.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:44.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:61.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:61.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:62.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:62.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:62.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:65.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:66.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:83.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:83.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:84.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:84.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:84.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:87.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:88.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:105.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:105.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:106.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:106.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:106.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:109.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:110.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:127.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:127.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:128.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:128.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:128.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:131.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:132.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:149.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:149.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:150.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:150.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:150.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:150.3": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:153.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:154.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:171.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:171.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:172.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:172.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:172.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:175.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:176.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:193.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:193.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:194.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:194.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:194.2": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:197.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:198.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:215.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:215.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:216.0": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:216.1": {
+    "mutmut_run": "killed",
+    "our_runner": "killed"
+   },
+   "card:216.2": {
     "mutmut_run": "killed",
     "our_runner": "killed"
    }

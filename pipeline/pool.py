@@ -91,8 +91,13 @@ def run_pytest(
         return Run("timeout", None, time.time() - t0)
     secs = time.time() - t0
     code = proc.returncode
-    # pytest: 0 all passed, 1 some failed, 2 interrupted (collection/import error), others = misuse
-    status = {0: "pass", 1: "fail", 2: "fail"}.get(code, "error")
+    # pytest: 0 all passed, 1 some failed, 2 interrupted, others = misuse. A mutant that
+    # breaks an import interrupts the session during collection, which counts as a kill;
+    # any other interruption (e.g. a KeyboardInterrupt) says nothing about the mutant.
+    if code == 2:
+        status = "fail" if " during collection" in out else "error"
+    else:
+        status = {0: "pass", 1: "fail"}.get(code, "error")
     run = Run(status, code, secs, tail=out[-1500:])
     if junit and xml.exists():
         for case in ET.parse(xml).getroot().iter("testcase"):

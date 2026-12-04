@@ -104,7 +104,7 @@ pip install -r requirements.txt
 
 python -m pytest tests                       # our tests against the pinned library
 python -m pipeline.baseline                  # every mutant vs. the upstream suite (~20 min, 18 workers)
-python -m pipeline.crosscheck                # same verdicts as `mutmut run` on three modules
+python -m pipeline.crosscheck                # same verdicts as `mutmut run` on the six target modules
 python -m pipeline.coverage_report           # branch coverage for the five test sets
 python -m pipeline.killmatrix                # which of our tests kills which survivor
 python -m pipeline.evaluate                  # results/summary.json
@@ -130,9 +130,9 @@ in, and otherwise only writes the prompt files (`--backend files`).
 seconds per mutant here, and mutmut 3 does not run on Windows at all). `pipeline/mutants.py`
 asks the mutmut 2.5.1 engine for the mutants, and `pipeline/pool.py` runs them in parallel
 on private copies of the library against the command upstream CI uses (`pytest .`).
-`pipeline/crosscheck.py` runs the unmodified `mutmut run` on `email`, `hostname` and
-`ip_address` and compares the two verdicts mutant by mutant (a mutant is identified by
-its diff against the original file): all 140 are identical, and the pairs are stored in
+`pipeline/crosscheck.py` runs the unmodified `mutmut run` on all six target modules and
+compares the two verdicts mutant by mutant (a mutant is identified by its diff against
+the original file): all 423 are identical, and the pairs are stored in
 `results/crosscheck.json`.
 
 ## Use of AI tools

@@ -6,7 +6,7 @@ no network and no model call (the model's saved answer is replayed).
 
 ```bash
 python demo/demo.py                       # pauses after each step
-python demo/demo.py --no-pause            # about 20 seconds
+python demo/demo.py --no-pause            # about 10 seconds; on stage, run it without --no-pause
 python demo/demo.py --mutant email:63.0   # any mutant id from results/mutation/baseline/
 ```
 

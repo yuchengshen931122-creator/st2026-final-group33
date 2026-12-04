@@ -73,9 +73,9 @@
  },
  "tests/spec/test_spec_email.py": {
   "functions": 26,
-  "cases": 151,
+  "cases": 152,
   "passed": 130,
-  "xfailed": 21
+  "xfailed": 22
  },
  "tests/spec/test_spec_hostname.py": {
   "functions": 24,
