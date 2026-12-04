@@ -42,9 +42,9 @@
 | EM-EP-19 | Malformed domain name: empty label, `_`, non-LDH character, all-numeric TLD, port | invalid | `user@example..com` | partly |
 | EM-EP-20 | Well-formed IPv4 literal with `ipv4_address` | valid | `user@[192.0.2.1]` | no (tested as EM-DT-07) |
 | EM-EP-21 | Well-formed IPv6 literal with `ipv6_address`: full form, upper-case hex, IPv4-mapped, each with the `IPv6:` tag that RFC 5321 4.1.3 requires | valid (BUG-EMAIL-4) | `user@[IPv6:2001:DB8::1]` | no |
-| EM-EP-22 | IPv6 literal carrying the RFC 5321 `IPv6:` tag | valid | `user@[IPv6:2001:db8::1]` | no |
+| EM-EP-22 | IPv6 literal carrying the RFC 5321 `IPv6:` tag (EM-EP-22a is the same input as EM-DT-08-ipv6) | valid (BUG-EMAIL-4) | `user@[IPv6:2001:db8::1]` | no |
 | EM-EP-23 | Malformed IPv4 literal: 3 or 5 numbers, prefix length | invalid | `user@[192.0.2]` | no |
-| EM-EP-24 | Malformed IPv6 literal: non-hex digit, two `::` | invalid | `user@[2001:db8::g]` | no |
+| EM-EP-24 | Malformed IPv6 literal: non-hex digit, two `::`. Written without the `IPv6:` tag on purpose, so that the value reaches the IPv6 parser; a tagged value is already rejected because of BUG-EMAIL-4 | invalid | `user@[2001:db8::g]` | no |
 | EM-EP-25 | Missing bracket or empty brackets | invalid | `user@[192.0.2.1` | no |
 | EM-EP-26 | Repeated brackets | invalid | `user@[[192.0.2.1]]` | no |
 | EM-EP-27 | Brackets around a host name instead of an address | invalid | `user@[example.com]` | no |
@@ -61,7 +61,7 @@
 | EM-BV-07 | Label at most 63 octets (RFC 1035 2.3.4), dotted name | – | 63 / 64 | valid / invalid |
 | EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a` | 63 / 64 | valid, valid / invalid |
 | EM-BV-09 | IPv4 number 0..255 (RFC 5321 4.1.3, `Snum`) | `[0.0.0.0]` | `[255.255.255.255]` / `[256.255.255.255]` | valid, valid / invalid |
-| EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`) | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
+| EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`); the invalid values are untagged for the reason given at EM-EP-24 | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
 
 ### Flag interactions
 V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; all rows use the local part `user`.

@@ -1,0 +1,57 @@
+# Reviews of our upstream pull requests, and prepared replies
+
+State on 2026-12-04. No maintainer has reviewed #592, #593 or #594 yet, and upstream
+`master` has not moved since 22786cc (2026-10-17). Two of the three pull requests have a
+review from another contributor (not a maintainer).
+
+## #592 (F-09, `private` for IPv6 hosts)
+
+Review by a contributor, 2026-11-27, "COMMENTED": verified the branch locally (166 tests),
+probed the boundaries through `url()`, and agreed with the approach, including the
+IPv4-mapped delegation and the handling of zone identifiers. One suggestion:
+
+> documentation and transition ranges classify as public here
+> [...] A parametrize row or two (2001:db8::/32 accepted with private=False, maybe an
+> [::ffff:...] row alongside) would keep that parity from drifting accidentally in
+> either direction.
+
+**Prepared, not pushed:** a follow-up commit on the local branch `ipv6-private-flag`
+([01b-ipv6-documentation-ranges.patch](prepared/01b-ipv6-documentation-ranges.patch))
+that adds exactly those rows: `2001:db8::1`, `2001:db8::/32` and `::ffff:192.0.2.1` to the
+public IPv6 cases of `tests/test_ip_address.py`, and `http://[2001:db8::1]/` to the public
+cases of `tests/test_url.py`. No source change. Checked with upstream's tool chain:
+`pytest .` 1,623 passed, Ruff, Ruff format and Pyright clean. The behaviour was checked
+first: on the branch, `ipv6('2001:db8::1', private=False)` and
+`ipv4('192.0.2.1', private=False)` are both valid, so the new rows document what the
+change already does.
+
+Prepared reply, to be posted together with the push:
+
+> Thanks for checking this so carefully. Agreed on the documentation ranges: the new
+> rows pin `2001:db8::/32` and `::ffff:192.0.2.1` as public, the same as `192.0.2.0/24`
+> for `ipv4()`, so the parity is now tested in both directions. 6to4 (`2002::/16`) and
+> NAT64 (`64:ff9b::/96`) stay out of the list, as described above; happy to add them if
+> the maintainers want them treated as private. (Prepared with the help of an AI
+> assistant.)
+
+## #594 (F-11, F-12, card number length)
+
+Review by the same contributor, 2026-11-29, "COMMENTED": verified the branch (137 card
+tests and the doctests), confirmed the boundaries and that the brand validators are not
+affected. One observation, explicitly "not a request": the 2017 edition of ISO/IEC 7812-1
+would imply a floor of 10 digits, but 8 is defensible for cards in circulation.
+
+Nothing needs to change. Prepared reply, optional:
+
+> Thanks for the review. We kept 8 as the loosest value we could justify for cards in
+> circulation; if the maintainers prefer the 2017 layout, raising it to 10 is one number
+> in the code and one test value. (Prepared with the help of an AI assistant.)
+
+## #593 (F-13, IDN labels with an edge hyphen)
+
+No review yet.
+
+## Who decides
+
+Pushing the follow-up commit and posting the replies are public actions under the group
+leader's GitHub account, so they wait for his decision.

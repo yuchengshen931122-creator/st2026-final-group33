@@ -34,7 +34,7 @@
 | URL-EP-11 | ASCII excluded from userinfo: `"`, `\`, `<`, `^` | invalid (`<`, `^`, `"` in password: BUG-URL-4) | `http://us<er@example.com/` | no |
 | URL-EP-12 | userinfo present but host empty (RFC 9110 4.2.1) | invalid | `http://user@:8080/` | no |
 | URL-EP-13 | bracketed IPv6 literal: `::1`, `::`, with userinfo and port | valid | `http://[::1]` | partly |
-| URL-EP-14 | IPv6 without brackets, with one bracket, or followed by text | invalid | `http://::1/` | partly |
+| URL-EP-14 | IPv6 without brackets, without the opening bracket, or followed by text | invalid | `http://::1/` | partly |
 | URL-EP-15 | bracket content that is not an IPv6 address (RFC 3986 3.2.2) | invalid (zone text: BUG-URL-6) | `http://[192.0.2.1]/` | no |
 | URL-EP-16 | IPv4 look-alike with a leading-zero or hexadecimal octet (`dec-octet`; numeric top label) | invalid | `http://192.0.2.01/` | no |
 | URL-EP-17 | backslash in place of a slash | invalid | `http:\\example.com` | no |
@@ -48,7 +48,7 @@
 | URL-EP-25 | ASCII excluded from the path: `"`, `<`, `\`, `^`, `[` | invalid | `http://example.com/a<b` | partly (`">`) |
 | URL-EP-26 | `key=value` fields joined by `&` or `;`, empty value, `/` and `?` in a value | valid | `http://example.com/?a=1;b=2` | partly |
 | URL-EP-27 | empty query, empty fragment | valid | `http://example.com/?` | no |
-| URL-EP-28 | query field without `=` | invalid if `strict_query`, else valid | `http://example.com/?a=1;flag` | partly (strict side only) |
+| URL-EP-28 | query field without `=` | invalid if `strict_query` (docstring and `parse_qs(strict_parsing=True)`; RFC 3986 3.4 allows the field, so the strict verdict is implementation-defined), else valid | `http://example.com/?a=1;flag` | partly (strict side only) |
 | URL-EP-29 | ASCII excluded from the query: `<`, `>`, `"` (RFC 3986 3.4) | invalid (BUG-URL-3) | `http://example.com/?a=<b>` | no |
 | URL-EP-30 | fragment of pchar, `/`, `?`; fragment right after the host (RFC 3986 3.5) | valid | `http://example.com#top` | partly |
 | URL-EP-31 | ASCII excluded from the fragment: `"`, `<`, `\`, `^`, `[` | invalid | `http://example.com/#a<b` | no |
@@ -66,7 +66,7 @@
 | URL-BV-04 | IPv6 address has 8 groups (RFC 3986 3.2.2) | 8 groups (upstream) | `[1:2:3:4:5:6:7]`, `[1:2:3:4:5:6:7:8:9]` | valid / invalid |
 | URL-BV-05 | IPv6 group <= 4 hex digits (`h16 = 1*4HEXDIG`) | 4 digits (upstream) | `[00000::1]` | valid / invalid |
 | URL-BV-06 | domain label <= 63 (RFC 1035 2.3.4) | 63-character label `.com` | 64-character label `.com` | valid / invalid |
-| URL-BV-07 | host name <= 253 characters (RFC 1035 2.3.4, 255 octets on the wire) | 253 characters | 254 characters | valid / invalid |
+| URL-BV-07 | host name <= 253 characters (RFC 1035 2.3.4, 255 octets on the wire); the "above" cases of URL-BV-06 and URL-BV-07 share a test with URL-BV-08 and run with `simple_host=True`, which gives the same verdict as no flag | 253 characters | 254 characters | valid / invalid |
 | URL-BV-08 | single label <= 63 with `simple_host=True` (RFC 1034 3.5) | 63 characters (BUG-URL-8) | 64 characters | valid / invalid |
 | URL-BV-09 | edges of 172.16.0.0/12 under `private` (RFC 1918 3) | `172.16.0.0`, `172.31.255.255` | `172.15.255.255`, `172.32.0.0` | private / public |
 
@@ -119,6 +119,7 @@
 | BUG-URL-9 | `url("file:")`, `url("file://")` | invalid: `file-hier-part = ( "//" auth-path ) / local-path`, both need `path-absolute` (RFC 8089 2) | `True` | `test_returns_failed_validation_on_file_url_without_path` |
 
 ### Open questions
+- Userinfo in an `http` or `https` URL (URL-EP-07): RFC 3986 3.2.1 allows it, but RFC 9110 4.2.4 deprecates it and says a recipient "SHOULD parse for userinfo and treat its presence as an error". The tests follow RFC 3986 and the docstring.
 - Port `0` and ports with leading zeros (`:080`): `port = *DIGIT` admits both, the IANA registry marks 0 as reserved, the implementation rejects both. Not asserted.
 - `#` inside a fragment (`/#a#b`) is excluded by RFC 3986 3.5 but accepted on purpose (upstream issue 403). Not asserted.
 - `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874, obsoleted by RFC 9844 in 2025) are accepted; the docstring mentions neither.
