@@ -22,5 +22,6 @@ owner's approval, and the items were closed.
 | PR #587 | closed in favour of #538 | [comment](https://github.com/python-validators/validators/pull/587#issuecomment-7118305569) |
 | issue #584 | closed; #538 already fixes it | [comment](https://github.com/python-validators/validators/issues/584#issuecomment-7118306545) |
 | discussion #591 | history added: #451 to #453 and what the maintainer asked for | [comment](https://github.com/python-validators/validators/discussions/591#discussioncomment-19844259) |
+| discussion #591 (2026-12-04) | one-line pointer to the fix, pull request #592 | [comment](https://github.com/python-validators/validators/discussions/591#discussioncomment-20140249) |
 
 Each comment says that it was prepared with the help of an AI assistant.
