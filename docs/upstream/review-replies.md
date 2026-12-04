@@ -15,7 +15,7 @@ IPv4-mapped delegation and the handling of zone identifiers. One suggestion:
 > [::ffff:...] row alongside) would keep that parity from drifting accidentally in
 > either direction.
 
-**Prepared, not pushed:** a follow-up commit on the local branch `ipv6-private-flag`
+**Pushed to #592 on 2026-12-04** (with the account owner's approval): a follow-up commit (`38f7e44`) on the branch `ipv6-private-flag`
 ([01b-ipv6-documentation-ranges.patch](prepared/01b-ipv6-documentation-ranges.patch))
 that adds exactly those rows: `2001:db8::1`, `2001:db8::/32` and `::ffff:192.0.2.1` to the
 public IPv6 cases of `tests/test_ip_address.py`, and `http://[2001:db8::1]/` to the public
@@ -25,7 +25,7 @@ first: on the branch, `ipv6('2001:db8::1', private=False)` and
 `ipv4('192.0.2.1', private=False)` are both valid, so the new rows document what the
 change already does.
 
-Prepared reply, to be posted together with the push:
+Reply, [posted on 2026-12-04](https://github.com/python-validators/validators/pull/592#issuecomment-7415667288):
 
 > Thanks for checking this so carefully. Agreed on the documentation ranges: the new
 > rows pin `2001:db8::/32` and `::ffff:192.0.2.1` as public, the same as `192.0.2.0/24`
@@ -41,7 +41,7 @@ tests and the doctests), confirmed the boundaries and that the brand validators 
 affected. One observation, explicitly "not a request": the 2017 edition of ISO/IEC 7812-1
 would imply a floor of 10 digits, but 8 is defensible for cards in circulation.
 
-Nothing needs to change. Prepared reply, optional:
+Nothing needs to change. Reply, [posted on 2026-12-04](https://github.com/python-validators/validators/pull/594#issuecomment-7415667904):
 
 > Thanks for the review. We kept 8 as the loosest value we could justify for cards in
 > circulation; if the maintainers prefer the 2017 layout, raising it to 10 is one number
@@ -54,4 +54,5 @@ No review yet.
 ## Who decides
 
 Pushing the follow-up commit and posting the replies are public actions under the group
-leader's GitHub account, so they wait for the group leader's decision.
+leader's GitHub account, so they waited for the group leader's decision, which was given
+on 2026-12-04; both were done that day.
