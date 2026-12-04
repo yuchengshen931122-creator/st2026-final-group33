@@ -54,4 +54,4 @@ No review yet.
 ## Who decides
 
 Pushing the follow-up commit and posting the replies are public actions under the group
-leader's GitHub account, so they wait for his decision.
+leader's GitHub account, so they wait for the group leader's decision.

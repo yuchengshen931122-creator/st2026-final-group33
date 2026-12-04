@@ -1,6 +1,6 @@
 {
  "test_set": "both",
- "pytest": "2426 passed, 72 xfailed in 43.15s",
+ "pytest": "2426 passed, 73 xfailed in 22.98s",
  "totals": {
   "statements": 828,
   "covered_statements": 785,

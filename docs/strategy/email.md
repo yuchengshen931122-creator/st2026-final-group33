@@ -59,7 +59,7 @@
 | EM-BV-05 | Domain name at most 253 characters, i.e. 255 octets on the wire (RFC 1035 2.3.4; RFC 5321 4.5.3.1.2) | 252 | 253 / 254 | valid, valid / invalid |
 | EM-BV-06 | Same limit with the root dot and `rfc_1034=True` (the dot adds no octet) | 252 + `.` | 253 + `.` / 254 + `.` | valid, valid / invalid |
 | EM-BV-07 | Label at most 63 octets (RFC 1035 2.3.4), dotted name | – | 63 / 64 | valid / invalid |
-| EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a` | 63 / 64 | valid, valid / invalid |
+| EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a`; 62 | 63 / 64 | valid, valid (62 and 63: BUG-EMAIL-8) / invalid |
 | EM-BV-09 | IPv4 number 0..255 (RFC 5321 4.1.3, `Snum`) | `[0.0.0.0]` | `[255.255.255.255]` / `[256.255.255.255]` | valid, valid / invalid |
 | EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`); the invalid values are untagged for the reason given at EM-EP-24 | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
 

@@ -107,10 +107,14 @@ the run exceeds 90 seconds; it *survives* if all 1,574 tests pass. The whole lib
 
 Two safeguards keep the runner honest. Before any measurement it proves that a worker
 really imports its own copy: a deliberately broken module must fail and the clean copy
-must pass. And `pipeline/crosscheck.py` runs the unmodified `mutmut run` on three
-modules (`email`, `hostname`, `ip_address`, 140 mutants) and compares the two verdicts
-mutant by mutant, identifying a mutant by the line it changes and the text before and
-after the change. All 140 agree; the pairs are listed in `results/crosscheck.json`.
+must pass. And `pipeline/crosscheck.py` runs the unmodified `mutmut run` on all six
+target modules (423 mutants) and compares the two verdicts mutant by mutant,
+identifying a mutant by the line it changes and the text before and after the change.
+All 423 agree; the pairs are listed in `results/crosscheck.json`. (The first version
+of the cross-check covered three modules. Extending it on 4 December exposed two faults
+in the cross-check itself, not in the measurements: it counted mutmut's "suspicious"
+verdict, which means a kill that took unusually long, as a survivor, and line-ending
+differences at the end of `card.py` left five mutants without a partner.)
 
 ### Specification track
 
@@ -421,11 +425,21 @@ positions (all of Unicode for the two in `url`, U+0000 to U+2FFF for the two in
 `domain`), and found no difference.
 
 Another {{t_equivalent_here}} are equivalent only on current CPython releases. They sit
-behind a check of bracketed hosts that `urlsplit` gained in 3.11.12, 3.12.9 and 3.13.2;
-on the earlier releases that the library's `requires-python >= 3.11` admits,
-`url('http://[::1]]/')` tells them apart. No test can kill them on the interpreter we
-used (3.13.9) or in CI. We list them separately and do not treat them as equivalent in
-the adjusted score.
+behind a check of bracketed hosts in Python's `urlsplit`. We ran each of them, with and
+without the mutant, on eight real CPython releases (`python -m pipeline.versions`,
+`results/url_bracket_versions.json`):
+
+| CPython | url:109.0 | url:109.3 | url:125.0 | url:125.3 |
+|---|---|---|---|---|
+| 3.11.3 | differs | differs | differs | differs |
+| 3.11.4, 3.12.8, 3.13.1 | same | differs | differs | differs |
+| 3.11.15, 3.12.9, 3.13.2, 3.14.6 | same | same | same | same |
+
+For example, `url('http://[::1]]/')` is rejected by the original everywhere, and accepted
+by `url:109.3` on 3.13.1 but not on 3.13.2. The library's `requires-python >= 3.11`
+admits all eight releases, so we list these four separately and do not treat them as
+equivalent in the adjusted score. On the interpreter of the measurements (3.13.9) and in
+CI no test can kill them.
 
 The ten *marker-only* mutants are the refuted claims from the previous section; they are
 not equivalent, but the only input that separates them is a made-up top-level domain
@@ -541,11 +555,15 @@ were opened on 24 November.
 Each branch passes upstream's full suite and checks, merges without conflict with every
 open upstream pull request that touches the same files, and makes exactly the
 strict-xfail tests of its finding pass when our own tests are run against the patched
-library (6, 4 and 5 cases), with everything else unchanged. These are our own runs:
+library (6, 4 and 5 cases), with everything else unchanged. Each branch also passes on
+Python 3.11, 3.12, 3.13 and 3.14, the versions upstream supports. These are our own runs:
 upstream's CI does not start for a pull request from a fork until a maintainer approves
-it. The patches and descriptions are in `docs/upstream/prepared/`. Whether the three are
-merged is the maintainers' decision; when this report was built they were open and
-unreviewed, so goal G2 is still not met.
+it, and by 4 December no maintainer had. Two of the three were reviewed by another
+contributor. On #594 the reviewer confirmed the behaviour and asked for nothing. On #592
+the reviewer confirmed the approach and suggested tests that pin documentation addresses
+(`2001:db8::/32`) as public, as `192.0.2.0/24` already is for IPv4; we wrote them. The
+patches and descriptions are in `docs/upstream/prepared/`. None of the three is merged,
+so goal G2 is not met.
 
 ### Independent second review
 
@@ -584,7 +602,7 @@ with the recorded decision, and in three more they were unsure. All 23 were foll
   reports had not been checked against the tracker at all (Section 4.7).
 - **A claim stronger than its check.** The cross-check with `mutmut run` compared, per
   verdict, the list of changes, which fixes 131 of the 140 verdicts individually. It now
-  compares mutant by mutant (Section 2.1).
+  compares mutant by mutant, on all six modules (423 mutants; Section 2.1).
 
 The second review is the work of a language model too, of the same family as the first,
 and it is a second opinion, not a sign-off by a person. What it shows is how much a
@@ -645,8 +663,9 @@ only to raise a score, should hand such tests to a human instead of deleting the
   checked. A first pass was made by the AI assistant that built the pipeline, a second by
   two independent AI agent sessions (Section 4.8); both are language models of the same
   family and may share blind spots. No team member has checked the decisions by hand.
-- **Interpreter.** Four equivalence verdicts hold only from certain CPython patch
-  releases on (Section 4.5); we give the adjusted score both ways.
+- **Interpreter.** Four equivalence verdicts hold only from CPython 3.11.12, 3.12.9 and
+  3.13.2 on; we measured this on eight releases (Section 4.5) and give the adjusted
+  score both ways.
 - **Card standard.** ISO/IEC 7812-1 is not freely available. The limits used for `card`
   (digits only, 8 or 10 to 19 digits) come from public summaries, not from the text.
 - **Tool dependence.** mutmut 2.5.1 has few operators and marks strings with `XX`;
@@ -674,18 +693,31 @@ records as killed is no longer killed. A dated progress log is kept in
 
 The proposal assigned coordination and the LLM pipeline to 沈昱成, baseline, mutation
 analysis and CI to 謝宜宸, and the Test Strategy Document, the specification-based tests
-and upstream communication to 曾彥熹. That is not how the work was done, and the
-repository should not be read as if it were. The implementation was carried out in one
-concentrated effort from the group leader's account with heavy use of an AI coding
-assistant; every commit comes from that account. The manual review that the plan left to
-the other two members (issue #19: re-checking the review decisions, the findings and the
-equivalence verdicts) was, at the group leader's direction, carried out by two
-independent AI agent sessions instead, one for each member's part. It is recorded as an
-AI review (Section 4.8 and `docs/review/`), not as the members' own work, and nothing in
-the repository is committed or signed in their names. What remains for the members
-themselves is to read the two review reports, to follow the upstream pull requests
-(Section 4.7) and to present the work; `docs/TEAM_REVIEW.zh-TW.md` is a guide to the
-material.
+and upstream communication to 曾彥熹. The three of us worked on one computer and through
+one GitHub account, the group leader's, so the commit history does not show who did what;
+this section does.
+
+- **Implementation, 21 to 24 November.** The pipeline, both tracks, the evaluation, the
+  report and the slides were built in one concentrated effort directed by 沈昱成, with
+  heavy use of an AI coding assistant.
+- **Second review, 24 November.** Run by two independent AI agent sessions at the group
+  leader's direction, one for each of the other members' areas (Section 4.8).
+- **Final checks, 4 December.** 謝宜宸 and 曾彥熹 each directed an AI session for their
+  own part of the team guide (`docs/TEAM_REVIEW.zh-TW.md`). 謝宜宸's re-ran the
+  cross-check and the kill matrix in a fresh clone, both identical to the recorded files,
+  and checked twelve of the survivors that no test kills against the code and with
+  probes; all twelve agree with the record. 曾彥熹's re-checked the 21 findings against
+  the text of the standards and 27 decisions of the LLM review (no disagreement), read 32
+  design rows against their tests, fixed seven of the ten problems it found in the
+  design documents and left three to the group leader, who decided them (one boundary
+  value added as a test, two reasons written into the design), and wrote the tests that
+  the review of #592 suggested. These are AI runs at a member's request, not checks made
+  by hand; the reports are `docs/review/xie-yichen-checks.md` and
+  `docs/review/zeng-yanxi-checks.md`.
+- **Presentation.** Each member presents the part of the talk that matches the
+  proposal: 謝宜宸 the measurement, the results and the demo; 曾彥熹 the test strategy,
+  the specification track, the comparison and the findings; 沈昱成 the introduction, the
+  LLM track, the review and the outlook.
 
 ### Use of AI tools
 
@@ -711,7 +743,9 @@ This project used AI tools extensively, in three roles that should be kept apart
 Every number in this report is produced by running the scripts in the repository, not by
 a model's statement about them.
 
-## Conclusion
+## Conclusion and future work
+
+### Conclusion
 
 On six modules of `validators`, specification-based tests and mutation-guided LLM tests
 together with a few follow-up tests raise the mutation score from {{t_score_baseline}} to
@@ -728,6 +762,35 @@ the code itself was wrong or missing. An independent second review then told us 
 our own judgement had been too generous: it changed 20 of 188 recorded decisions, and it
 is the reason this report states what was already known upstream and what was not done
 by hand.
+
+### Future work
+
+**Upstream.** Follow #592 to #594 through review and make the changes the maintainers ask
+for. After that, report the seven defects that upstream does not know yet (F-02, F-06 and
+F-16 to F-20), one at a time and each with a fix and tests, and raise the four deviations
+as questions rather than bug reports.
+
+**The LLM track.** Our numbers come from one run of one model. Repeating the run through
+the API, several times and with more than one model, would show how much of the result is
+chance, and what an accepted test costs. Giving the model the specification (the
+docstring and the relevant RFC excerpt) in the prompt may reduce the tests that assert
+what the library does instead of what the standard says, which were the hardest to catch
+in review.
+
+**Tests that fail on the original code.** Filter F1 discards them as wrong; in our run the
+one it discarded pointed at a real defect (F-07). A pipeline aimed at finding bugs should
+pass such tests to a person as defect candidates.
+
+**Equivalent mutants.** The second review checked equivalence claims by running the
+original and the mutant on generated inputs and on several CPython releases. That check
+belongs in the pipeline, so that a claim is tested before a person reads it.
+
+**Mutation tool and scope.** Leave out mutants that only the `XX` marker can tell apart,
+compare the result with a second mutation tool to see how much of it is tool-specific,
+and extend the work to the next modules on the risk list, starting with `uri`.
+
+**Human review.** Every review decision in this project was made by language models. A
+sample confirmed by hand would show how far the AI verdicts agree with a person's.
 
 ## References {.nonum}
 
@@ -767,7 +830,7 @@ pip install -r requirements.txt
 
 python -m pytest tests                      # our {{our_cases}} test cases
 python -m pipeline.baseline                 # every mutant against the upstream suite (~20 min)
-python -m pipeline.crosscheck               # compare with `mutmut run` on three modules
+python -m pipeline.crosscheck               # compare with `mutmut run` on the six target modules
 python -m pipeline.coverage_report          # branch coverage for the five test sets
 python -m pipeline.llm_generate --run NAME  # build prompts; calls the model if a key is set
 python -m pipeline.llm_filter --run NAME    # filters F0-F3 on the saved answers
@@ -776,6 +839,7 @@ python -m pipeline.llm_assemble --run NAME  # accepted tests -> tests/llm/
 python -m pipeline.killmatrix               # which test kills which survivor
 python -m pipeline.evaluate                 # results/summary.json
 python -m pipeline.findings                 # re-run every finding's reproduction
+python -m pipeline.versions                 # four url mutants on eight CPython releases (uv)
 python report/figures.py && python report/build_report.py
 ```
 

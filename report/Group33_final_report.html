@@ -174,7 +174,7 @@ h2#sec-contents { margin-top: 5mm; }
 (mutmut, 2,778 mutants) and added tests to six of its modules in two
 independent ways. The <strong>specification track</strong> derives tests from the docstrings and
 the RFCs with equivalence partitioning, boundary value analysis, decision tables and
-property-based testing (864 test cases). The <strong>LLM track</strong> gives a language
+property-based testing (865 test cases). The <strong>LLM track</strong> gives a language
 model one surviving mutant at a time and keeps a generated test only if it passes four
 automatic filters and a review against the specification (53 tests).
 With 7 follow-up tests from an independent second review they raise the
@@ -192,7 +192,7 @@ decisions; all were corrected.</p>
 </div>
 <div class="keybox"><div class="cell"><div class="big">72% → 90%</div><div class="small">mutation score of the six target modules, upstream suite → with our tests</div></div><div class="cell"><div class="big">75 / 90</div><div class="small">non-equivalent surviving mutants killed</div></div><div class="cell"><div class="big">21</div><div class="small">findings in the library (17 defects), each one reproduced by a test</div></div><div class="cell"><div class="big">53 / 75</div><div class="small">LLM-written tests kept after four filters, one repair round and two reviews</div></div></div>
 <h2 id="sec-contents">Contents</h2>
-<div class="toc"><div class="l1"><a class="t" href="#sec-1">1&ensp;Introduction</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-1">1.1&ensp;Motivation</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-2">1.2&ensp;Target project</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-3">1.3&ensp;Goals and questions</a><span class="p">2</span></div><div class="l1"><a class="t" href="#sec-2">2&ensp;Approach</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-1">2.1&ensp;Baseline measurement</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-2">2.2&ensp;Specification track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-3">2.3&ensp;LLM track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-4">2.4&ensp;Evaluation</a><span class="p">4</span></div><div class="l1"><a class="t" href="#sec-3">3&ensp;Test Strategy Document</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-1">3.1&ensp;Scope and test basis</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-2">3.2&ensp;Risk assessment</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-3">3.3&ensp;Test design techniques</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-4">3.4&ensp;Test oracle and handling of disagreements</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-5">3.5&ensp;Test case design and traceability</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-6">3.6&ensp;Entry and exit criteria</a><span class="p">8</span></div><div class="l2"><a class="t" href="#sec-3-7">3.7&ensp;Environment and tools</a><span class="p">8</span></div><div class="l1"><a class="t" href="#sec-4">4&ensp;Results</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-1">4.1&ensp;Baseline: the upstream suite</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-2">4.2&ensp;Coverage and mutation score (RQ1)</a><span class="p">10</span></div><div class="l2"><a class="t" href="#sec-4-3">4.3&ensp;Specification track vs. LLM track (RQ2)</a><span class="p">11</span></div><div class="l2"><a class="t" href="#sec-4-4">4.4&ensp;Inside the LLM pipeline (RQ3)</a><span class="p">13</span></div><div class="l2"><a class="t" href="#sec-4-5">4.5&ensp;The survivors that remain</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-4-6">4.6&ensp;Defects found</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-4-7">4.7&ensp;Upstream contributions</a><span class="p">17</span></div><div class="l2"><a class="t" href="#sec-4-8">4.8&ensp;Independent second review</a><span class="p">18</span></div><div class="l1"><a class="t" href="#sec-5">5&ensp;Discussion</a><span class="p">19</span></div><div class="l2"><a class="t" href="#sec-5-1">5.1&ensp;What we learned</a><span class="p">19</span></div><div class="l2"><a class="t" href="#sec-5-2">5.2&ensp;Threats to validity</a><span class="p">20</span></div><div class="l1"><a class="t" href="#sec-6">6&ensp;Project management</a><span class="p">21</span></div><div class="l2"><a class="t" href="#sec-6-1">6.1&ensp;Repository, issues, pull requests, CI</a><span class="p">21</span></div><div class="l2"><a class="t" href="#sec-6-2">6.2&ensp;Division of work</a><span class="p">22</span></div><div class="l2"><a class="t" href="#sec-6-3">6.3&ensp;Use of AI tools</a><span class="p">22</span></div><div class="l1"><a class="t" href="#sec-7">7&ensp;Conclusion</a><span class="p">23</span></div><div class="l1"><a class="t" href="#sec-references">References</a><span class="p">23</span></div><div class="l1"><a class="t" href="#sec-appendix-a">Appendix A&ensp;Baseline of all modules</a><span class="p">24</span></div><div class="l1"><a class="t" href="#sec-appendix-b">Appendix B&ensp;Detailed test design per module</a><span class="p">25</span></div><div class="l1"><a class="t" href="#sec-appendix-c">Appendix C&ensp;Reproducing the results</a><span class="p">42</span></div></div>
+<div class="toc"><div class="l1"><a class="t" href="#sec-1">1&ensp;Introduction</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-1">1.1&ensp;Motivation</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-2">1.2&ensp;Target project</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-3">1.3&ensp;Goals and questions</a><span class="p">2</span></div><div class="l1"><a class="t" href="#sec-2">2&ensp;Approach</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-1">2.1&ensp;Baseline measurement</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-2">2.2&ensp;Specification track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-3">2.3&ensp;LLM track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-4">2.4&ensp;Evaluation</a><span class="p">4</span></div><div class="l1"><a class="t" href="#sec-3">3&ensp;Test Strategy Document</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-1">3.1&ensp;Scope and test basis</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-2">3.2&ensp;Risk assessment</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-3">3.3&ensp;Test design techniques</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-4">3.4&ensp;Test oracle and handling of disagreements</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-5">3.5&ensp;Test case design and traceability</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-6">3.6&ensp;Entry and exit criteria</a><span class="p">8</span></div><div class="l2"><a class="t" href="#sec-3-7">3.7&ensp;Environment and tools</a><span class="p">8</span></div><div class="l1"><a class="t" href="#sec-4">4&ensp;Results</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-1">4.1&ensp;Baseline: the upstream suite</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-2">4.2&ensp;Coverage and mutation score (RQ1)</a><span class="p">10</span></div><div class="l2"><a class="t" href="#sec-4-3">4.3&ensp;Specification track vs. LLM track (RQ2)</a><span class="p">11</span></div><div class="l2"><a class="t" href="#sec-4-4">4.4&ensp;Inside the LLM pipeline (RQ3)</a><span class="p">13</span></div><div class="l2"><a class="t" href="#sec-4-5">4.5&ensp;The survivors that remain</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-4-6">4.6&ensp;Defects found</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-4-7">4.7&ensp;Upstream contributions</a><span class="p">17</span></div><div class="l2"><a class="t" href="#sec-4-8">4.8&ensp;Independent second review</a><span class="p">19</span></div><div class="l1"><a class="t" href="#sec-5">5&ensp;Discussion</a><span class="p">20</span></div><div class="l2"><a class="t" href="#sec-5-1">5.1&ensp;What we learned</a><span class="p">20</span></div><div class="l2"><a class="t" href="#sec-5-2">5.2&ensp;Threats to validity</a><span class="p">20</span></div><div class="l1"><a class="t" href="#sec-6">6&ensp;Project management</a><span class="p">21</span></div><div class="l2"><a class="t" href="#sec-6-1">6.1&ensp;Repository, issues, pull requests, CI</a><span class="p">21</span></div><div class="l2"><a class="t" href="#sec-6-2">6.2&ensp;Division of work</a><span class="p">22</span></div><div class="l2"><a class="t" href="#sec-6-3">6.3&ensp;Use of AI tools</a><span class="p">23</span></div><div class="l1"><a class="t" href="#sec-7">7&ensp;Conclusion and future work</a><span class="p">23</span></div><div class="l2"><a class="t" href="#sec-7-1">7.1&ensp;Conclusion</a><span class="p">23</span></div><div class="l2"><a class="t" href="#sec-7-2">7.2&ensp;Future work</a><span class="p">23</span></div><div class="l1"><a class="t" href="#sec-references">References</a><span class="p">24</span></div><div class="l1"><a class="t" href="#sec-appendix-a">Appendix A&ensp;Baseline of all modules</a><span class="p">25</span></div><div class="l1"><a class="t" href="#sec-appendix-b">Appendix B&ensp;Detailed test design per module</a><span class="p">26</span></div><div class="l1"><a class="t" href="#sec-appendix-c">Appendix C&ensp;Reproducing the results</a><span class="p">43</span></div></div>
 <h2 id="sec-1"><span class="num">1</span>Introduction</h2>
 <h3 id="sec-1-1"><span class="num">1.1</span>Motivation</h3>
 <p>The coverage and mutation labs of this course showed that a test suite can execute every
@@ -227,7 +227,7 @@ equivalence partitioning and boundary value analysis. We turned G3 into three qu
 <li><strong>RQ3</strong> What is needed to make LLM-generated tests trustworthy, and how reliable is the
   model's own judgement that a mutant is equivalent?</li>
 </ul>
-<div class="keep"><p class="tcap"><b>Table 1.</b> Goals of the proposal and where the project stands.</p><table class=""><colgroup><col style="width:6%"><col style="width:30%"><col style="width:44%"><col style="width:20%"></colgroup><thead><tr><th></th><th>Goal</th><th>Result</th><th>Status</th></tr></thead><tbody><tr><td>G1a</td><td>≥ 95% branch coverage in each target module</td><td>5 of 6 modules at 100%; <code>url</code> 18/20 (unreachable branches, Section 4.2)</td><td>met, one documented exception</td></tr><tr><td>G1b</td><td>kill ≥ 50% of the non-equivalent survivors</td><td>75 of 90 (83%)</td><td>met</td></tr><tr><td>G2</td><td>≥ 3 upstream pull requests, ≥ 1 merged</td><td>3 issues with fix pull requests were sent and later closed by us as duplicates of older upstream items; 3 new pull requests (#592 to #594) and 1 security report are open (Section 4.7). None merged</td><td>not met yet</td></tr><tr><td>G3</td><td>compare LLM tests with EP/BVA tests</td><td>864 specification-based cases against 53 LLM tests (Sections 4.3 and 4.4)</td><td>met</td></tr></tbody></table></div>
+<div class="keep"><p class="tcap"><b>Table 1.</b> Goals of the proposal and where the project stands.</p><table class=""><colgroup><col style="width:6%"><col style="width:30%"><col style="width:44%"><col style="width:20%"></colgroup><thead><tr><th></th><th>Goal</th><th>Result</th><th>Status</th></tr></thead><tbody><tr><td>G1a</td><td>≥ 95% branch coverage in each target module</td><td>5 of 6 modules at 100%; <code>url</code> 18/20 (unreachable branches, Section 4.2)</td><td>met, one documented exception</td></tr><tr><td>G1b</td><td>kill ≥ 50% of the non-equivalent survivors</td><td>75 of 90 (83%)</td><td>met</td></tr><tr><td>G2</td><td>≥ 3 upstream pull requests, ≥ 1 merged</td><td>3 issues with fix pull requests were sent and later closed by us as duplicates of older upstream items; 3 new pull requests (#592 to #594) and 1 security report are open (Section 4.7). None merged</td><td>not met yet</td></tr><tr><td>G3</td><td>compare LLM tests with EP/BVA tests</td><td>865 specification-based cases against 53 LLM tests (Sections 4.3 and 4.4)</td><td>met</td></tr></tbody></table></div>
 <h2 id="sec-2"><span class="num">2</span>Approach</h2>
 <figure>
 <svg viewBox="0 0 700 212" xmlns="http://www.w3.org/2000/svg" font-family="Segoe UI, Calibri, sans-serif" font-size="11.5">
@@ -278,10 +278,14 @@ the run exceeds 90 seconds; it <em>survives</em> if all 1,574 tests pass. The wh
 (2,778 mutants) takes about 19 minutes on 18 workers.</p>
 <p>Two safeguards keep the runner honest. Before any measurement it proves that a worker
 really imports its own copy: a deliberately broken module must fail and the clean copy
-must pass. And <code>pipeline/crosscheck.py</code> runs the unmodified <code>mutmut run</code> on three
-modules (<code>email</code>, <code>hostname</code>, <code>ip_address</code>, 140 mutants) and compares the two verdicts
-mutant by mutant, identifying a mutant by the line it changes and the text before and
-after the change. All 140 agree; the pairs are listed in <code>results/crosscheck.json</code>.</p>
+must pass. And <code>pipeline/crosscheck.py</code> runs the unmodified <code>mutmut run</code> on all six
+target modules (423 mutants) and compares the two verdicts mutant by mutant,
+identifying a mutant by the line it changes and the text before and after the change.
+All 423 agree; the pairs are listed in <code>results/crosscheck.json</code>. (The first version
+of the cross-check covered three modules. Extending it on 4 December exposed two faults
+in the cross-check itself, not in the measurements: it counted mutmut's "suspicious"
+verdict, which means a kill that took unusually long, as a survivor, and line-ending
+differences at the end of <code>card.py</code> left five mutants without a partner.)</p>
 <h3 id="sec-2-2"><span class="num">2.2</span>Specification track</h3>
 <p>For each target module the tests were designed from the function docstrings and the
 standards they cite, following the Test Strategy Document (Section 3): an input model
@@ -527,7 +531,7 @@ suite and have no test of ours.</p>
 <p>The follow-up tests in <code>tests/review/</code> are not part of this design. They were written after
 the second review, with a surviving mutant in view, from inputs the reviewers found, and
 are counted separately wherever the two tracks are compared.</p>
-<div class="keep"><p class="tcap"><b>Table 3.</b> Size of the test design per module: equivalence classes, boundaries, decision-table rules and properties, and the tests that implement them. A finding that shows in several modules is counted in each.</p><table class=""><thead><tr><th>Module</th><th class="n">EP classes</th><th class="n">Boundaries</th><th class="n">Decision rules</th><th class="n">Properties</th><th class="n">Test functions</th><th class="n">Test cases</th><th class="n">of which xfail</th><th class="n">Findings</th></tr></thead><tbody><tr><td><code>email</code></td><td class="n">27</td><td class="n">10</td><td class="n">10</td><td class="n">6</td><td class="n">26</td><td class="n">151</td><td class="n">21</td><td class="n">8</td></tr><tr><td><code>url</code></td><td class="n">35</td><td class="n">9</td><td class="n">17</td><td class="n">10</td><td class="n">41</td><td class="n">156</td><td class="n">19</td><td class="n">9</td></tr><tr><td><code>hostname</code></td><td class="n">26</td><td class="n">11</td><td class="n">18</td><td class="n">5</td><td class="n">24</td><td class="n">151</td><td class="n">15</td><td class="n">4</td></tr><tr><td><code>domain</code></td><td class="n">30</td><td class="n">11</td><td class="n">9</td><td class="n">7</td><td class="n">25</td><td class="n">124</td><td class="n">4</td><td class="n">1</td></tr><tr><td><code>ip_address</code></td><td class="n">28</td><td class="n">21</td><td class="n">9</td><td class="n">9</td><td class="n">26</td><td class="n">150</td><td class="n">2</td><td class="n">1</td></tr><tr><td><code>card</code></td><td class="n">22</td><td class="n">25</td><td class="n">0</td><td class="n">7</td><td class="n">18</td><td class="n">132</td><td class="n">11</td><td class="n">3</td></tr><tr class="total"><td>all six</td><td class="n">168</td><td class="n">87</td><td class="n">63</td><td class="n">44</td><td class="n">160</td><td class="n">864</td><td class="n">72</td><td class="n">21 distinct</td></tr></tbody></table></div>
+<div class="keep"><p class="tcap"><b>Table 3.</b> Size of the test design per module: equivalence classes, boundaries, decision-table rules and properties, and the tests that implement them. A finding that shows in several modules is counted in each.</p><table class=""><thead><tr><th>Module</th><th class="n">EP classes</th><th class="n">Boundaries</th><th class="n">Decision rules</th><th class="n">Properties</th><th class="n">Test functions</th><th class="n">Test cases</th><th class="n">of which xfail</th><th class="n">Findings</th></tr></thead><tbody><tr><td><code>email</code></td><td class="n">27</td><td class="n">10</td><td class="n">10</td><td class="n">6</td><td class="n">26</td><td class="n">152</td><td class="n">22</td><td class="n">8</td></tr><tr><td><code>url</code></td><td class="n">35</td><td class="n">9</td><td class="n">17</td><td class="n">10</td><td class="n">41</td><td class="n">156</td><td class="n">19</td><td class="n">9</td></tr><tr><td><code>hostname</code></td><td class="n">26</td><td class="n">11</td><td class="n">18</td><td class="n">5</td><td class="n">24</td><td class="n">151</td><td class="n">15</td><td class="n">4</td></tr><tr><td><code>domain</code></td><td class="n">30</td><td class="n">11</td><td class="n">9</td><td class="n">7</td><td class="n">25</td><td class="n">124</td><td class="n">4</td><td class="n">1</td></tr><tr><td><code>ip_address</code></td><td class="n">28</td><td class="n">21</td><td class="n">9</td><td class="n">9</td><td class="n">26</td><td class="n">150</td><td class="n">2</td><td class="n">1</td></tr><tr><td><code>card</code></td><td class="n">22</td><td class="n">25</td><td class="n">0</td><td class="n">7</td><td class="n">18</td><td class="n">132</td><td class="n">11</td><td class="n">3</td></tr><tr class="total"><td>all six</td><td class="n">168</td><td class="n">87</td><td class="n">63</td><td class="n">44</td><td class="n">160</td><td class="n">865</td><td class="n">73</td><td class="n">21 distinct</td></tr></tbody></table></div>
 
 <h3 id="sec-3-6"><span class="num">3.6</span>Entry and exit criteria</h3>
 <p><strong>Entry.</strong> The upstream suite passes on the pinned commit (1,574 tests); the baseline
@@ -590,11 +594,11 @@ on a strict-xfail test that unexpectedly passes (Section 4.3); counting only tes
 pass on the original code, 71 survivors are killed and the score is
 88.7%.</p>
 <h3 id="sec-4-3"><span class="num">4.3</span>Specification track vs. LLM track (RQ2)</h3>
-<div class="keep"><p class="tcap"><b>Table 6.</b> The two tracks side by side (each added to the upstream suite; the follow-up tests of the second review belong to neither).</p><table class=""><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th></th><th><span class="spec">Specification track</span></th><th><span class="llm">LLM track</span></th></tr></thead><tbody><tr><td>Starting point</td><td>docstrings and standards</td><td>the 119 surviving mutants</td></tr><tr><td>Test cases added</td><td>864 in 160 functions (72 are strict xfails)</td><td>53</td></tr><tr><td>Baseline survivors killed</td><td>51</td><td>61</td></tr><tr><td>… killed by this track only</td><td>6</td><td>16</td></tr><tr><td>Survivors killed per passing test case</td><td>0.06</td><td>1.15</td></tr><tr><td>Passing test cases that kill at least one survivor</td><td>80 of 792</td><td>53 of 53</td></tr><tr><td>Mutation score of the six modules</td><td>83.9%</td><td>86.3%</td></tr><tr><td>Branches covered, whole library</td><td>268/306</td><td>266/306</td></tr><tr><td>Findings (library contradicts its specification)</td><td>21 (17 defects)</td><td>none kept; one exposed by a test the filter discarded</td></tr><tr><td>Human effort</td><td>design partitions and boundaries; check every expected value against the standard</td><td>review 70 short tests and 49 claims</td></tr></tbody></table></div>
+<div class="keep"><p class="tcap"><b>Table 6.</b> The two tracks side by side (each added to the upstream suite; the follow-up tests of the second review belong to neither).</p><table class=""><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th></th><th><span class="spec">Specification track</span></th><th><span class="llm">LLM track</span></th></tr></thead><tbody><tr><td>Starting point</td><td>docstrings and standards</td><td>the 119 surviving mutants</td></tr><tr><td>Test cases added</td><td>865 in 160 functions (73 are strict xfails)</td><td>53</td></tr><tr><td>Baseline survivors killed</td><td>51</td><td>61</td></tr><tr><td>… killed by this track only</td><td>6</td><td>16</td></tr><tr><td>Survivors killed per passing test case</td><td>0.06</td><td>1.15</td></tr><tr><td>Passing test cases that kill at least one survivor</td><td>80 of 792</td><td>53 of 53</td></tr><tr><td>Mutation score of the six modules</td><td>83.9%</td><td>86.3%</td></tr><tr><td>Branches covered, whole library</td><td>268/306</td><td>266/306</td></tr><tr><td>Findings (library contradicts its specification)</td><td>21 (17 defects)</td><td>none kept; one exposed by a test the filter discarded</td></tr><tr><td>Human effort</td><td>design partitions and boundaries; check every expected value against the standard</td><td>review 70 short tests and 49 claims</td></tr></tbody></table></div>
 <figure><img src="fig/survivor_fate.svg" style="width:90%" alt="What happened to the 119 mutants that survive the upstream suite, per module. "Equivalent" includes the four mutants in &lt;code&gt;url&lt;/code&gt; that are equivalent only on current CPython releases."><figcaption><b>Figure 5.</b> What happened to the 119 mutants that survive the upstream suite, per module. "Equivalent" includes the four mutants in <code>url</code> that are equivalent only on current CPython releases.</figcaption></figure>
 <p><strong>The LLM track is the better mutant killer.</strong> It kills 61 survivors with
 53 tests; the specification track kills 51 with
-864 test cases. 45 survivors are killed by both, 16 only
+865 test cases. 45 survivors are killed by both, 16 only
 by the LLM track and 6 only by the specification track. That is what one
 would expect: the LLM track is aimed at the survivors, one test per mutant, while most
 specification-based cases check behaviour that the upstream suite already pins down in
@@ -735,11 +739,48 @@ add a character to a regular-expression class, on every code point in the affect
 positions (all of Unicode for the two in <code>url</code>, U+0000 to U+2FFF for the two in
 <code>domain</code>), and found no difference.</p>
 <p>Another 4 are equivalent only on current CPython releases. They sit
-behind a check of bracketed hosts that <code>urlsplit</code> gained in 3.11.12, 3.12.9 and 3.13.2;
-on the earlier releases that the library's <code>requires-python &gt;= 3.11</code> admits,
-<code>url('http://[::1]]/')</code> tells them apart. No test can kill them on the interpreter we
-used (3.13.9) or in CI. We list them separately and do not treat them as equivalent in
-the adjusted score.</p>
+behind a check of bracketed hosts in Python's <code>urlsplit</code>. We ran each of them, with and
+without the mutant, on eight real CPython releases (<code>python -m pipeline.versions</code>,
+<code>results/url_bracket_versions.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>CPython</th>
+<th>url:109.0</th>
+<th>url:109.3</th>
+<th>url:125.0</th>
+<th>url:125.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.11.3</td>
+<td>differs</td>
+<td>differs</td>
+<td>differs</td>
+<td>differs</td>
+</tr>
+<tr>
+<td>3.11.4, 3.12.8, 3.13.1</td>
+<td>same</td>
+<td>differs</td>
+<td>differs</td>
+<td>differs</td>
+</tr>
+<tr>
+<td>3.11.15, 3.12.9, 3.13.2, 3.14.6</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>url('http://[::1]]/')</code> is rejected by the original everywhere, and accepted
+by <code>url:109.3</code> on 3.13.1 but not on 3.13.2. The library's <code>requires-python &gt;= 3.11</code>
+admits all eight releases, so we list these four separately and do not treat them as
+equivalent in the adjusted score. On the interpreter of the measurements (3.13.9) and in
+CI no test can kill them.</p>
 <p>The ten <em>marker-only</em> mutants are the refuted claims from the previous section; they are
 not equivalent, but the only input that separates them is a made-up top-level domain
 built from mutmut's own <code>XX</code> marker, and we chose not to write tests against an artefact
@@ -880,11 +921,15 @@ were opened on 24 November.</p>
 <p>Each branch passes upstream's full suite and checks, merges without conflict with every
 open upstream pull request that touches the same files, and makes exactly the
 strict-xfail tests of its finding pass when our own tests are run against the patched
-library (6, 4 and 5 cases), with everything else unchanged. These are our own runs:
+library (6, 4 and 5 cases), with everything else unchanged. Each branch also passes on
+Python 3.11, 3.12, 3.13 and 3.14, the versions upstream supports. These are our own runs:
 upstream's CI does not start for a pull request from a fork until a maintainer approves
-it. The patches and descriptions are in <code>docs/upstream/prepared/</code>. Whether the three are
-merged is the maintainers' decision; when this report was built they were open and
-unreviewed, so goal G2 is still not met.</p>
+it, and by 4 December no maintainer had. Two of the three were reviewed by another
+contributor. On #594 the reviewer confirmed the behaviour and asked for nothing. On #592
+the reviewer confirmed the approach and suggested tests that pin documentation addresses
+(<code>2001:db8::/32</code>) as public, as <code>192.0.2.0/24</code> already is for IPv4; we wrote them. The
+patches and descriptions are in <code>docs/upstream/prepared/</code>. None of the three is merged,
+so goal G2 is not met.</p>
 <h3 id="sec-4-8"><span class="num">4.8</span>Independent second review</h3>
 <p>The review decisions of Sections 4.4 to 4.6 were first made by the AI assistant that
 also built the pipeline and drafted the tests. To check them, two fresh AI agent sessions
@@ -893,7 +938,7 @@ given the measurement and the surviving mutants, the other the findings, the ups
 reports and the generated tests. Both were told to assume that there are mistakes, to
 decide each item themselves from the text of the standards and from commands they ran,
 and only then to compare with the recorded decision. Their reports are in <code>docs/review/</code>.</p>
-<p class="tcap"><b>Table 10.</b> The second, independent review: what was re-checked, how often the reviewers disagreed with the recorded decision, and what was changed as a result.</p><table class="compact wrapfirst"><colgroup><col style="width:27%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:6%"><col style="width:47%"></colgroup><thead><tr><th>Part</th><th class="n">Items</th><th class="n">Agree</th><th class="n">Disagree</th><th class="n">Unsure</th><th>What changed</th></tr></thead><tbody><tr><td>Measurements reproduce (kill matrix, baseline of the six modules, cross-check)</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td>the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change and stores all 140 verdicts</td></tr><tr><td>Ways the runner could give a wrong verdict</td><td class="n">10</td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td>none found; two latent ones closed: a timeout in the kill matrix is now an error, and the regression check compares the set of killed mutants, not its size</td></tr><tr><td>Reason recorded for each of the 50 unkilled survivors</td><td class="n">50</td><td class="n">42</td><td class="n">8</td><td class="n">0</td><td>four survivors filed as outside the specification can be killed by conforming inputs (tests added); four equivalent verdicts hold only on current CPython releases</td></tr><tr><td>Arithmetic of the summary</td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Findings F-01 to F-21 (verdict, class, cause)</td><td class="n">21</td><td class="n">17</td><td class="n">2</td><td class="n">2</td><td>F-01 limited to email, cause of F-21 corrected, F-02 reclassified as a defect, F-06 reworded</td></tr><tr><td>Upstream reports, sent and drafted</td><td class="n">6</td><td class="n">1</td><td class="n">5</td><td class="n">0</td><td>three drafts deleted as duplicates of open upstream items; the overlaps of the reports already sent and two faults in our pull requests recorded</td></tr><tr><td>LLM tests that passed the filters</td><td class="n">70</td><td class="n">65</td><td class="n">4</td><td class="n">1</td><td>four more tests rejected and the same assertions removed from the specification track; one test kept with its reason written down</td></tr><tr><td>Design rows read against their tests (card, domain)</td><td class="n">20</td><td class="n">20</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Numbers stated in the report</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr class="total"><td>total</td><td class="n">188</td><td class="n">165</td><td class="n">20</td><td class="n">3</td><td></td></tr></tbody></table>
+<p class="tcap"><b>Table 10.</b> The second, independent review: what was re-checked, how often the reviewers disagreed with the recorded decision, and what was changed as a result.</p><table class="compact wrapfirst"><colgroup><col style="width:27%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:6%"><col style="width:47%"></colgroup><thead><tr><th>Part</th><th class="n">Items</th><th class="n">Agree</th><th class="n">Disagree</th><th class="n">Unsure</th><th>What changed</th></tr></thead><tbody><tr><td>Measurements reproduce (kill matrix, baseline of the six modules, cross-check)</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td>the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change, covers all six modules and stores all 423 verdicts</td></tr><tr><td>Ways the runner could give a wrong verdict</td><td class="n">10</td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td>none found; three latent ones closed: a timeout in the kill matrix is now an error, an interrupted pytest session no longer counts as a kill, and the regression check compares the set of killed mutants, not its size</td></tr><tr><td>Reason recorded for each of the 50 unkilled survivors</td><td class="n">50</td><td class="n">42</td><td class="n">8</td><td class="n">0</td><td>four survivors filed as outside the specification can be killed by conforming inputs (tests added); four equivalent verdicts hold only on current CPython releases</td></tr><tr><td>Arithmetic of the summary</td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Findings F-01 to F-21 (verdict, class, cause)</td><td class="n">21</td><td class="n">17</td><td class="n">2</td><td class="n">2</td><td>F-01 limited to email, cause of F-21 corrected, F-02 reclassified as a defect, F-06 reworded</td></tr><tr><td>Upstream reports, sent and drafted</td><td class="n">6</td><td class="n">1</td><td class="n">5</td><td class="n">0</td><td>three drafts deleted as duplicates of open upstream items; the overlaps of the reports already sent and two faults in our pull requests recorded</td></tr><tr><td>LLM tests that passed the filters</td><td class="n">70</td><td class="n">65</td><td class="n">4</td><td class="n">1</td><td>four more tests rejected and the same assertions removed from the specification track; one test kept with its reason written down</td></tr><tr><td>Design rows read against their tests (card, domain)</td><td class="n">20</td><td class="n">20</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Numbers stated in the report</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr class="total"><td>total</td><td class="n">188</td><td class="n">165</td><td class="n">20</td><td class="n">3</td><td></td></tr></tbody></table>
 <p>The measurements held. The kill matrix reproduced byte for byte, a runner that the
 reviewer wrote from scratch gave the recorded verdict for all 423 mutants of the six
 modules, and none of ten ways in which our runner could give a wrong verdict turned out
@@ -919,7 +964,7 @@ with the recorded decision, and in three more they were unsure. All 23 were foll
   reports had not been checked against the tracker at all (Section 4.7).</li>
 <li><strong>A claim stronger than its check.</strong> The cross-check with <code>mutmut run</code> compared, per
   verdict, the list of changes, which fixes 131 of the 140 verdicts individually. It now
-  compares mutant by mutant (Section 2.1).</li>
+  compares mutant by mutant, on all six modules (423 mutants; Section 2.1).</li>
 </ul>
 <p>The second review is the work of a language model too, of the same family as the first,
 and it is a second opinion, not a sign-off by a person. What it shows is how much a
@@ -971,8 +1016,9 @@ only to raise a score, should hand such tests to a human instead of deleting the
   checked. A first pass was made by the AI assistant that built the pipeline, a second by
   two independent AI agent sessions (Section 4.8); both are language models of the same
   family and may share blind spots. No team member has checked the decisions by hand.</li>
-<li><strong>Interpreter.</strong> Four equivalence verdicts hold only from certain CPython patch
-  releases on (Section 4.5); we give the adjusted score both ways.</li>
+<li><strong>Interpreter.</strong> Four equivalence verdicts hold only from CPython 3.11.12, 3.12.9 and
+  3.13.2 on; we measured this on eight releases (Section 4.5) and give the adjusted
+  score both ways.</li>
 <li><strong>Card standard.</strong> ISO/IEC 7812-1 is not freely available. The limits used for <code>card</code>
   (digits only, 8 or 10 to 19 digits) come from public summaries, not from the text.</li>
 <li><strong>Tool dependence.</strong> mutmut 2.5.1 has few operators and marks strings with <code>XX</code>;
@@ -991,22 +1037,36 @@ suite on the pinned commit, our tests, branch coverage for the five test sets, a
 <code>main</code>, the mutation re-check, which fails if a survivor that the committed result
 records as killed is no longer killed. A dated progress log is kept in
 <code>docs/progress.md</code>.</p>
-<p class="tcap"><b>Table 11.</b> Commit history of the team repository when this report was built (37 commits).</p><table class="compact"><colgroup><col style="width:9%"><col style="width:11%"><col style="width:10%"><col style="width:70%"></colgroup><thead><tr><th>Commit</th><th>Date</th><th>Author</th><th>Subject</th></tr></thead><tbody><tr><td><code>16568a8</code></td><td>2026-11-23</td><td>沈昱成</td><td>Set up the repository: pinned upstream submodule, tooling, proposal</td></tr><tr><td><code>615ee87</code></td><td>2026-11-23</td><td>沈昱成</td><td>Add the measurement pipeline and the baseline of all 29 modules</td></tr><tr><td><code>59a27a2</code></td><td>2026-11-23</td><td>沈昱成</td><td>CI: run the upstream suite on src and tests only</td></tr><tr><td><code>b3a2754</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #20 from yuchengshen931122-creator/pipeline/measurement</td></tr><tr><td><code>8a81168</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `email`</td></tr><tr><td><code>e51f6a3</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `url`</td></tr><tr><td><code>b514813</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `hostname`</td></tr><tr><td><code>9855410</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `domain`</td></tr><tr><td><code>e4213dc</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `ip_address`</td></tr><tr><td><code>a8ec130</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `card`</td></tr><tr><td><code>d5eec73</code></td><td>2026-11-23</td><td>沈昱成</td><td>Test strategy: risk assessment, techniques, oracle policy, exit criteria</td></tr><tr><td><code>0f97f11</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM pipeline: prompt template, generation, filters F0-F3, assembly</td></tr><tr><td><code>ead6a16</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #21 from yuchengshen931122-creator/spec/email</td></tr><tr><td><code>7241d68</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #22 from yuchengshen931122-creator/spec/url</td></tr><tr><td><code>14c310a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #23 from yuchengshen931122-creator/spec/hostname</td></tr><tr><td><code>3792335</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #24 from yuchengshen931122-creator/spec/domain</td></tr><tr><td><code>26b16d6</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #25 from yuchengshen931122-creator/spec/ip_address</td></tr><tr><td><code>f706efd</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #26 from yuchengshen931122-creator/spec/card</td></tr><tr><td><code>3ed0a81</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #27 from yuchengshen931122-creator/docs/test-strategy</td></tr><tr><td><code>6fac977</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #28 from yuchengshen931122-creator/llm/pipeline</td></tr><tr><td><code>2e97794</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM track, run opus-5-5: prompts, answers, filter results, review, accepted tests</td></tr><tr><td><code>c63583a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #29 from yuchengshen931122-creator/llm/run-opus-5-5</td></tr><tr><td><code>ad7eb2d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Evaluation: kill matrix, coverage, survivor triage, findings register</td></tr><tr><td><code>2d2b046</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #30 from yuchengshen931122-creator/eval/killmatrix-triage-findings</td></tr><tr><td><code>245067d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Final report, assembled Test Strategy Document, README</td></tr><tr><td><code>a94f643</code></td><td>2026-11-23</td><td>沈昱成</td><td>Presentation slides and live demo</td></tr><tr><td><code>91dfbdb</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #31 from yuchengshen931122-creator/report</td></tr><tr><td><code>d2b999f</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #32 from yuchengshen931122-creator/slides-demo</td></tr><tr><td><code>c0471df</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report F-09 upstream; progress log, team review guide, next upstream drafts</td></tr><tr><td><code>1733050</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #33 from yuchengshen931122-creator/docs/upstream-progress-review-guide</td></tr><tr><td><code>4aec176</code></td><td>2026-11-24</td><td>沈昱成</td><td>Second review: reports of two independent AI reviewers</td></tr><tr><td><code>23f88b8</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #35 from yuchengshen931122-creator/review/second-review-reports</td></tr><tr><td><code>a93380c</code></td><td>2026-11-24</td><td>沈昱成</td><td>Act on the second review: tests, measurement, findings, report</td></tr><tr><td><code>1d76345</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report: say exactly what the exhaustive comparison covered</td></tr><tr><td><code>425f779</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #36 from yuchengshen931122-creator/review/act-on-second-review</td></tr><tr><td><code>0b33528</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: corrections posted, three fixes prepared</td></tr><tr><td><code>dae3214</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #38 from yuchengshen931122-creator/upstream/corrections-and-prepared-fixes</td></tr></tbody></table>
+<p class="tcap"><b>Table 11.</b> Commit history of the team repository when this report was built (41 commits).</p><table class="compact"><colgroup><col style="width:9%"><col style="width:11%"><col style="width:10%"><col style="width:70%"></colgroup><thead><tr><th>Commit</th><th>Date</th><th>Author</th><th>Subject</th></tr></thead><tbody><tr><td><code>16568a8</code></td><td>2026-11-23</td><td>沈昱成</td><td>Set up the repository: pinned upstream submodule, tooling, proposal</td></tr><tr><td><code>615ee87</code></td><td>2026-11-23</td><td>沈昱成</td><td>Add the measurement pipeline and the baseline of all 29 modules</td></tr><tr><td><code>59a27a2</code></td><td>2026-11-23</td><td>沈昱成</td><td>CI: run the upstream suite on src and tests only</td></tr><tr><td><code>b3a2754</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #20 from yuchengshen931122-creator/pipeline/measurement</td></tr><tr><td><code>8a81168</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `email`</td></tr><tr><td><code>e51f6a3</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `url`</td></tr><tr><td><code>b514813</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `hostname`</td></tr><tr><td><code>9855410</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `domain`</td></tr><tr><td><code>e4213dc</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `ip_address`</td></tr><tr><td><code>a8ec130</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `card`</td></tr><tr><td><code>d5eec73</code></td><td>2026-11-23</td><td>沈昱成</td><td>Test strategy: risk assessment, techniques, oracle policy, exit criteria</td></tr><tr><td><code>0f97f11</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM pipeline: prompt template, generation, filters F0-F3, assembly</td></tr><tr><td><code>ead6a16</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #21 from yuchengshen931122-creator/spec/email</td></tr><tr><td><code>7241d68</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #22 from yuchengshen931122-creator/spec/url</td></tr><tr><td><code>14c310a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #23 from yuchengshen931122-creator/spec/hostname</td></tr><tr><td><code>3792335</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #24 from yuchengshen931122-creator/spec/domain</td></tr><tr><td><code>26b16d6</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #25 from yuchengshen931122-creator/spec/ip_address</td></tr><tr><td><code>f706efd</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #26 from yuchengshen931122-creator/spec/card</td></tr><tr><td><code>3ed0a81</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #27 from yuchengshen931122-creator/docs/test-strategy</td></tr><tr><td><code>6fac977</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #28 from yuchengshen931122-creator/llm/pipeline</td></tr><tr><td><code>2e97794</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM track, run opus-5-5: prompts, answers, filter results, review, accepted tests</td></tr><tr><td><code>c63583a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #29 from yuchengshen931122-creator/llm/run-opus-5-5</td></tr><tr><td><code>ad7eb2d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Evaluation: kill matrix, coverage, survivor triage, findings register</td></tr><tr><td><code>2d2b046</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #30 from yuchengshen931122-creator/eval/killmatrix-triage-findings</td></tr><tr><td><code>245067d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Final report, assembled Test Strategy Document, README</td></tr><tr><td><code>a94f643</code></td><td>2026-11-23</td><td>沈昱成</td><td>Presentation slides and live demo</td></tr><tr><td><code>91dfbdb</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #31 from yuchengshen931122-creator/report</td></tr><tr><td><code>d2b999f</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #32 from yuchengshen931122-creator/slides-demo</td></tr><tr><td><code>c0471df</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report F-09 upstream; progress log, team review guide, next upstream drafts</td></tr><tr><td><code>1733050</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #33 from yuchengshen931122-creator/docs/upstream-progress-review-guide</td></tr><tr><td><code>4aec176</code></td><td>2026-11-24</td><td>沈昱成</td><td>Second review: reports of two independent AI reviewers</td></tr><tr><td><code>23f88b8</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #35 from yuchengshen931122-creator/review/second-review-reports</td></tr><tr><td><code>a93380c</code></td><td>2026-11-24</td><td>沈昱成</td><td>Act on the second review: tests, measurement, findings, report</td></tr><tr><td><code>1d76345</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report: say exactly what the exhaustive comparison covered</td></tr><tr><td><code>425f779</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #36 from yuchengshen931122-creator/review/act-on-second-review</td></tr><tr><td><code>0b33528</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: corrections posted, three fixes prepared</td></tr><tr><td><code>dae3214</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #38 from yuchengshen931122-creator/upstream/corrections-and-prepared-fixes</td></tr><tr><td><code>7015f69</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: three pull requests opened (#592, #593, #594)</td></tr><tr><td><code>c8629d1</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #39 from yuchengshen931122-creator/upstream/pull-requests-opened</td></tr><tr><td><code>588d3c7</code></td><td>2026-12-04</td><td>沈昱成</td><td>Review checks requested by 曾彥熹: findings, LLM review, design traceability, upstream</td></tr><tr><td><code>aae0e7c</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #40 from yuchengshen931122-creator/review/zeng-yanxi-checks</td></tr></tbody></table>
 <h3 id="sec-6-2"><span class="num">6.2</span>Division of work</h3>
 <p>The proposal assigned coordination and the LLM pipeline to 沈昱成, baseline, mutation
 analysis and CI to 謝宜宸, and the Test Strategy Document, the specification-based tests
-and upstream communication to 曾彥熹. That is not how the work was done, and the
-repository should not be read as if it were. The implementation was carried out in one
-concentrated effort from the group leader's account with heavy use of an AI coding
-assistant; every commit comes from that account. The manual review that the plan left to
-the other two members (issue #19: re-checking the review decisions, the findings and the
-equivalence verdicts) was, at the group leader's direction, carried out by two
-independent AI agent sessions instead, one for each member's part. It is recorded as an
-AI review (Section 4.8 and <code>docs/review/</code>), not as the members' own work, and nothing in
-the repository is committed or signed in their names. What remains for the members
-themselves is to read the two review reports, to follow the upstream pull requests
-(Section 4.7) and to present the work; <code>docs/TEAM_REVIEW.zh-TW.md</code> is a guide to the
-material.</p>
+and upstream communication to 曾彥熹. The three of us worked on one computer and through
+one GitHub account, the group leader's, so the commit history does not show who did what;
+this section does.</p>
+<ul>
+<li><strong>Implementation, 21 to 24 November.</strong> The pipeline, both tracks, the evaluation, the
+  report and the slides were built in one concentrated effort directed by 沈昱成, with
+  heavy use of an AI coding assistant.</li>
+<li><strong>Second review, 24 November.</strong> Run by two independent AI agent sessions at the group
+  leader's direction, one for each of the other members' areas (Section 4.8).</li>
+<li><strong>Final checks, 4 December.</strong> 謝宜宸 and 曾彥熹 each directed an AI session for their
+  own part of the team guide (<code>docs/TEAM_REVIEW.zh-TW.md</code>). 謝宜宸's re-ran the
+  cross-check and the kill matrix in a fresh clone, both identical to the recorded files,
+  and checked twelve of the survivors that no test kills against the code and with
+  probes; all twelve agree with the record. 曾彥熹's re-checked the 21 findings against
+  the text of the standards and 27 decisions of the LLM review (no disagreement), read 32
+  design rows against their tests, fixed seven of the ten problems it found in the
+  design documents and left three to the group leader, who decided them (one boundary
+  value added as a test, two reasons written into the design), and wrote the tests that
+  the review of #592 suggested. These are AI runs at a member's request, not checks made
+  by hand; the reports are <code>docs/review/xie-yichen-checks.md</code> and
+  <code>docs/review/zeng-yanxi-checks.md</code>.</li>
+<li><strong>Presentation.</strong> Each member presents the part of the talk that matches the
+  proposal: 謝宜宸 the measurement, the results and the demo; 曾彥熹 the test strategy,
+  the specification track, the comparison and the findings; 沈昱成 the introduction, the
+  LLM track, the review and the outlook.</li>
+</ul>
 <h3 id="sec-6-3"><span class="num">6.3</span>Use of AI tools</h3>
 <p>This project used AI tools extensively, in three roles that should be kept apart.</p>
 <ul>
@@ -1029,7 +1089,8 @@ material.</p>
 </ul>
 <p>Every number in this report is produced by running the scripts in the repository, not by
 a model's statement about them.</p>
-<h2 id="sec-7"><span class="num">7</span>Conclusion</h2>
+<h2 id="sec-7"><span class="num">7</span>Conclusion and future work</h2>
+<h3 id="sec-7-1"><span class="num">7.1</span>Conclusion</h3>
 <p>On six modules of <code>validators</code>, specification-based tests and mutation-guided LLM tests
 together with a few follow-up tests raise the mutation score from 71.9% to
 89.6% (96.2% without equivalent mutants) and kill 83%
@@ -1045,6 +1106,28 @@ the code itself was wrong or missing. An independent second review then told us 
 our own judgement had been too generous: it changed 20 of 188 recorded decisions, and it
 is the reason this report states what was already known upstream and what was not done
 by hand.</p>
+<h3 id="sec-7-2"><span class="num">7.2</span>Future work</h3>
+<p><strong>Upstream.</strong> Follow #592 to #594 through review and make the changes the maintainers ask
+for. After that, report the seven defects that upstream does not know yet (F-02, F-06 and
+F-16 to F-20), one at a time and each with a fix and tests, and raise the four deviations
+as questions rather than bug reports.</p>
+<p><strong>The LLM track.</strong> Our numbers come from one run of one model. Repeating the run through
+the API, several times and with more than one model, would show how much of the result is
+chance, and what an accepted test costs. Giving the model the specification (the
+docstring and the relevant RFC excerpt) in the prompt may reduce the tests that assert
+what the library does instead of what the standard says, which were the hardest to catch
+in review.</p>
+<p><strong>Tests that fail on the original code.</strong> Filter F1 discards them as wrong; in our run the
+one it discarded pointed at a real defect (F-07). A pipeline aimed at finding bugs should
+pass such tests to a person as defect candidates.</p>
+<p><strong>Equivalent mutants.</strong> The second review checked equivalence claims by running the
+original and the mutant on generated inputs and on several CPython releases. That check
+belongs in the pipeline, so that a claim is tested before a person reads it.</p>
+<p><strong>Mutation tool and scope.</strong> Leave out mutants that only the <code>XX</code> marker can tell apart,
+compare the result with a second mutation tool to see how much of it is tool-specific,
+and extend the work to the next modules on the risk list, starting with <code>uri</code>.</p>
+<p><strong>Human review.</strong> Every review decision in this project was made by language models. A
+sample confirmed by hand would show how far the AI verdicts agree with a person's.</p>
 <h2 id="sec-references">References</h2>
 <div class="refs">
 <p>[1] N. Alshahwan, J. Chheda, A. Finogenova, et al., "Automated Unit Test Improvement using Large Language Models at Meta," in <em>Companion Proc. ACM Int. Conf. on the Foundations of Software Engineering (FSE)</em>, 2024.</p>
@@ -1279,8 +1362,8 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>EM-EP-22</td>
-<td>IPv6 literal carrying the RFC 5321 <code>IPv6:</code> tag</td>
-<td>valid</td>
+<td>IPv6 literal carrying the RFC 5321 <code>IPv6:</code> tag (EM-EP-22a is the same input as EM-DT-08-ipv6)</td>
+<td>valid (BUG-EMAIL-4)</td>
 <td><code>user@[IPv6:2001:db8::1]</code></td>
 <td>no</td>
 </tr>
@@ -1293,7 +1376,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>EM-EP-24</td>
-<td>Malformed IPv6 literal: non-hex digit, two <code>::</code></td>
+<td>Malformed IPv6 literal: non-hex digit, two <code>::</code>. Written without the <code>IPv6:</code> tag on purpose, so that the value reaches the IPv6 parser; a tagged value is already rejected because of BUG-EMAIL-4</td>
 <td>invalid</td>
 <td><code>user@[2001:db8::g]</code></td>
 <td>no</td>
@@ -1385,9 +1468,9 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <tr>
 <td>EM-BV-08</td>
 <td>Same limit, single label with <code>simple_host=True</code></td>
-<td>1: <code>user@a</code></td>
+<td>1: <code>user@a</code>; 62</td>
 <td>63 / 64</td>
-<td>valid, valid / invalid</td>
+<td>valid, valid (62 and 63: BUG-EMAIL-8) / invalid</td>
 </tr>
 <tr>
 <td>EM-BV-09</td>
@@ -1398,7 +1481,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>EM-BV-10</td>
-<td>IPv6 without <code>::</code> has exactly 8 groups (RFC 5321 4.1.3, <code>IPv6-full</code>)</td>
+<td>IPv6 without <code>::</code> has exactly 8 groups (RFC 5321 4.1.3, <code>IPv6-full</code>); the invalid values are untagged for the reason given at EM-EP-24</td>
 <td>–</td>
 <td>8 (tagged literal) / 7 and 9 groups</td>
 <td>valid (BUG-EMAIL-4) / invalid</td>
@@ -1817,7 +1900,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>URL-EP-14</td>
-<td>IPv6 without brackets, with one bracket, or followed by text</td>
+<td>IPv6 without brackets, without the opening bracket, or followed by text</td>
 <td>invalid</td>
 <td><code>http://::1/</code></td>
 <td>partly</td>
@@ -1916,7 +1999,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <tr>
 <td>URL-EP-28</td>
 <td>query field without <code>=</code></td>
-<td>invalid if <code>strict_query</code>, else valid</td>
+<td>invalid if <code>strict_query</code> (docstring and <code>parse_qs(strict_parsing=True)</code>; RFC 3986 3.4 allows the field, so the strict verdict is implementation-defined), else valid</td>
 <td><code>http://example.com/?a=1;flag</code></td>
 <td>partly (strict side only)</td>
 </tr>
@@ -2027,7 +2110,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>URL-BV-07</td>
-<td>host name &lt;= 253 characters (RFC 1035 2.3.4, 255 octets on the wire)</td>
+<td>host name &lt;= 253 characters (RFC 1035 2.3.4, 255 octets on the wire); the "above" cases of URL-BV-06 and URL-BV-07 share a test with URL-BV-08 and run with <code>simple_host=True</code>, which gives the same verdict as no flag</td>
 <td>253 characters</td>
 <td>254 characters</td>
 <td>valid / invalid</td>
@@ -2304,7 +2387,8 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </table>
 <h4 id="sec-b-2-7"><span class="num">B.2.7</span>Open questions</h4>
 <ul>
-<li>Port <code>0</code> and ports with leading zeros (<code>:080</code>): <code>port = *DIGIT</code> admits both, the IANA registry marks 0 as reserved, the implementation rejects both. Not asserted.</li>
+<li>Userinfo in an <code>http</code> or <code>https</code> URL (URL-EP-07): RFC 3986 3.2.1 allows it, but RFC 9110 4.2.4 deprecates it and says a recipient "SHOULD parse for userinfo and treat its presence as an error". The tests follow RFC 3986 and the docstring.</li>
+<li>Port <code>0</code> and ports with leading zeros (<code>:080</code>): <code>port = *DIGIT</code> admits both, the IANA registry marks 0 as reserved, the implementation rejects both. <code>url()</code> leaves the port to <code>hostname()</code>, whose design asserts that 0 is invalid on upstream's stated intent (HN-BV-04); it is not asserted a second time here. Leading zeros are not asserted.</li>
 <li><code>#</code> inside a fragment (<code>/#a#b</code>) is excluded by RFC 3986 3.5 but accepted on purpose (upstream issue 403). Not asserted.</li>
 <li><code>IPvFuture</code> literals (<code>[v1.fe80::a+en1]</code>) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (<code>[fe80::1%25eth0]</code>, RFC 6874, obsoleted by RFC 9844 in 2025) are accepted; the docstring mentions neither.</li>
 <li>Non-ASCII characters are accepted in host, path and query (IRI style, RFC 3987) but rejected in a fragment; the docstring does not say whether IRIs are in scope.</li>
@@ -2623,7 +2707,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>HN-BV-04</td>
-<td>Port min 1 (0 is reserved in the IANA registry; upstream rejects <code>:0</code>)</td>
+<td>Port min 1 (0 is reserved in the IANA registry, and an upstream test pins <code>_example.com:0</code> as invalid, so rejecting 0 is upstream's stated intent; RFC 3986 <code>port = *DIGIT</code> alone would allow it)</td>
 <td>2</td>
 <td>on 1; outside 0</td>
 <td>valid; valid; invalid</td>
@@ -3729,7 +3813,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>IP-EP-28</td>
-<td>ipv6: malformed prefix (empty, non-decimal, repeated, mask)</td>
+<td>ipv6: malformed prefix (empty, non-decimal, repeated, mask) or empty address before the prefix (<code>/64</code>, the IPv6 counterpart of IP-EP-10)</td>
 <td>invalid</td>
 <td><code>::1/</code>, <code>::1/a</code>, <code>::1/64/64</code>, <code>::1/ffff::</code></td>
 <td>partly (negative only)</td>
@@ -3841,7 +3925,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 <tr>
 <td>IP-BV-14</td>
-<td>local-scope multicast, class E, limited broadcast (RFC 2365 section 6.1, RFC 1112 section 4, RFC 1122 section 3.2.1.3 c)</td>
+<td>local-scope multicast, class E, limited broadcast (RFC 2365 section 6.1, RFC 1112 section 4, RFC 1122 section 3.2.1.3 c). The docstring counts broadcast as private, and the limited broadcast address lies inside class E (240.0.0.0/4); other blocks that are not globally reachable, such as 100.64.0.0/10 or 198.18.0.0/15, are covered by no word of the docstring and are left open</td>
 <td><code>239.255.255.255</code>, <code>240.0.0.0</code>, <code>255.255.255.255</code></td>
 <td>none (top of the address space)</td>
 <td>private</td>
@@ -4582,9 +4666,9 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <pre><code class="language-text">git clone --recurse-submodules &lt;repository&gt;
 pip install -r requirements.txt
 
-python -m pytest tests                      # our 924 test cases
+python -m pytest tests                      # our 925 test cases
 python -m pipeline.baseline                 # every mutant against the upstream suite (~20 min)
-python -m pipeline.crosscheck               # compare with `mutmut run` on three modules
+python -m pipeline.crosscheck               # compare with `mutmut run` on the six target modules
 python -m pipeline.coverage_report          # branch coverage for the five test sets
 python -m pipeline.llm_generate --run NAME  # build prompts; calls the model if a key is set
 python -m pipeline.llm_filter --run NAME    # filters F0-F3 on the saved answers
@@ -4593,6 +4677,7 @@ python -m pipeline.llm_assemble --run NAME  # accepted tests -&gt; tests/llm/
 python -m pipeline.killmatrix               # which test kills which survivor
 python -m pipeline.evaluate                 # results/summary.json
 python -m pipeline.findings                 # re-run every finding's reproduction
+python -m pipeline.versions                 # four url mutants on eight CPython releases (uv)
 python report/figures.py &amp;&amp; python report/build_report.py
 </code></pre>
 <p>The scripts run on Windows and Linux; the report itself is printed with Microsoft Edge

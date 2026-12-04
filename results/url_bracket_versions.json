@@ -1,0 +1,243 @@
+{
+ "inputs": [
+  "http://[X::1]/",
+  "http://[::1]]/",
+  "http://[[::1]/",
+  "http://u@[X::1]/",
+  "http://u@[::1]]/",
+  "http://[::1]@[X::1]/",
+  "http://u@[[::1]/",
+  "http://[::1]/",
+  "http://u@[::1]/",
+  "http://[::1]:80/"
+ ],
+ "pythons": {
+  "3.11.3": {
+   "url:109.0": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[X::1]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:109.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.0": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://u@[X::1]/",
+      "original": false,
+      "mutant": true
+     },
+     {
+      "input": "http://[::1]@[X::1]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://u@[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   }
+  },
+  "3.11.4": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.0": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]@[X::1]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://u@[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   }
+  },
+  "3.11.15": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.3": {
+    "differs": false,
+    "examples": []
+   }
+  },
+  "3.12.8": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.0": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]@[X::1]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://u@[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   }
+  },
+  "3.12.9": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.3": {
+    "differs": false,
+    "examples": []
+   }
+  },
+  "3.13.1": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.0": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://[::1]@[X::1]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   },
+   "url:125.3": {
+    "differs": true,
+    "examples": [
+     {
+      "input": "http://u@[::1]]/",
+      "original": false,
+      "mutant": true
+     }
+    ]
+   }
+  },
+  "3.13.2": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.3": {
+    "differs": false,
+    "examples": []
+   }
+  },
+  "3.14.6": {
+   "url:109.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:109.3": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.0": {
+    "differs": false,
+    "examples": []
+   },
+   "url:125.3": {
+    "differs": false,
+    "examples": []
+   }
+  }
+ }
+}

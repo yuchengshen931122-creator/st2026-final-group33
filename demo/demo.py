@@ -1,7 +1,7 @@
 """Live demo: one mutant through the whole pipeline, then one finding.
 
     python demo/demo.py                  # pauses between the steps (press Enter)
-    python demo/demo.py --no-pause       # runs straight through (about 40 seconds)
+    python demo/demo.py --no-pause       # runs straight through (about 10 seconds)
     python demo/demo.py --mutant email:63.0
 
 Steps:

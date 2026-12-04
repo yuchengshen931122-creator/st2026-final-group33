@@ -413,7 +413,13 @@ def test_returns_true_on_longest_name_with_trailing_dot(value: str):
 @pytest.mark.xfail(
     strict=True, reason="BUG-EMAIL-8: single-label host of 62 or 63 characters is rejected"
 )
-@pytest.mark.parametrize("value", [pytest.param("user@" + "a" * 63, id="EM-BV-08b")])
+@pytest.mark.parametrize(
+    "value",
+    [
+        pytest.param("user@" + "a" * 62, id="EM-BV-08-inside-62"),
+        pytest.param("user@" + "a" * 63, id="EM-BV-08b"),
+    ],
+)
 def test_returns_true_on_longest_simple_host_label(value: str):
     """Test returns true on a simple host name of 63 characters."""
     assert email(value, simple_host=True)

@@ -2,13 +2,13 @@
 
 Our runner (pipeline/baseline.py) asks the mutmut engine for the mutants but
 executes them itself. This script runs the unmodified mutmut command line tool
-on a few modules, with the same test command, and compares the verdict of every
+on the target modules, with the same test command, and compares the verdict of every
 mutant. A mutant is identified in both runs by its unified diff against the
 original file: the first line it changes and the text before and after the
 change. If the two disagree anywhere, the numbers in the report cannot be called
 "mutmut results", so the script exits with an error.
 
-Usage:   python -m pipeline.crosscheck [--modules email hostname ip_address]
+Usage:   python -m pipeline.crosscheck [--modules email url ...]   (default: the six target modules)
 Output:  results/crosscheck.json
 """
 
@@ -26,6 +26,7 @@ from .config import (
     PYTHON,
     RESULTS,
     TARGET,
+    TARGET_MODULES,
     UPSTREAM_SUITE,
     WORK,
     module_file,
@@ -53,14 +54,19 @@ def first_changed_line(diff: list[str]) -> int:
 
 
 def key_of(diff: list[str]) -> Key:
-    """Identify a mutant by a unified diff of the original file against the mutated one."""
-    old = "\n".join(
-        ln[1:].strip() for ln in diff if ln.startswith("-") and not ln.startswith("---")
-    )
-    new = "\n".join(
-        ln[1:].strip() for ln in diff if ln.startswith("+") and not ln.startswith("+++")
-    )
-    return (first_changed_line(diff), old, new)
+    """Identify a mutant by a unified diff of the original file against the mutated one.
+
+    Empty lines, and lines at the end of the change that are the same on both sides, are
+    left out: they come from how the end of the file is written (this checkout has CRLF
+    line ends and mutmut writes LF), not from the mutation.
+    """
+    old = [ln[1:].strip() for ln in diff if ln.startswith("-") and not ln.startswith("---")]
+    new = [ln[1:].strip() for ln in diff if ln.startswith("+") and not ln.startswith("+++")]
+    old, new = [x for x in old if x], [x for x in new if x]
+    while old and new and old[-1] == new[-1]:
+        old.pop()
+        new.pop()
+    return (first_changed_line(diff), "\n".join(old), "\n".join(new))
 
 
 def mutmut_cli(module: str) -> dict[Key, str]:
@@ -121,14 +127,15 @@ def ours(module: str) -> dict[Key, tuple[str, str]]:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("--modules", nargs="*", default=["email", "hostname", "ip_address"])
+    ap.add_argument("--modules", nargs="*", default=TARGET_MODULES)
     args = ap.parse_args()
     with ThreadPoolExecutor(len(args.modules)) as pool:
         cli = dict(zip(args.modules, pool.map(mutmut_cli, args.modules)))
     report, ok = {}, True
-    # mutmut counts timeouts and "suspicious" (slow) runs separately; a timeout is a kill.
-    as_ours = {"killed": "killed", "timeout": "killed", "survived": "survived"}
-    as_ours["suspicious"] = "survived"
+    # mutmut reports a kill that took unusually long as "suspicious" (OK_SUSPICIOUS: the
+    # tests failed, but slowly), and a timeout separately; both are kills.
+    as_ours = {"killed": "killed", "timeout": "killed", "suspicious": "killed"}
+    as_ours["survived"] = "survived"
     for mod in args.modules:
         mine = ours(mod)
         unmatched = sorted(str(k) for k in set(cli[mod]) ^ set(mine))

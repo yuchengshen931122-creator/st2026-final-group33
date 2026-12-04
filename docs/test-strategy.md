@@ -162,7 +162,7 @@ are counted separately wherever the two tracks are compared.
 
 | Module | EP classes | Boundaries | Decision rules | Properties | Test functions | Test cases | of which xfail |
 |---|---|---|---|---|---|---|---|
-| `email` | 27 | 10 | 10 | 6 | 26 | 151 | 21 |
+| `email` | 27 | 10 | 10 | 6 | 26 | 152 | 22 |
 | `url` | 35 | 9 | 17 | 10 | 41 | 156 | 19 |
 | `hostname` | 26 | 11 | 18 | 5 | 24 | 151 | 15 |
 | `domain` | 30 | 11 | 9 | 7 | 25 | 124 | 4 |
@@ -255,7 +255,7 @@ library is a git submodule pinned at one commit, tool versions are pinned in
 | EM-BV-05 | Domain name at most 253 characters, i.e. 255 octets on the wire (RFC 1035 2.3.4; RFC 5321 4.5.3.1.2) | 252 | 253 / 254 | valid, valid / invalid |
 | EM-BV-06 | Same limit with the root dot and `rfc_1034=True` (the dot adds no octet) | 252 + `.` | 253 + `.` / 254 + `.` | valid, valid / invalid |
 | EM-BV-07 | Label at most 63 octets (RFC 1035 2.3.4), dotted name | – | 63 / 64 | valid / invalid |
-| EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a` | 63 / 64 | valid, valid / invalid |
+| EM-BV-08 | Same limit, single label with `simple_host=True` | 1: `user@a`; 62 | 63 / 64 | valid, valid (62 and 63: BUG-EMAIL-8) / invalid |
 | EM-BV-09 | IPv4 number 0..255 (RFC 5321 4.1.3, `Snum`) | `[0.0.0.0]` | `[255.255.255.255]` / `[256.255.255.255]` | valid, valid / invalid |
 | EM-BV-10 | IPv6 without `::` has exactly 8 groups (RFC 5321 4.1.3, `IPv6-full`); the invalid values are untagged for the reason given at EM-EP-24 | – | 8 (tagged literal) / 7 and 9 groups | valid (BUG-EMAIL-4) / invalid |
 
@@ -427,7 +427,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 
 #### Open questions
 - Userinfo in an `http` or `https` URL (URL-EP-07): RFC 3986 3.2.1 allows it, but RFC 9110 4.2.4 deprecates it and says a recipient "SHOULD parse for userinfo and treat its presence as an error". The tests follow RFC 3986 and the docstring.
-- Port `0` and ports with leading zeros (`:080`): `port = *DIGIT` admits both, the IANA registry marks 0 as reserved, the implementation rejects both. Not asserted.
+- Port `0` and ports with leading zeros (`:080`): `port = *DIGIT` admits both, the IANA registry marks 0 as reserved, the implementation rejects both. `url()` leaves the port to `hostname()`, whose design asserts that 0 is invalid on upstream's stated intent (HN-BV-04); it is not asserted a second time here. Leading zeros are not asserted.
 - `#` inside a fragment (`/#a#b`) is excluded by RFC 3986 3.5 but accepted on purpose (upstream issue 403). Not asserted.
 - `IPvFuture` literals (`[v1.fe80::a+en1]`) are valid in RFC 3986 3.2.2 but rejected, while zone identifiers (`[fe80::1%25eth0]`, RFC 6874, obsoleted by RFC 9844 in 2025) are accepted; the docstring mentions neither.
 - Non-ASCII characters are accepted in host, path and query (IRI style, RFC 3987) but rejected in a fragment; the docstring does not say whether IRIs are in scope.
@@ -497,7 +497,7 @@ V = valid, I = invalid, – = not tested. Test ids are `EM-DT-<row>-<flags>`; al
 | HN-BV-01 | Simple label min length 1 (RFC 1035 §2.3.1 grammar) | 2: `ab` | on 1: `a`, `a:80`, `a.`; outside 0: see HN-EP-14, HN-EP-20 | valid; valid; invalid |
 | HN-BV-02 | Simple label max length 63 (RFC 1035 §2.3.4; RFC 1123 §2.1) | 62 × `a` | on 63: bare, with `:80`, with `.`; outside 64: same three | valid; valid; invalid. 62 and 63 fail: BUG-HOSTNAME-1 |
 | HN-BV-03 | Hyphen position in a label (RFC 952; RFC 1123 §2.1) | second and second to last: `a-b` | first `-ab`; last `ab-`, `ab-.`; alone `-` | valid; invalid |
-| HN-BV-04 | Port min 1 (0 is reserved in the IANA registry; upstream rejects `:0`) | 2 | on 1; outside 0 | valid; valid; invalid |
+| HN-BV-04 | Port min 1 (0 is reserved in the IANA registry, and an upstream test pins `_example.com:0` as invalid, so rejecting 0 is upstream's stated intent; RFC 3986 `port = *DIGIT` alone would allow it) | 2 | on 1; outside 0 | valid; valid; invalid |
 | HN-BV-05 | Port max 65535 (16-bit port field, RFC 9293 §3.1) | 65534 | on 65535; outside 65536 | valid; valid; invalid |
 | HN-BV-06 | Number of port digits changes | 9, 10, 9999, 10000 | - | valid |
 | HN-BV-07 | IPv4 octet 0-255 (RFC 3986 §3.2.2 `dec-octet`) | - | on `0.0.0.0`, `255.255.255.255`; outside `256.255.255.255`, `255.255.255.256` | valid; invalid |
@@ -737,7 +737,7 @@ A = `www.example.org`; B = `_sip._tcp.example.com.`; C = `_sip._tcp.example.test
 | IP-BV-11 | 169.254.0.0/16 link-local (RFC 3927) | `169.254.0.0`, `169.254.255.255` | `169.253.255.255`, `169.255.0.0` | private / public |
 | IP-BV-12 | 127.0.0.0/8 loopback (RFC 1122 section 3.2.1.3 g) | `127.0.0.0`, `127.255.255.255` | `126.255.255.255`, `128.0.0.0` | private / public |
 | IP-BV-13 | start of class D, link-scope 224.0.0.0/24 (RFC 5771 section 4) | `224.0.0.0` | `223.255.255.255` | private / public |
-| IP-BV-14 | local-scope multicast, class E, limited broadcast (RFC 2365 section 6.1, RFC 1112 section 4, RFC 1122 section 3.2.1.3 c) | `239.255.255.255`, `240.0.0.0`, `255.255.255.255` | none (top of the address space) | private |
+| IP-BV-14 | local-scope multicast, class E, limited broadcast (RFC 2365 section 6.1, RFC 1112 section 4, RFC 1122 section 3.2.1.3 c). The docstring counts broadcast as private, and the limited broadcast address lies inside class E (240.0.0.0/4); other blocks that are not globally reachable, such as 100.64.0.0/10 or 198.18.0.0/15, are covered by no word of the docstring and are left open | `239.255.255.255`, `240.0.0.0`, `255.255.255.255` | none (top of the address space) | private |
 | IP-BV-15 | ipv6 group value 0..ffff in 1-4 digits (RFC 4291 section 2.2) | `0:0:0:0:0:0:0:0`, `ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff` | 5 digits (upstream) | valid / invalid |
 | IP-BV-16 | eight groups when `::` is absent | 8 (upstream) | `1:2:3:4:5:6:7`; 9 (upstream) | valid / invalid |
 | IP-BV-17 | at most seven groups next to `::` | `1:2:3::5:6:7:8`, `::2:3:4:5:6:7:8` | `1:2:3:4::5:6:7:8` | valid / invalid |

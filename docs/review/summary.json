@@ -3,9 +3,9 @@
  "reviewers": "two independent AI agent sessions (Claude Fable 5.2), 2026-11-24; each started without the project's conversation history and was told to re-derive every decision from the standards and from its own runs",
  "parts": [
   {"part": "Measurements reproduce (kill matrix, baseline of the six modules, cross-check)", "items": 3, "agree": 2, "disagree": 1, "unsure": 0,
-   "consequence": "the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change and stores all 140 verdicts"},
+   "consequence": "the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change, covers all six modules and stores all 423 verdicts"},
   {"part": "Ways the runner could give a wrong verdict", "items": 10, "agree": 10, "disagree": 0, "unsure": 0,
-   "consequence": "none found; two latent ones closed: a timeout in the kill matrix is now an error, and the regression check compares the set of killed mutants, not its size"},
+   "consequence": "none found; three latent ones closed: a timeout in the kill matrix is now an error, an interrupted pytest session no longer counts as a kill, and the regression check compares the set of killed mutants, not its size"},
   {"part": "Reason recorded for each of the 50 unkilled survivors", "items": 50, "agree": 42, "disagree": 8, "unsure": 0,
    "consequence": "four survivors filed as outside the specification can be killed by conforming inputs (tests added); four equivalent verdicts hold only on current CPython releases"},
   {"part": "Arithmetic of the summary", "items": 5, "agree": 5, "disagree": 0, "unsure": 0,
