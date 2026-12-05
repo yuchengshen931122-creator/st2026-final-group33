@@ -37,7 +37,7 @@ results: 20 of 188 recorded decisions were changed, and a few follow-up tests we
   a strict-xfail test unexpectedly passes on the mutant; with passing tests alone the
   figures are 71 survivors and 88.7%.
 - The LLM track kills more mutants with far fewer tests (61 survivors with 53 tests,
-  against 51 with 864 specification-based cases).
+  against 51 with 865 specification-based cases).
 - The specification track found all **21 findings** (17 defects, 4 deviations), among
   them `url(..., private=False)` accepting every IPv6 address, and three missing checks
   in `card`, the module with the best mutation score. 8 of the 21 were already known
@@ -81,7 +81,7 @@ the follow-up tests of the second review.
 | Path | Content |
 |---|---|
 | `target/validators/` | The library under test: a git submodule pinned at one upstream commit. Never edited. |
-| `tests/spec/` | Specification track: 864 test cases; each parametrized case carries the id of its equivalence class, boundary, decision rule or property. |
+| `tests/spec/` | Specification track: 865 test cases; each parametrized case carries the id of its equivalence class, boundary, decision rule or property. |
 | `tests/llm/` | LLM track: the 53 accepted tests, bodies exactly as the model wrote them. |
 | `tests/review/` | 7 follow-up tests written after the second review, from inputs the reviewers found. Counted separately; not part of either track. |
 | `docs/review/` | The two independent review reports and a summary of what was changed. |
