@@ -845,5 +845,6 @@ python report/figures.py && python report/build_report.py
 ```
 
 The scripts run on Windows and Linux; the report itself is printed with Microsoft Edge
-or Chrome. A two-minute demonstration of one mutant going through the pipeline is
-`python demo/demo.py`.
+or Chrome. A demonstration of one mutant going through the pipeline is
+`python demo/demo.py`; `demo/demo.mp4` is a recording of a real run of it (about 50 seconds),
+made by `demo/record_video.py`.

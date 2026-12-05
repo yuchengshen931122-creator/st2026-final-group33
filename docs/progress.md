@@ -24,6 +24,7 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-12-04 | The three upstream branches pass upstream's suite on Python 3.11 to 3.14; the four url mutants measured on eight real CPython releases; the cross-check with `mutmut run` extended to all six modules (two faults of the cross-check script fixed); the runner no longer counts an interrupted session as a kill; one boundary test added (EM-BV-08, 62 characters); future work added to the report and the slides; speaker notes for all three presenters | `results/url_bracket_versions.json`, `results/crosscheck.json`, `slides/notes/` |
 | 2026-12-04 | Upstream, with the account owner's approval: the tests suggested in the review of #592 pushed to #592 (`38f7e44`, passes on Python 3.11 to 3.14); both contributor reviews answered | [#592](https://github.com/python-validators/validators/pull/592#issuecomment-7415667288), [#594](https://github.com/python-validators/validators/pull/594#issuecomment-7415667904) |
 | 2026-12-04 | Discussion #591 points to the fix, pull request #592 | [comment](https://github.com/python-validators/validators/discussions/591#discussioncomment-20140249) |
+| 2026-12-05 | Demo recorded for the presentation: one real run of `python demo/demo.py --delay 8`, output stored with time stamps and rendered to a 50-second video, embedded in the Demo slide (checked in PowerPoint) | `demo/demo.mp4`, `demo/recording.json`, `demo/record_video.py` |
 
 ## Test results over time
 
