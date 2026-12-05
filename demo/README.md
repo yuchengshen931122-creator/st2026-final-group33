@@ -19,7 +19,18 @@ python demo/demo.py --mutant email:63.0   # any mutant id from results/mutation/
    every IPv6 literal (finding F-09), which the specification track found with a decision
    table and no mutant could have shown.
 
-`sample_output.txt` is the output of a run, in case the live demo cannot be shown.
+For the presentation the demo is a video on the Demo slide: `demo.mp4`, a recording of a
+real run of `python demo/demo.py --delay 8` (5 December 2026, about 50 seconds, not edited).
+`record_video.py` made it: it runs the demo once, stores every piece of output with the time
+it arrived (`recording.json`), and draws that as a terminal into an H.264 video with ffmpeg.
+
+```bash
+python demo/record_video.py --delay 8      # run, record and render again
+python demo/record_video.py --render-only  # render recording.json again
+```
+
+`sample_output.txt` is the output of a run, in case neither the video nor a live run can be
+shown.
 
 Other things worth showing:
 

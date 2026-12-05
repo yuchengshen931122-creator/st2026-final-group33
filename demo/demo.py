@@ -2,6 +2,7 @@
 
     python demo/demo.py                  # pauses between the steps (press Enter)
     python demo/demo.py --no-pause       # runs straight through (about 10 seconds)
+    python demo/demo.py --delay 8        # waits 8 seconds between the steps (for recording)
     python demo/demo.py --mutant email:63.0
 
 Steps:
@@ -18,6 +19,7 @@ import argparse
 from pathlib import Path
 import shutil
 import sys
+import time
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
@@ -39,10 +41,16 @@ BOLD, DIM, RED, GREEN, CYAN, END = (
 )
 
 
+DELAY = 0.0  # seconds to wait between the steps instead of waiting for Enter
+
+
 def step(n: int, title: str, pause: bool) -> None:
-    if pause and n > 1:
-        input(f"{DIM}  (Enter for the next step){END}")
-    print(f"\n{BOLD}{CYAN}[{n}] {title}{END}\n")
+    if n > 1:
+        if DELAY:
+            time.sleep(DELAY)
+        elif pause:
+            input(f"{DIM}  (Enter for the next step){END}")
+    print(f"\n{BOLD}{CYAN}[{n}] {title}{END}\n", flush=True)
 
 
 def show_diff(text: str) -> None:
@@ -60,8 +68,13 @@ def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--mutant", default="hostname:62.0")
     ap.add_argument("--no-pause", action="store_true")
+    ap.add_argument(
+        "--delay", type=float, default=0.0, help="seconds between the steps instead of Enter"
+    )
     args = ap.parse_args()
     pause = not args.no_pause
+    global DELAY
+    DELAY = args.delay
     if sys.platform == "win32":
         import os
 

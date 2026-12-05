@@ -1,0 +1,172 @@
+{
+ "command": "python demo/demo.py --delay 8",
+ "recorded": "2026-12-05",
+ "python": "3.13.9",
+ "delay": 8.0,
+ "events": [
+  [
+   0.972,
+   "\r\n\u001b[1m\u001b[36m[1] The mutant hostname:62.0: mutmut changed one line of hostname.py\u001b[0m\r\n"
+  ],
+  [
+   0.972,
+   "\r\n"
+  ],
+  [
+   0.973,
+   "  \u001b[2m@@ -59,7 +59,7 @@\u001b[0m"
+  ],
+  [
+   0.973,
+   "\r\n  \u001b[2m     maybe_simple: bool = True,\u001b[0m\r\n  \u001b[2m     consider_tld: bool = False,\u001b[0m\r\n  \u001b[2m     private: Optional[bool] = None,  # only for ip-addresses\u001b[0m\r\n  \u001b[31m-    rfc_1034: bool = False,\u001b[0m\r\n  \u001b[32m+    rfc_1034: bool = True,\u001b[0m\r\n  \u001b[2m     rfc_2782: bool = False,\u001b[0m\r\n  \u001b[2m ):\u001b[0m\r\n  \u001b[2m     \"\"\"Return whether or not given value is a valid hostname.\u001b[0m\r\n"
+  ],
+  [
+   8.973,
+   "\r\n\u001b[1m\u001b[36m[2] Does the upstream test suite notice? (pytest . = 1,574 tests)\u001b[0m\r\n"
+  ],
+  [
+   8.973,
+   "\r\n"
+  ],
+  [
+   13.666,
+   "  on the mutant:   1574 passed in 3.56s"
+  ],
+  [
+   13.666,
+   "\r\n"
+  ],
+  [
+   13.666,
+   "  \u001b[1m-> the mutant SURVIVES: no upstream test checks this line\u001b[0m"
+  ],
+  [
+   13.666,
+   "\r\n"
+  ],
+  [
+   21.667,
+   "\r\n\u001b[1m\u001b[36m[3] The LLM gets the source, this diff and the existing tests, and answers\u001b[0m\r\n"
+  ],
+  [
+   21.667,
+   "\r\n"
+  ],
+  [
+   21.696,
+   "  \u001b[2mprompt: llm\\runs\\opus-5-5\\hostname\\62.0.a1.prompt.md (13,335 characters)\u001b[0m"
+  ],
+  [
+   21.696,
+   "\r\n  Write ONE pytest test function that passes on the original code and fails on the mutated code.\r\n"
+  ],
+  [
+   21.711,
+   "\r\n  \u001b[2manswer: llm\\runs\\opus-5-5\\hostname\\62.0.a1.response.md\u001b[0m"
+  ],
+  [
+   21.711,
+   "\r\n"
+  ],
+  [
+   21.711,
+   "  \u001b[32m\"\"\"Test Hostname.\"\"\"\u001b[0m\r\n"
+  ],
+  [
+   21.711,
+   "  \u001b[32m\u001b[0m"
+  ],
+  [
+   21.711,
+   "\r\n  \u001b[32m# local\u001b[0m\r\n  \u001b[32mfrom validators import ValidationError, hostname\u001b[0m\r\n  \u001b[32m\u001b[0m\r\n  \u001b[32m\u001b[0m\r\n  \u001b[32mdef test_kill_hostname_62_0():\u001b[0m\r\n  \u001b[32m    \"\"\"A trailing dot is rejected by default; it is only allowed when rfc_1034=True.\"\"\"\u001b[0m\r\n  \u001b[32m    assert isinstance(hostname(\"example.com.\"), ValidationError)\u001b[0m\r\n  \u001b[32m    assert isinstance(hostname(\"this-pc.\"), ValidationError)\u001b[0m\r\n"
+  ],
+  [
+   29.711,
+   "\r\n\u001b[1m\u001b[36m[4] Filters: the test must pass on the original and fail on the mutant\u001b[0m\r\n"
+  ],
+  [
+   29.711,
+   "\r\n"
+  ],
+  [
+   31.659,
+   "  on the original: \u001b[32m1 passed in 0.80s\u001b[0m"
+  ],
+  [
+   31.659,
+   "\r\n"
+  ],
+  [
+   33.593,
+   "  on the mutant:   \u001b[31m1 failed in 0.87s\u001b[0m"
+  ],
+  [
+   33.593,
+   "\r\n"
+  ],
+  [
+   33.593,
+   "  \u001b[1m-> the mutant is KILLED\u001b[0m"
+  ],
+  [
+   33.593,
+   "\r\n"
+  ],
+  [
+   41.593,
+   "\r\n\u001b[1m\u001b[36m[5] A finding of the specification track (F-09): private=False and IPv6\u001b[0m\r\n"
+  ],
+  [
+   41.593,
+   "\r\n"
+  ],
+  [
+   41.593,
+   "  docstring: \"Embedded IP address is public if False, private/local if True\"\r\n"
+  ],
+  [
+   41.593,
+   "\r\n"
+  ],
+  [
+   41.82,
+   "  url('http://127.0.0.1/', private=False)            -> \u001b[32mValidationError \u001b[0m \u001b[2mIPv4 loopback is refused, as documented\u001b[0m"
+  ],
+  [
+   41.82,
+   "\r\n"
+  ],
+  [
+   42.059,
+   "  url('http://[::1]/', private=False)                -> \u001b[31mTrue            \u001b[0m \u001b[2mIPv6 loopback passes\u001b[0m"
+  ],
+  [
+   42.06,
+   "\r\n"
+  ],
+  [
+   42.299,
+   "  url('http://[::ffff:127.0.0.1]/', private=False)   -> \u001b[31mTrue            \u001b[0m \u001b[2mIPv4-mapped loopback passes\u001b[0m"
+  ],
+  [
+   42.299,
+   "\r\n"
+  ],
+  [
+   42.543,
+   "  url('http://[fd00::1]/', private=False)            -> \u001b[31mTrue            \u001b[0m \u001b[2munique local address passes\u001b[0m"
+  ],
+  [
+   42.543,
+   "\r\n"
+  ],
+  [
+   42.543,
+   "\r\n  \u001b[1m-> found by a decision table (kind of host x private flag), not by any mutant\u001b[0m\r\n"
+  ],
+  [
+   42.543,
+   "\r\n"
+  ]
+ ]
+}

@@ -22,6 +22,8 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
+import time
 
 import markdown
 import pymupdf
@@ -53,20 +55,30 @@ def browser() -> str:
 
 def print_pdf(src: Path, dest: Path) -> None:
     dest.unlink(missing_ok=True)
-    subprocess.run(
-        [
-            browser(),
-            "--headless=new",
-            "--disable-gpu",
-            "--no-pdf-header-footer",
-            f"--print-to-pdf={dest}",
-            src.resolve().as_uri(),
-        ],
-        capture_output=True,
-        timeout=180,
-    )
-    if not dest.exists():
-        raise SystemExit("printing the PDF failed")
+    with tempfile.TemporaryDirectory() as profile:
+        # a private profile, so that a browser window that is already open cannot take the job
+        subprocess.run(
+            [
+                browser(),
+                "--headless=new",
+                "--disable-gpu",
+                "--no-pdf-header-footer",
+                f"--user-data-dir={profile}",
+                f"--print-to-pdf={dest}",
+                src.resolve().as_uri(),
+            ],
+            capture_output=True,
+            timeout=180,
+        )
+        # the browser can return before the file is complete: wait until its size settles
+        size, deadline = -1, time.monotonic() + 60
+        while time.monotonic() < deadline:
+            now = dest.stat().st_size if dest.exists() else -1
+            if now > 0 and now == size:
+                return
+            size = now
+            time.sleep(1)
+    raise SystemExit("printing the PDF failed")
 
 
 def colour_diffs(doc: str) -> str:
