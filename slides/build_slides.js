@@ -442,13 +442,13 @@ section = "Demo and wrap-up";
 pres.addSection({ title: section });
 {
   const s = slide("Demo: one mutant through the pipeline, then one finding",
-    `Demo：這是一段錄好的影片，點一下就開始播放，約 50 秒。它是 12/5 實際執行 python demo/demo.py 的錄影，每一步之間停 8 秒讓講者說明，內容沒有剪接。第 1 步：mutmut 把 hostname 的 rfc_1034 預設值從 False 改成 True。第 2 步：上游的 1,574 個測試在這個 mutant 上全部通過，所以它存活。第 3 步：模型收到的提示和它寫的測試，播的是存下來的回答，沒有連線呼叫模型。第 4 步：這個測試在原始程式通過、在 mutant 上失敗，mutant 被殺掉。第 5 步：F-09，private=False 時 IPv4 的 127.0.0.1 被拒絕，IPv6 的位址卻全部通過。需要時可以按空白鍵暫停。影片不能播的話，改用 demo/sample_output.txt，或在終端機執行 python demo/demo.py。`);
+    `Demo：這是一段錄好的影片，點一下就開始播放，約 53 秒，畫面下方有中文字幕說明每一步。它是 12/5 實際執行 python demo/demo.py 的錄影，每一步之間停 8 秒讓講者說明，內容沒有剪接。第 1 步：mutmut 把 hostname 的 rfc_1034 預設值從 False 改成 True。第 2 步：上游的 1,574 個測試在這個 mutant 上全部通過，所以它存活。第 3 步：模型收到的提示和它寫的測試，播的是存下來的回答，沒有連線呼叫模型。第 4 步：這個測試在原始程式通過、在 mutant 上失敗，mutant 被殺掉。第 5 步：F-09，private=False 時 IPv4 的 127.0.0.1 被拒絕，IPv6 的位址卻全部通過。需要時可以按空白鍵暫停。影片不能播的話，改用 demo/sample_output.txt，或在終端機執行 python demo/demo.py。`);
   // 16:9 video, as wide as fits under the title
   const vh = 5.0, vw = vh * 16 / 9;
   const poster = "data:image/png;base64," + fs.readFileSync(path.join(ROOT, "demo", "demo_poster.png")).toString("base64");
   s.addMedia({ type: "video", path: path.join(ROOT, "demo", "demo.mp4"), cover: poster,
     x: (W - vw) / 2, y: 1.45, w: vw, h: vh, objectName: "Demo video" });
-  text(s, "Recorded run of python demo/demo.py (5 December 2026), about 50 seconds. Click to play.", { x: MX, y: 6.55, w: 11.9, h: 0.35, fontSize: 14, color: C.text2, align: "center" });
+  text(s, "Recorded run of python demo/demo.py (5 December 2026), about 53 seconds, with Chinese subtitles. Click to play.", { x: MX, y: 6.55, w: 11.9, h: 0.35, fontSize: 14, color: C.text2, align: "center" });
 }
 
 // ====================================================================== 17 lessons

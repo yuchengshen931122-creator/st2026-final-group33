@@ -25,6 +25,7 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-12-04 | Upstream, with the account owner's approval: the tests suggested in the review of #592 pushed to #592 (`38f7e44`, passes on Python 3.11 to 3.14); both contributor reviews answered | [#592](https://github.com/python-validators/validators/pull/592#issuecomment-7415667288), [#594](https://github.com/python-validators/validators/pull/594#issuecomment-7415667904) |
 | 2026-12-04 | Discussion #591 points to the fix, pull request #592 | [comment](https://github.com/python-validators/validators/discussions/591#discussioncomment-20140249) |
 | 2026-12-05 | Demo recorded for the presentation: one real run of `python demo/demo.py --delay 8`, output stored with time stamps and rendered to a 50-second video, embedded in the Demo slide (checked in PowerPoint) | `demo/demo.mp4`, `demo/recording.json`, `demo/record_video.py` |
+| 2026-12-05 | Subtitles in Traditional Chinese added to the demo video, one per step, each shown when its step's output appears (video 53 s; same recording) | `demo/demo.mp4`, `demo/demo.zh-TW.srt` |
 
 ## Test results over time
 

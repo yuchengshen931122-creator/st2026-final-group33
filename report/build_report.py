@@ -55,7 +55,7 @@ def browser() -> str:
 
 def print_pdf(src: Path, dest: Path) -> None:
     dest.unlink(missing_ok=True)
-    with tempfile.TemporaryDirectory() as profile:
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as profile:
         # a private profile, so that a browser window that is already open cannot take the job
         subprocess.run(
             [

@@ -20,7 +20,8 @@ python demo/demo.py --mutant email:63.0   # any mutant id from results/mutation/
    table and no mutant could have shown.
 
 For the presentation the demo is a video on the Demo slide: `demo.mp4`, a recording of a
-real run of `python demo/demo.py --delay 8` (5 December 2026, about 50 seconds, not edited).
+real run of `python demo/demo.py --delay 8` (5 December 2026, about 53 seconds, not edited),
+with subtitles in Traditional Chinese that explain each step (also in `demo.zh-TW.srt`).
 `record_video.py` made it: it runs the demo once, stores every piece of output with the time
 it arrived (`recording.json`), and draws that as a terminal into an H.264 video with ffmpeg.
 
