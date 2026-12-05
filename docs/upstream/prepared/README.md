@@ -34,7 +34,7 @@ configuration runs:
 | `bandit -c pyproject.toml -r .` | 0 issues | 0 issues | 0 issues |
 | Merge with every open upstream pull request touching the same files (`git merge-tree`) | no conflict (#535, #537, #544, #579, #588) | no conflict (#548) | no conflict (#558, #568, #569) |
 | Our own strict-xfail tests for the finding, run against the patched library | 6 of 6 now pass | 4 of 4 now pass | 5 of 5 now pass |
-| Everything else in our 924 test cases against the patched library | unchanged | unchanged | unchanged |
+| Everything else in our test cases (924 at the time) against the patched library | unchanged | unchanged | unchanged |
 
 Not checked locally: Python 3.11, 3.12 and 3.14 (upstream CI runs them), and the large
 refactoring pull request #554, which touches every file.

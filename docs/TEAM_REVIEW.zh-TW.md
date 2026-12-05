@@ -23,7 +23,7 @@ cd st2026-final-group33
 python -m venv .venv
 .venv\Scripts\activate            # macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
-python -m pytest tests -q         # 應該是 852 passed, 72 xfailed
+python -m pytest tests -q         # 應該是 852 passed, 73 xfailed
 ```
 
 repo 是私有的，請先請組長把你的 GitHub 帳號加為 collaborator。
@@ -31,8 +31,8 @@ repo 是私有的，請先請組長把你的 GitHub 帳號加為 collaborator。
 
 ## 1. 量測與等價 mutant
 
-1. 重跑交叉驗證，確認我們的平行執行器和 mutmut 原生指令逐一判定一致（約 5 分鐘）：
-   `python -m pipeline.crosscheck`，三個模組都要顯示 `identical: True`。
+1. 重跑交叉驗證，確認我們的平行執行器和 mutmut 原生指令逐一判定一致（約 10 分鐘）：
+   `python -m pipeline.crosscheck`，六個模組都要顯示 `identical: True`。
 2. 重跑殺傷矩陣：`python -m pipeline.killmatrix`，結尾應該是 `75/119 survivors killed`。
 3. 抽查等價 mutant。打開 `docs/survivor-triage.json`：29 個 `equivalent`、4 個只在新版
    CPython 上等價、10 個 `marker-only`、1 個規格外。挑幾個，讀
