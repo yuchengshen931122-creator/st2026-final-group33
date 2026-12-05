@@ -61,12 +61,12 @@ repo 是私有的，請先請組長把你的 GitHub 帳號加為 collaborator。
 | 報告人 | 投影片 |
 |---|---|
 | 沈昱成 | 開場三張（標題、Covering a branch…、Target）、LLM track、Example、A second, independent review…、What we learned、Project management…、Future work |
-| 謝宜宸 | Two tracks, measured against the same 119 surviving mutants、Baseline、Mutation score 72% → 90%…、Demo（播放投影片裡的錄影，約 50 秒） |
+| 謝宜宸 | Two tracks, measured against the same 119 surviving mutants、Baseline、Mutation score 72% → 90%…、Demo（播放投影片裡的錄影，約 53 秒，有中文字幕） |
 | 曾彥熹 | Test strategy: risk decides…、Specification track…、The LLM kills more mutants…、Filters are not enough…、21 findings…、F-09 |
 
 1. 每張投影片的備忘稿有中文講稿；宜宸和彥熹各自的講稿和可能被問的問題另外整理在各自的
    session 資料夾，組長會收齊。
-2. Demo 是 Demo 那張投影片裡的影片（`demo/demo.mp4`，12/5 實際執行的錄影，約 50 秒），
+2. Demo 是 Demo 那張投影片裡的影片（`demo/demo.mp4`，12/5 實際執行的錄影，約 53 秒，有中文字幕），
    點一下就播放。上台前在投影用的電腦上試播一次；影片不能播時，用 `demo/sample_output.txt`
    或在終端機執行 `python demo/demo.py`。
 3. 講到 AI 的使用方式和兩次審查時請照實講：審查是 AI 做的，組員在最後一週指揮 AI session
