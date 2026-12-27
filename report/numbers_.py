@@ -107,6 +107,7 @@ def values() -> dict[str, str]:
     extra = RES / "report_numbers.json"  # numbers from other stages (LLM funnel, review, ...)
     if extra.exists():
         v.update({k2: str(v2) for k2, v2 in load(extra).items()})
+        v["llm_noanswer_a1"] = n(int(v["llm_equiv_a1"]) + int(v["llm_nospec_a1"]))
     return v
 
 

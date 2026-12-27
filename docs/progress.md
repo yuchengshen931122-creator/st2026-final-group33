@@ -26,6 +26,7 @@ What was done, when, and where the evidence is. Dates are the real dates of the 
 | 2026-12-04 | Discussion #591 points to the fix, pull request #592 | [comment](https://github.com/python-validators/validators/discussions/591#discussioncomment-20140249) |
 | 2026-12-05 | Demo recorded for the presentation: one real run of `python demo/demo.py --delay 8`, output stored with time stamps and rendered to a 50-second video, embedded in the Demo slide (checked in PowerPoint) | `demo/demo.mp4`, `demo/recording.json`, `demo/record_video.py` |
 | 2026-12-05 | Subtitles in Traditional Chinese added to the demo video, one per step, each shown when its step's output appears (video 53 s; same recording) | `demo/demo.mp4`, `demo/demo.zh-TW.srt` |
+| 2026-12-27 | Report checked against the course guidelines and revised: structure of Section 4.7 (contribution log, interaction, impact), AI process statement with two prompts, reflections, single spacing; detail tables moved to appendices, main text from 24 to 16 pages; state of the upstream reviews updated | `report/`, `docs/upstream/review-replies.md` |
 
 ## Test results over time
 

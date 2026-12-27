@@ -396,7 +396,7 @@ def b_baseline_fig() -> str:
         "baseline_modules",
         "Mutation score of all 29 modules under the upstream suite "
         "(mutmut 2.5.1). The six target modules are dark.",
-        "82%",
+        "78%",
     )
 
 
@@ -406,7 +406,7 @@ def b_covmut_fig() -> str:
         "Branch coverage against mutation score under the "
         "upstream suite, one dot per module that has branches. Covering a branch and "
         "checking its result are different things.",
-        "60%",
+        "100%",
     )
 
 
@@ -467,7 +467,7 @@ def b_scores_fig() -> str:
         "scores",
         "Mutation score per target module: upstream suite (grey), with the "
         "specification track (blue), with the LLM track (orange), with all our tests (dark).",
-        "90%",
+        "62%",
     )
 
 
@@ -475,7 +475,6 @@ def b_compare() -> str:
     s, n = summary(), nums()
     t, tr = s["totals"], s["tracks"]
     k = t["killed_survivors"]
-    cov = s["library"]["coverage"]
     rows = [
         ["Starting point", "docstrings and standards", "the 119 surviving mutants"],
         [
@@ -495,12 +494,6 @@ def b_compare() -> str:
             "Passing test cases that kill at least one survivor",
             f"{tr['spec']['tests_that_kill']} of {tr['spec']['tests']}",
             f"{tr['llm']['tests_that_kill']} of {tr['llm']['tests']}",
-        ],
-        ["Mutation score of the six modules", pct(t["score"]["spec"]), pct(t["score"]["llm"])],
-        [
-            "Branches covered, whole library",
-            f"{cov['spec']['covered_branches']}/{cov['spec']['branches']}",
-            f"{cov['llm']['covered_branches']}/{cov['llm']['branches']}",
         ],
         [
             "Findings (library contradicts its specification)",
@@ -534,13 +527,13 @@ def b_fate_fig() -> str:
         "What happened to the 119 mutants that survive the upstream suite, per module. "
         '"Equivalent" includes the four mutants in <code>url</code> that are equivalent only '
         "on current CPython releases.",
-        "90%",
+        "74%",
     )
 
 
 def b_funnel_fig() -> str:
     return figure(
-        "llm_funnel", "The LLM pipeline: from 119 prompts to the tests that were accepted.", "86%"
+        "llm_funnel", "The LLM pipeline: from 119 prompts to the tests that were accepted.", "64%"
     )
 
 
@@ -643,7 +636,11 @@ def b_findings() -> str:
                 ),
                 f["class"],
                 f["severity"],
-                ("reported, " if f["reported"] else "") + ("known" if f["known_upstream"] else "")
+                ", ".join(
+                    word
+                    for word, on in (("reported", f["reported"]), ("known", f["known_upstream"]))
+                    if on
+                )
                 or "–",
             ]
         )

@@ -94,7 +94,10 @@ the follow-up tests of the second review.
 | `report/`, `slides/`, `demo/` | Final report, presentation and live demo, each built by a script. |
 | `.github/workflows/ci.yml` | Lint, upstream suite, our tests, coverage; mutation re-check on `main`. |
 
-## Reproducing the results
+## How to run
+
+Python 3.11 or later and git are needed. The commands install the pinned tools, run our
+tests and then reproduce the measurements.
 
 ```bash
 git clone --recurse-submodules https://github.com/yuchengshen931122-creator/st2026-final-group33.git
