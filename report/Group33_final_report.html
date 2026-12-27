@@ -2,7 +2,7 @@
 
 @page {
   size: A4;
-  margin: 22mm 21mm 22mm 21mm;
+  margin: 20mm;
   @bottom-center {
     content: counter(page);
     font-family: "Segoe UI", Calibri, sans-serif;
@@ -34,7 +34,7 @@
 html { font-size: 10.6pt; }
 body {
   font-family: Cambria, "Times New Roman", "Microsoft JhengHei", serif;
-  line-height: 1.46;
+  line-height: 1.2;  /* single-spaced */
   color: var(--ink);
   margin: 0;
   hyphens: auto;
@@ -59,13 +59,13 @@ h1, h2, h3, h4, .title, .tcap, table, .toc, .keybox, .meta, figcaption, .label {
 .meta .k { color: var(--muted); }
 
 /* ---- headings ---------------------------------------------------------- */
-h2 { font-size: 15pt; font-weight: 600; margin: 9mm 0 2.5mm; break-after: avoid; }
-h3 { font-size: 11.6pt; font-weight: 600; margin: 5.5mm 0 1.6mm; break-after: avoid; }
+h2 { font-size: 15pt; font-weight: 600; margin: 7mm 0 2mm; break-after: avoid; }
+h3 { font-size: 11.6pt; font-weight: 600; margin: 4.2mm 0 1.2mm; break-after: avoid; }
 h4 { font-size: 10.2pt; font-weight: 600; margin: 4mm 0 1mm; break-after: avoid; }
 h2 .num, h3 .num, h4 .num { color: var(--muted); font-weight: 400; margin-right: 2.2mm; }
 h2.newpage { break-before: page; margin-top: 0; }
 
-p { margin: 0 0 2.6mm; text-align: justify; orphans: 3; widows: 3; }
+p { margin: 0 0 2.2mm; text-align: justify; orphans: 3; widows: 3; }
 ul, ol { margin: 0 0 2.6mm; padding-left: 5.5mm; }
 li { margin: 0 0 1mm; text-align: left; }
 strong { font-weight: 700; }
@@ -82,22 +82,22 @@ a { color: inherit; text-decoration: none; }
 
 /* ---- contents ---------------------------------------------------------- */
 .toc { font-size: 9.2pt; margin: 2mm 0 0; columns: 2; column-gap: 9mm; }
-.toc div { display: flex; break-inside: avoid; line-height: 1.46; }
+.toc div { display: flex; break-inside: avoid; line-height: 1.28; }
 .toc .t { flex: 1; overflow: hidden; white-space: nowrap; text-overflow: clip; }
 .toc .t::after { content: " ..........................................................................................";
   color: #b5b5b5; letter-spacing: .08em; }
 .toc .p { width: 6mm; text-align: right; }
 .toc .l2 { padding-left: 4.5mm; color: #333; }
-.toc .l1 { font-weight: 600; margin-top: 0.8mm; }
+.toc .l1 { font-weight: 600; margin-top: 0.3mm; }
 
 /* ---- tables (booktabs style) ------------------------------------------- */
 table { border-collapse: collapse; width: 100%; margin: 1.5mm 0 4.5mm; font-size: 8.9pt;
-  line-height: 1.34; break-inside: auto; }
+  line-height: 1.25; break-inside: auto; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
 th { text-align: left; font-weight: 600; border-top: 1.4px solid var(--ink);
   border-bottom: 0.8px solid var(--ink); padding: 1.4mm 2.2mm 1.3mm 0; vertical-align: bottom; }
-td { padding: 1.15mm 2.2mm 1.15mm 0; vertical-align: top; border-bottom: 0.4px solid #dcdcdc; }
+td { padding: 0.85mm 2.2mm 0.85mm 0; vertical-align: top; border-bottom: 0.4px solid #dcdcdc; }
 tbody tr:last-child td { border-bottom: 1.4px solid var(--ink); }
 td.n, th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 tr.total td { font-weight: 600; border-top: 0.8px solid var(--ink); }
@@ -130,7 +130,8 @@ pre .hd { color: #777; }
   margin: 3mm 0 4.5mm; break-inside: avoid; }
 .callout p:last-child { margin-bottom: 0; }
 
-.twocol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; }
+.twocol { display: grid; grid-template-columns: 1fr 1fr; column-gap: 6mm; break-inside: avoid; }
+.twocol figure { margin-top: 0; }
 .spec { color: var(--spec); font-weight: 600; }
 .llm { color: var(--llm); font-weight: 600; }
 .refs p { text-align: left; font-size: 9.6pt; padding-left: 6mm; text-indent: -6mm; }
@@ -151,6 +152,7 @@ table.wrapfirst td:first-child { white-space: normal; }
 .design table td:first-child { white-space: nowrap; }
 .titleblock .title code { font-size: 0.9em; }
 pre code { font-size: inherit; }
+code.nb { white-space: nowrap; }
 
 /* keep the contents on the first page */
 .titleblock { margin-top: 1mm; }
@@ -162,16 +164,19 @@ h2#sec-contents { margin-top: 5mm; }
 <div class="title">Mutation-Guided LLM Test Generation for the <code>validators</code> Python Library</div>
 <div class="subtitle">Specification-based tests and LLM-generated tests on six modules of an open-source library</div>
 <div class="meta">
-<div class="k">Group</div><div>Group33 — 沈昱成 (leader), 謝宜宸, 曾彥熹</div>
+<div class="k">Group</div><div>Group33</div>
+<div class="k">Members</div><div>沈昱成 (leader), 謝宜宸, 曾彥熹</div>
 <div class="k">Category</div><div>1 · Open Source Testing Contribution, with the AI-Assisted Software Testing theme</div>
 <div class="k">Target</div><div>python-validators/validators, commit <code>22786cc</code> (release 0.36.0)</div>
-<div class="k">Repository</div><div>github.com/yuchengshen931122-creator/st2026-final-group33 (private; access on request)</div>
+<div class="k">Repository</div><div>https://github.com/yuchengshen931122-creator/st2026-final-group33</div>
 </div>
 </div>
 
 <div class="abstract">
-<p><strong>Abstract.</strong> We measured the test suite of <code>validators</code> with mutation testing
-(mutmut, 2,778 mutants) and added tests to six of its modules in two
+<p><strong>Executive summary.</strong> Applications use the Python library <code>validators</code> to check e-mail
+addresses, URLs, host names and card numbers, so a wrong verdict can lock out a user or
+let a server contact an internal address. We measured its test suite with mutation
+testing (mutmut, 2,778 mutants) and added tests to six of its modules in two
 independent ways. The <strong>specification track</strong> derives tests from the docstrings and
 the RFCs with equivalence partitioning, boundary value analysis, decision tables and
 property-based testing (865 test cases). The <strong>LLM track</strong> gives a language
@@ -192,7 +197,7 @@ decisions; all were corrected.</p>
 </div>
 <div class="keybox"><div class="cell"><div class="big">72% → 90%</div><div class="small">mutation score of the six target modules, upstream suite → with our tests</div></div><div class="cell"><div class="big">75 / 90</div><div class="small">non-equivalent surviving mutants killed</div></div><div class="cell"><div class="big">21</div><div class="small">findings in the library (17 defects), each one reproduced by a test</div></div><div class="cell"><div class="big">53 / 75</div><div class="small">LLM-written tests kept after four filters, one repair round and two reviews</div></div></div>
 <h2 id="sec-contents">Contents</h2>
-<div class="toc"><div class="l1"><a class="t" href="#sec-1">1&ensp;Introduction</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-1">1.1&ensp;Motivation</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-2">1.2&ensp;Target project</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-3">1.3&ensp;Goals and questions</a><span class="p">2</span></div><div class="l1"><a class="t" href="#sec-2">2&ensp;Approach</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-1">2.1&ensp;Baseline measurement</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-2">2.2&ensp;Specification track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-3">2.3&ensp;LLM track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-4">2.4&ensp;Evaluation</a><span class="p">4</span></div><div class="l1"><a class="t" href="#sec-3">3&ensp;Test Strategy Document</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-1">3.1&ensp;Scope and test basis</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-2">3.2&ensp;Risk assessment</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-3">3.3&ensp;Test design techniques</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-4">3.4&ensp;Test oracle and handling of disagreements</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-5">3.5&ensp;Test case design and traceability</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-6">3.6&ensp;Entry and exit criteria</a><span class="p">8</span></div><div class="l2"><a class="t" href="#sec-3-7">3.7&ensp;Environment and tools</a><span class="p">8</span></div><div class="l1"><a class="t" href="#sec-4">4&ensp;Results</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-1">4.1&ensp;Baseline: the upstream suite</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-2">4.2&ensp;Coverage and mutation score (RQ1)</a><span class="p">10</span></div><div class="l2"><a class="t" href="#sec-4-3">4.3&ensp;Specification track vs. LLM track (RQ2)</a><span class="p">11</span></div><div class="l2"><a class="t" href="#sec-4-4">4.4&ensp;Inside the LLM pipeline (RQ3)</a><span class="p">13</span></div><div class="l2"><a class="t" href="#sec-4-5">4.5&ensp;The survivors that remain</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-4-6">4.6&ensp;Defects found</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-4-7">4.7&ensp;Upstream contributions</a><span class="p">17</span></div><div class="l2"><a class="t" href="#sec-4-8">4.8&ensp;Independent second review</a><span class="p">19</span></div><div class="l1"><a class="t" href="#sec-5">5&ensp;Discussion</a><span class="p">20</span></div><div class="l2"><a class="t" href="#sec-5-1">5.1&ensp;What we learned</a><span class="p">20</span></div><div class="l2"><a class="t" href="#sec-5-2">5.2&ensp;Threats to validity</a><span class="p">20</span></div><div class="l1"><a class="t" href="#sec-6">6&ensp;Project management</a><span class="p">21</span></div><div class="l2"><a class="t" href="#sec-6-1">6.1&ensp;Repository, issues, pull requests, CI</a><span class="p">21</span></div><div class="l2"><a class="t" href="#sec-6-2">6.2&ensp;Division of work</a><span class="p">23</span></div><div class="l2"><a class="t" href="#sec-6-3">6.3&ensp;Use of AI tools</a><span class="p">23</span></div><div class="l1"><a class="t" href="#sec-7">7&ensp;Conclusion and future work</a><span class="p">24</span></div><div class="l2"><a class="t" href="#sec-7-1">7.1&ensp;Conclusion</a><span class="p">24</span></div><div class="l2"><a class="t" href="#sec-7-2">7.2&ensp;Future work</a><span class="p">24</span></div><div class="l1"><a class="t" href="#sec-references">References</a><span class="p">24</span></div><div class="l1"><a class="t" href="#sec-appendix-a">Appendix A&ensp;Baseline of all modules</a><span class="p">25</span></div><div class="l1"><a class="t" href="#sec-appendix-b">Appendix B&ensp;Detailed test design per module</a><span class="p">26</span></div><div class="l1"><a class="t" href="#sec-appendix-c">Appendix C&ensp;Reproducing the results</a><span class="p">43</span></div></div>
+<div class="toc"><div class="l1"><a class="t" href="#sec-1">1&ensp;Introduction</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-1">1.1&ensp;Motivation</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-2">1.2&ensp;Target project</a><span class="p">2</span></div><div class="l2"><a class="t" href="#sec-1-3">1.3&ensp;Goals and questions</a><span class="p">2</span></div><div class="l1"><a class="t" href="#sec-2">2&ensp;Approach</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-1">2.1&ensp;Baseline measurement</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-2">2.2&ensp;Specification track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-3">2.3&ensp;LLM track</a><span class="p">3</span></div><div class="l2"><a class="t" href="#sec-2-4">2.4&ensp;Evaluation</a><span class="p">4</span></div><div class="l1"><a class="t" href="#sec-3">3&ensp;Test Strategy Document</a><span class="p">4</span></div><div class="l2"><a class="t" href="#sec-3-1">3.1&ensp;Scope and test basis</a><span class="p">4</span></div><div class="l2"><a class="t" href="#sec-3-2">3.2&ensp;Risk assessment</a><span class="p">5</span></div><div class="l2"><a class="t" href="#sec-3-3">3.3&ensp;Test design techniques</a><span class="p">6</span></div><div class="l2"><a class="t" href="#sec-3-4">3.4&ensp;Test oracle and handling of disagreements</a><span class="p">6</span></div><div class="l2"><a class="t" href="#sec-3-5">3.5&ensp;Test case design and traceability</a><span class="p">6</span></div><div class="l2"><a class="t" href="#sec-3-6">3.6&ensp;Entry and exit criteria</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-3-7">3.7&ensp;Environment and tools</a><span class="p">7</span></div><div class="l1"><a class="t" href="#sec-4">4&ensp;Results</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-4-1">4.1&ensp;Baseline: the upstream suite</a><span class="p">7</span></div><div class="l2"><a class="t" href="#sec-4-2">4.2&ensp;Coverage and mutation score (RQ1)</a><span class="p">8</span></div><div class="l2"><a class="t" href="#sec-4-3">4.3&ensp;Specification track vs. LLM track (RQ2)</a><span class="p">9</span></div><div class="l2"><a class="t" href="#sec-4-4">4.4&ensp;Inside the LLM pipeline (RQ3)</a><span class="p">10</span></div><div class="l2"><a class="t" href="#sec-4-5">4.5&ensp;The survivors that remain</a><span class="p">11</span></div><div class="l2"><a class="t" href="#sec-4-6">4.6&ensp;Defects found</a><span class="p">12</span></div><div class="l2"><a class="t" href="#sec-4-7">4.7&ensp;Upstream contributions</a><span class="p">12</span></div><div class="l2"><a class="t" href="#sec-4-8">4.8&ensp;Independent second review</a><span class="p">13</span></div><div class="l1"><a class="t" href="#sec-5">5&ensp;Discussion</a><span class="p">14</span></div><div class="l2"><a class="t" href="#sec-5-1">5.1&ensp;What we learned</a><span class="p">14</span></div><div class="l2"><a class="t" href="#sec-5-2">5.2&ensp;Threats to validity</a><span class="p">14</span></div><div class="l1"><a class="t" href="#sec-6">6&ensp;Project management</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-6-1">6.1&ensp;Repository, issues, pull requests, CI</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-6-2">6.2&ensp;Division of work</a><span class="p">15</span></div><div class="l2"><a class="t" href="#sec-6-3">6.3&ensp;AI process statement</a><span class="p">15</span></div><div class="l1"><a class="t" href="#sec-7">7&ensp;Conclusion and reflections</a><span class="p">16</span></div><div class="l2"><a class="t" href="#sec-7-1">7.1&ensp;Conclusion</a><span class="p">16</span></div><div class="l2"><a class="t" href="#sec-7-2">7.2&ensp;The hardest part</a><span class="p">16</span></div><div class="l2"><a class="t" href="#sec-7-3">7.3&ensp;With two more weeks</a><span class="p">16</span></div><div class="l1"><a class="t" href="#sec-references">References</a><span class="p">17</span></div><div class="l1"><a class="t" href="#sec-appendix-a">Appendix A&ensp;Baseline of all modules</a><span class="p">18</span></div><div class="l1"><a class="t" href="#sec-appendix-b">Appendix B&ensp;Findings</a><span class="p">20</span></div><div class="l1"><a class="t" href="#sec-appendix-c">Appendix C&ensp;Details of the reviews</a><span class="p">21</span></div><div class="l1"><a class="t" href="#sec-appendix-d">Appendix D&ensp;Detailed test design per module</a><span class="p">23</span></div><div class="l1"><a class="t" href="#sec-appendix-e">Appendix E&ensp;Reproducing the results</a><span class="p">40</span></div><div class="l1"><a class="t" href="#sec-appendix-f">Appendix F&ensp;Commit history</a><span class="p">40</span></div></div>
 <h2 id="sec-1"><span class="num">1</span>Introduction</h2>
 <h3 id="sec-1-1"><span class="num">1.1</span>Motivation</h3>
 <p>The coverage and mutation labs of this course showed that a test suite can execute every
@@ -216,6 +221,10 @@ partitions and boundaries are easy to state. The expected behaviour is written d
 outside the code, in RFCs and ISO standards, which gives an independent oracle. And the
 project runs its tests in CI but measures neither coverage nor mutation score, so a
 measurement is news to its maintainers.</p>
+<p>The library also needs better tests. Applications rely on its verdicts at login, before a
+server fetches a URL, and in payment forms (Table 2 lists the impact per module). In the six
+modules we chose, the upstream suite does not notice 119 of 423 planted
+faults.</p>
 <h3 id="sec-1-3"><span class="num">1.3</span>Goals and questions</h3>
 <p>The proposal set three goals: (G1) in four to six modules reach at least 95% branch
 coverage and kill at least half of the non-equivalent mutants that survive the existing
@@ -281,11 +290,7 @@ really imports its own copy: a deliberately broken module must fail and the clea
 must pass. And <code>pipeline/crosscheck.py</code> runs the unmodified <code>mutmut run</code> on all six
 target modules (423 mutants) and compares the two verdicts mutant by mutant,
 identifying a mutant by the line it changes and the text before and after the change.
-All 423 agree; the pairs are listed in <code>results/crosscheck.json</code>. (The first version
-of the cross-check covered three modules. Extending it on 4 December exposed two faults
-in the cross-check itself, not in the measurements: it counted mutmut's "suspicious"
-verdict, which means a kill that took unusually long, as a survivor, and line-ending
-differences at the end of <code>card.py</code> left five mutants without a partner.)</p>
+All 423 agree; the pairs are listed in <code>results/crosscheck.json</code>.</p>
 <h3 id="sec-2-2"><span class="num">2.2</span>Specification track</h3>
 <p>For each target module the tests were designed from the function docstrings and the
 standards they cite, following the Test Strategy Document (Section 3): an input model
@@ -348,10 +353,10 @@ environment: all 2,778 baseline verdicts, the cross-check against <code>mutmut r
 the kill matrix, the coverage figures and the reproductions of all findings came out
 identical. Independently, CI repeats the kill matrix on Linux on every push to <code>main</code> and
 fails if a survivor that is recorded as killed is not killed any more.</p>
-<h2 id="sec-3" class="newpage"><span class="num">3</span>Test Strategy Document</h2>
+<h2 id="sec-3"><span class="num">3</span>Test Strategy Document</h2>
 <p>This section is the test strategy the specification track followed. It was written
 before the tests; the detailed design of each module (input model, every equivalence
-class and boundary, decision tables, properties) is in Appendix B and, in the
+class and boundary, decision tables, properties) is in Appendix D and, in the
 repository, in <code>docs/strategy/</code>.</p>
 <h3 id="sec-3-1"><span class="num">3.1</span>Scope and test basis</h3>
 <p><strong>Test items.</strong> Six modules of <code>python-validators/validators</code> at commit <code>22786cc</code>
@@ -551,21 +556,26 @@ are counted separately wherever the two tracks are compared.</p>
 (branch mode); mutmut 2.5.1; Hypothesis 6.170; ruff 0.17 with the upstream rule set. The
 library is a git submodule pinned at one commit, tool versions are pinned in
 <code>requirements.txt</code>, and every number in the report is produced by a script in <code>pipeline/</code>.</p>
-<h2 id="sec-4" class="newpage"><span class="num">4</span>Results</h2>
+<h2 id="sec-4"><span class="num">4</span>Results</h2>
 <h3 id="sec-4-1"><span class="num">4.1</span>Baseline: the upstream suite</h3>
 <p>The upstream suite covers 93.4% of the statements and
 84.3% of the branches (258/306) of the library. Of
 the 2,778 mutants mutmut generates, it kills 1,080 (38.9%).
 That figure is dominated by one module: <code>country</code> consists of lookup tables, mutmut
 changes each of their 1,482 string entries, and the tests only spot-check a few. Without
-<code>country</code> the score is 78.6%.</p>
-<figure><img src="fig/baseline_modules.svg" style="width:82%" alt="Mutation score of all 29 modules under the upstream suite (mutmut 2.5.1). The six target modules are dark."><figcaption><b>Figure 2.</b> Mutation score of all 29 modules under the upstream suite (mutmut 2.5.1). The six target modules are dark.</figcaption></figure>
-<figure><img src="fig/coverage_vs_mutation.svg" style="width:60%" alt="Branch coverage against mutation score under the upstream suite, one dot per module that has branches. Covering a branch and checking its result are different things."><figcaption><b>Figure 3.</b> Branch coverage against mutation score under the upstream suite, one dot per module that has branches. Covering a branch and checking its result are different things.</figcaption></figure>
-<p>Figure 3 repeats the lesson of the labs on real code. <code>hostname</code> has every branch
+<code>country</code> the score is 78.6%. Appendix A lists all 29 modules.</p>
+<div class="twocol">
+<div>
+<figure><img src="fig/coverage_vs_mutation.svg" style="width:100%" alt="Branch coverage against mutation score under the upstream suite, one dot per module that has branches. Covering a branch and checking its result are different things."><figcaption><b>Figure 2.</b> Branch coverage against mutation score under the upstream suite, one dot per module that has branches. Covering a branch and checking its result are different things.</figcaption></figure>
+</div>
+<div>
+<p>Figure 2 repeats the lesson of the labs on real code. <code>hostname</code> has every branch
 covered, yet 14 of its 52 mutants survive (73.1%); <code>url</code> and
 <code>email</code> cover 85% and 63% of their branches and score 55.8% and
 66.0%. <code>card</code> is the opposite case: one of its two branches is
 uncovered, but only one of 81 mutants survives.</p>
+</div>
+</div>
 <p>The six target modules contain 423 mutants, of which 119 survive
 the upstream suite (mutation score 71.9%). These 119 survivors are the
 yardstick for everything that follows.</p>
@@ -579,7 +589,7 @@ variable and reaches them (18/18). In <code>url</code> (18/20) the
 two missing branches sit in an <code>except TypeError</code> fallback that cannot run when
 <code>strict_query</code> is a <code>bool</code>, as documented. We take goal G1a as met with this one
 documented exception.</p>
-<figure><img src="fig/scores.svg" style="width:90%" alt="Mutation score per target module: upstream suite (grey), with the specification track (blue), with the LLM track (orange), with all our tests (dark)."><figcaption><b>Figure 4.</b> Mutation score per target module: upstream suite (grey), with the specification track (blue), with the LLM track (orange), with all our tests (dark).</figcaption></figure>
+<figure><img src="fig/scores.svg" style="width:62%" alt="Mutation score per target module: upstream suite (grey), with the specification track (blue), with the LLM track (orange), with all our tests (dark)."><figcaption><b>Figure 3.</b> Mutation score per target module: upstream suite (grey), with the specification track (blue), with the LLM track (orange), with all our tests (dark).</figcaption></figure>
 <div class="keep"><p class="tcap"><b>Table 5.</b> Mutation score (killed / all mutants) for the five test sets. "Adjusted" is the score with all our tests, leaving out the mutants that are equivalent on every supported Python version.</p><table class="compact"><thead><tr><th>Module</th><th class="n">Mutants</th><th class="n">Survive upstream</th><th class="n">Upstream</th><th class="n">+ spec</th><th class="n">+ LLM</th><th class="n">+ both tracks</th><th class="n">+ all our tests</th><th class="n">Equivalent</th><th class="n">Adjusted</th></tr></thead><tbody><tr><td><code>email</code></td><td class="n">47</td><td class="n">16</td><td class="n">66.0%</td><td class="n">93.6%</td><td class="n">91.5%</td><td class="n">95.7%</td><td class="n">97.9%</td><td class="n">1</td><td class="n">100.0%</td></tr><tr><td><code>url</code></td><td class="n">120</td><td class="n">53</td><td class="n">55.8%</td><td class="n">75.0%</td><td class="n">80.8%</td><td class="n">83.3%</td><td class="n">84.2%</td><td class="n">15</td><td class="n">96.2%</td></tr><tr><td><code>hostname</code></td><td class="n">52</td><td class="n">14</td><td class="n">73.1%</td><td class="n">82.7%</td><td class="n">90.4%</td><td class="n">90.4%</td><td class="n">94.2%</td><td class="n">3</td><td class="n">100.0%</td></tr><tr><td><code>domain</code></td><td class="n">82</td><td class="n">29</td><td class="n">64.6%</td><td class="n">70.7%</td><td class="n">70.7%</td><td class="n">72.0%</td><td class="n">76.8%</td><td class="n">8</td><td class="n">85.1%</td></tr><tr><td><code>ip_address</code></td><td class="n">41</td><td class="n">6</td><td class="n">85.4%</td><td class="n">95.1%</td><td class="n">95.1%</td><td class="n">95.1%</td><td class="n">95.1%</td><td class="n">2</td><td class="n">100.0%</td></tr><tr><td><code>card</code></td><td class="n">81</td><td class="n">1</td><td class="n">98.8%</td><td class="n">100.0%</td><td class="n">100.0%</td><td class="n">100.0%</td><td class="n">100.0%</td><td class="n">0</td><td class="n">100.0%</td></tr><tr class="total"><td>all six</td><td class="n">423</td><td class="n">119</td><td class="n">71.9%</td><td class="n">83.9%</td><td class="n">86.3%</td><td class="n">87.7%</td><td class="n">89.6%</td><td class="n">29</td><td class="n">96.2%</td></tr></tbody></table></div>
 <p>The two tracks together kill 67 of the 119 survivors, and the follow-up
 tests of the second review (Section 4.8) kill 8 more. With all our tests
@@ -594,8 +604,6 @@ on a strict-xfail test that unexpectedly passes (Section 4.3); counting only tes
 pass on the original code, 71 survivors are killed and the score is
 88.7%.</p>
 <h3 id="sec-4-3"><span class="num">4.3</span>Specification track vs. LLM track (RQ2)</h3>
-<div class="keep"><p class="tcap"><b>Table 6.</b> The two tracks side by side (each added to the upstream suite; the follow-up tests of the second review belong to neither).</p><table class=""><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th></th><th><span class="spec">Specification track</span></th><th><span class="llm">LLM track</span></th></tr></thead><tbody><tr><td>Starting point</td><td>docstrings and standards</td><td>the 119 surviving mutants</td></tr><tr><td>Test cases added</td><td>865 in 160 functions (73 are strict xfails)</td><td>53</td></tr><tr><td>Baseline survivors killed</td><td>51</td><td>61</td></tr><tr><td>… killed by this track only</td><td>6</td><td>16</td></tr><tr><td>Survivors killed per passing test case</td><td>0.06</td><td>1.15</td></tr><tr><td>Passing test cases that kill at least one survivor</td><td>80 of 792</td><td>53 of 53</td></tr><tr><td>Mutation score of the six modules</td><td>83.9%</td><td>86.3%</td></tr><tr><td>Branches covered, whole library</td><td>268/306</td><td>266/306</td></tr><tr><td>Findings (library contradicts its specification)</td><td>21 (17 defects)</td><td>none kept; one exposed by a test the filter discarded</td></tr><tr><td>Human effort</td><td>design partitions and boundaries; check every expected value against the standard</td><td>review 70 short tests and 49 claims</td></tr></tbody></table></div>
-<figure><img src="fig/survivor_fate.svg" style="width:90%" alt="What happened to the 119 mutants that survive the upstream suite, per module. "Equivalent" includes the four mutants in &lt;code&gt;url&lt;/code&gt; that are equivalent only on current CPython releases."><figcaption><b>Figure 5.</b> What happened to the 119 mutants that survive the upstream suite, per module. "Equivalent" includes the four mutants in <code>url</code> that are equivalent only on current CPython releases.</figcaption></figure>
 <p><strong>The LLM track is the better mutant killer.</strong> It kills 61 survivors with
 53 tests; the specification track kills 51 with
 865 test cases. 45 survivors are killed by both, 16 only
@@ -603,6 +611,8 @@ by the LLM track and 6 only by the specification track. That is what one
 would expect: the LLM track is aimed at the survivors, one test per mutant, while most
 specification-based cases check behaviour that the upstream suite already pins down in
 some other way.</p>
+<div class="keep"><p class="tcap"><b>Table 6.</b> The two tracks side by side (each added to the upstream suite; the follow-up tests of the second review belong to neither).</p><table class=""><colgroup><col style="width:34%"><col style="width:33%"><col style="width:33%"></colgroup><thead><tr><th></th><th><span class="spec">Specification track</span></th><th><span class="llm">LLM track</span></th></tr></thead><tbody><tr><td>Starting point</td><td>docstrings and standards</td><td>the 119 surviving mutants</td></tr><tr><td>Test cases added</td><td>865 in 160 functions (73 are strict xfails)</td><td>53</td></tr><tr><td>Baseline survivors killed</td><td>51</td><td>61</td></tr><tr><td>… killed by this track only</td><td>6</td><td>16</td></tr><tr><td>Survivors killed per passing test case</td><td>0.06</td><td>1.15</td></tr><tr><td>Passing test cases that kill at least one survivor</td><td>80 of 792</td><td>53 of 53</td></tr><tr><td>Findings (library contradicts its specification)</td><td>21 (17 defects)</td><td>none kept; one exposed by a test the filter discarded</td></tr><tr><td>Human effort</td><td>design partitions and boundaries; check every expected value against the standard</td><td>review 70 short tests and 49 claims</td></tr></tbody></table></div>
+<figure><img src="fig/survivor_fate.svg" style="width:74%" alt="What happened to the 119 mutants that survive the upstream suite, per module. "Equivalent" includes the four mutants in &lt;code&gt;url&lt;/code&gt; that are equivalent only on current CPython releases."><figcaption><b>Figure 4.</b> What happened to the 119 mutants that survive the upstream suite, per module. "Equivalent" includes the four mutants in <code>url</code> that are equivalent only on current CPython releases.</figcaption></figure>
 <p>What the LLM kills and the specification track does not is instructive. The
 16 mutants fall into three groups. Nine change a default or an operator
 whose effect only shows in a combination nobody thinks of from the grammar: the default
@@ -656,9 +666,8 @@ code was wrong. In the repair round the model, told that its test fails, switche
 different input that passes. (The second review later rejected that test as well: its
 other assertion relies on an IPv6 address literal without the <code>IPv6:</code> tag.)</p>
 <h3 id="sec-4-4"><span class="num">4.4</span>Inside the LLM pipeline (RQ3)</h3>
-<figure><img src="fig/llm_funnel.svg" style="width:86%" alt="The LLM pipeline: from 119 prompts to the tests that were accepted."><figcaption><b>Figure 6.</b> The LLM pipeline: from 119 prompts to the tests that were accepted.</figcaption></figure>
-<div class="keep"><p class="tcap"><b>Table 7.</b> The LLM track per module. Claims are the answers "equivalent" and "no test possible from the specification", over both attempts.</p><table class=""><thead><tr><th>Module</th><th class="n">Prompts</th><th class="n">Tests written</th><th class="n">F1 pass</th><th class="n">F3 kill</th><th class="n">Repaired</th><th class="n">Accepted</th><th class="n">Rejected</th><th class="n">Claims</th><th class="n">confirmed</th><th class="n">refuted</th></tr></thead><tbody><tr><td><code>email</code></td><td class="n">16</td><td class="n">15</td><td class="n">14</td><td class="n">13</td><td class="n">1</td><td class="n">9</td><td class="n">5</td><td class="n">2</td><td class="n">2</td><td class="n">0</td></tr><tr><td><code>url</code></td><td class="n">53</td><td class="n">38</td><td class="n">38</td><td class="n">31</td><td class="n">3</td><td class="n">25</td><td class="n">9</td><td class="n">19</td><td class="n">19</td><td class="n">0</td></tr><tr><td><code>hostname</code></td><td class="n">14</td><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n">0</td><td class="n">9</td><td class="n">0</td><td class="n">5</td><td class="n">3</td><td class="n">2</td></tr><tr><td><code>domain</code></td><td class="n">29</td><td class="n">8</td><td class="n">8</td><td class="n">8</td><td class="n">0</td><td class="n">5</td><td class="n">3</td><td class="n">21</td><td class="n">11</td><td class="n">10</td></tr><tr><td><code>ip_address</code></td><td class="n">6</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">4</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">0</td></tr><tr><td><code>card</code></td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr class="total"><td>all six</td><td class="n">119</td><td class="n">75</td><td class="n">74</td><td class="n">66</td><td class="n">4</td><td class="n">53</td><td class="n">17</td><td class="n">49</td><td class="n">37</td><td class="n">12</td></tr></tbody></table></div>
-<p><strong>Generation.</strong> Of the 119 answers, 75 contained a test,
+<figure><img src="fig/llm_funnel.svg" style="width:64%" alt="The LLM pipeline: from 119 prompts to the tests that were accepted."><figcaption><b>Figure 5.</b> The LLM pipeline: from 119 prompts to the tests that were accepted.</figcaption></figure>
+<p><strong>Generation.</strong> Figure 5 shows the totals; Appendix C has them per module. Of the 119 answers, 75 contained a test,
 39 claimed the mutant is equivalent and 5 that no test
 can be written from the specification. All 75 tests were well-formed
 (F0), 74 passed on the original code (F1), none was flaky (F2), and
@@ -727,75 +736,24 @@ the original wrongly accepts. The reviewer found the other direction:
 <code>hostname('[X::1]:80')</code> is rejected by the original, as RFC 3986 requires, and accepted
 by the mutant.</p>
 <h3 id="sec-4-5"><span class="num">4.5</span>The survivors that remain</h3>
-<div class="keep"><p class="tcap"><b>Table 8.</b> The baseline survivors that none of our tests kills, by reason.</p><table class=""><colgroup><col style="width:17%"><col style="width:8%"><col style="width:52%"><col style="width:23%"></colgroup><thead><tr><th>Category</th><th class="n">Mutants</th><th>Meaning</th><th>Per module</th></tr></thead><tbody><tr><td>equivalent</td><td class="n">29</td><td>No input changes any verdict on a Python version the library supports (dead code, memoisation only, a split that cannot yield more parts, a character already allowed).</td><td>email 1, url 15, hostname 3, domain 8, ip_address 2</td></tr><tr><td>equivalent on current CPython</td><td class="n">4</td><td>No input changes a verdict on CPython 3.11.12+, 3.12.9+ and 3.13.2+ (3.13.9 was used here), where urlsplit() itself rejects a malformed bracketed host. On earlier 3.11 to 3.13 releases, which the library's requires-python &gt;= 3.11 admits, an input such as http://[::1]]/ tells the mutant apart.</td><td>url 4</td></tr><tr><td>marker-only</td><td class="n">10</td><td>Not equivalent, but the only inputs that tell the mutant apart are names made up from mutmut's own XX marker (the top-level domain 'xxcomxx'); no real or plausible input does.</td><td>domain 10</td></tr><tr><td>outside the specification</td><td class="n">1</td><td>The versions differ only in undocumented behaviour (the wording of an error text).</td><td>domain 1</td></tr><tr class="total"><td>total</td><td class="n">44</td><td></td><td></td></tr></tbody></table></div>
-<p>44 of the 119 survivors are killed by none of our tests. 29 are
-equivalent on every supported Python version: removal of <code>@lru_cache</code> (performance
-only), <code>rsplit(x, 2)</code> where the text contains <code>x</code> exactly once, a character added to a
-regular-expression class that already contains it, a fallback branch that cannot run
-when its argument is a <code>bool</code>, as documented. The second review did not take these
-verdicts on trust. It compared the original and the mutant on generated inputs (1,100 to
-6,000 per public function that reaches the mutated line) and, for the four mutants that
-add a character to a regular-expression class, on every code point in the affected
-positions (all of Unicode for the two in <code>url</code>, U+0000 to U+2FFF for the two in
-<code>domain</code>), and found no difference.</p>
-<p>Another 4 are equivalent only on current CPython releases. They sit
-behind a check of bracketed hosts in Python's <code>urlsplit</code>. We ran each of them, with and
-without the mutant, on eight real CPython releases (<code>python -m pipeline.versions</code>,
-<code>results/url_bracket_versions.json</code>):</p>
-<table>
-<thead>
-<tr>
-<th>CPython</th>
-<th>url:109.0</th>
-<th>url:109.3</th>
-<th>url:125.0</th>
-<th>url:125.3</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>3.11.3</td>
-<td>differs</td>
-<td>differs</td>
-<td>differs</td>
-<td>differs</td>
-</tr>
-<tr>
-<td>3.11.4, 3.12.8, 3.13.1</td>
-<td>same</td>
-<td>differs</td>
-<td>differs</td>
-<td>differs</td>
-</tr>
-<tr>
-<td>3.11.15, 3.12.9, 3.13.2, 3.14.6</td>
-<td>same</td>
-<td>same</td>
-<td>same</td>
-<td>same</td>
-</tr>
-</tbody>
-</table>
-<p>For example, <code>url('http://[::1]]/')</code> is rejected by the original everywhere, and accepted
-by <code>url:109.3</code> on 3.13.1 but not on 3.13.2. The library's <code>requires-python &gt;= 3.11</code>
-admits all eight releases, so we list these four separately and do not treat them as
-equivalent in the adjusted score. On the interpreter of the measurements (3.13.9) and in
-CI no test can kill them.</p>
-<p>The ten <em>marker-only</em> mutants are the refuted claims from the previous section; they are
-not equivalent, but the only input that separates them is a made-up top-level domain
-built from mutmut's own <code>XX</code> marker, and we chose not to write tests against an artefact
-of the tool. The last survivor changes only the wording of an error text.</p>
+<div class="keep"><p class="tcap"><b>Table 7.</b> The baseline survivors that none of our tests kills, by reason.</p><table class=""><colgroup><col style="width:17%"><col style="width:8%"><col style="width:52%"><col style="width:23%"></colgroup><thead><tr><th>Category</th><th class="n">Mutants</th><th>Meaning</th><th>Per module</th></tr></thead><tbody><tr><td>equivalent</td><td class="n">29</td><td>No input changes any verdict on a Python version the library supports (dead code, memoisation only, a split that cannot yield more parts, a character already allowed).</td><td>email 1, url 15, hostname 3, domain 8, ip_address 2</td></tr><tr><td>equivalent on current CPython</td><td class="n">4</td><td>No input changes a verdict on CPython 3.11.12+, 3.12.9+ and 3.13.2+ (3.13.9 was used here), where urlsplit() itself rejects a malformed bracketed host. On earlier 3.11 to 3.13 releases, which the library's requires-python &gt;= 3.11 admits, an input such as http://[::1]]/ tells the mutant apart.</td><td>url 4</td></tr><tr><td>marker-only</td><td class="n">10</td><td>Not equivalent, but the only inputs that tell the mutant apart are names made up from mutmut's own XX marker (the top-level domain 'xxcomxx'); no real or plausible input does.</td><td>domain 10</td></tr><tr><td>outside the specification</td><td class="n">1</td><td>The versions differ only in undocumented behaviour (the wording of an error text).</td><td>domain 1</td></tr><tr class="total"><td>total</td><td class="n">44</td><td></td><td></td></tr></tbody></table></div>
+<p>The equivalent ones are, for example, a removed <code>@lru_cache</code> (performance only) or <code>rsplit(x, 2)</code>
+where the text contains <code>x</code> exactly once. The second review compared the original and the
+mutant on generated inputs and found no difference. Four more are equivalent only on current
+CPython releases. The library supports older ones too, so we do not count these four as
+equivalent in the adjusted score. Appendix C has the evidence for both groups. We chose not to
+write tests for the ten <em>marker-only</em> mutants, because they would test an artefact of the tool.</p>
 <h3 id="sec-4-6"><span class="num">4.6</span>Defects found</h3>
-<p class="tcap"><b>Table 9.</b> Findings: behaviour that contradicts the documentation or the standard. Each has a strict-xfail test; the register with all reproductions is <code>docs/findings.md</code>. Upstream: <i>known</i> = an upstream issue or pull request about it existed on 24 November 2026; <i>reported</i> = this team sent a report.</p><table class="compact"><colgroup><col style="width:5%"><col style="width:9%"><col style="width:25%"><col style="width:25%"><col style="width:12%"><col style="width:8%"><col style="width:7%"><col style="width:9%"></colgroup><thead><tr><th>ID</th><th>Module</th><th>Finding</th><th>Shortest reproduction</th><th>Reference</th><th>Class</th><th>Severity</th><th>Upstream</th></tr></thead><tbody><tr><td>F-01</td><td>email</td><td>A quoted pair is accepted only for backslash-TAB and backslash-dot</td><td><code>email('"a\\"b"@example.com')</code><br>should be valid</td><td>RFC 5321 4.1.2</td><td>defect</td><td>medium</td><td>reported, known</td></tr><tr><td>F-02</td><td>email</td><td>A space inside a quoted local part is rejected</td><td><code>email('"john smith"@example.com')</code><br>should be valid</td><td>RFC 5321 4.1.2</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-03</td><td>email</td><td>An @ inside a quoted local part is rejected</td><td><code>email('"a@b"@example.com')</code><br>should be valid</td><td>RFC 5321 4.1.2</td><td>deviation</td><td>low</td><td>known</td></tr><tr><td>F-04</td><td>email</td><td>The standard IPv6 address literal <code>[IPv6:...]</code> is rejected</td><td><code>email('user@[IPv6:2001:db8::1]', ipv6_address=True)</code><br>should be valid</td><td>RFC 5321 4.1.3</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-05</td><td>email, hostname</td><td>Repeated or unbalanced brackets around an address are accepted</td><td><code>hostname('::1]:22')</code><br>should be invalid</td><td>RFC 5321 4.1.3 (one bracket pair)</td><td>defect</td><td>medium</td><td>reported, known</td></tr><tr><td>F-06</td><td>email</td><td>With <code>rfc_1034=True</code>, <code>email()</code> rejects the longest name once it carries the root dot, although it accepts the same name without the dot</td><td><code>email('user@' + '.'.join(['a'*63, 'b'*63, 'c'*63, 'd'*57, 'com']) + '.', rfc_1034=True)</code><br>should be valid</td><td>docstring of <code>rfc_1034</code></td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-07</td><td>email, hostname</td><td>Brackets are accepted around a host that is not an IPv6 address (<code>hostname</code>) or not an address literal (<code>email</code>)</td><td><code>hostname('[127.0.0.1]:80')</code><br>should be invalid</td><td>RFC 5321 4.1.3 (address literal)</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-08</td><td>hostname, email, url</td><td>A single-label host name of 62 or 63 characters is rejected</td><td><code>hostname('a' * 63)</code><br>should be valid</td><td>RFC 1035 2.3.4</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-09</td><td>hostname, url</td><td><code>private=False</code> does not reject private or loopback IPv6 hosts</td><td><code>hostname('::1', private=False)</code><br>should be invalid</td><td>docstring</td><td>defect</td><td>high</td><td>reported, known</td></tr><tr><td>F-10</td><td>card</td><td>Non-ASCII digits are accepted in card numbers</td><td><code>card_number('4539578763621486'.translate({c: c + 0xFEE0 for c in range(48, 58)}))</code><br>should be invalid</td><td>ISO/IEC 7812-1</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-11</td><td>card</td><td><code>card_number</code> has no minimum length</td><td><code>card_number('0')</code><br>should be invalid</td><td>ISO/IEC 7812-1</td><td>defect</td><td>low</td><td>reported, </td></tr><tr><td>F-12</td><td>card</td><td><code>card_number</code> has no maximum length</td><td><code>card_number('62123456789012345676')</code><br>should be invalid</td><td>ISO/IEC 7812-1</td><td>defect</td><td>low</td><td>reported, </td></tr><tr><td>F-13</td><td>domain</td><td>An internationalised label may start or end with a hyphen</td><td><code>domain('-b\u00fccher.de')</code><br>should be invalid</td><td>RFC 5891 4.2.3.1</td><td>defect</td><td>low</td><td>reported, </td></tr><tr><td>F-14</td><td>ip_address</td><td>A dotted netmask is accepted where CIDR notation is required</td><td><code>ipv4('192.168.1.0/255.255.255.0', strict=True)</code><br>should be invalid</td><td>RFC 4632 3.1</td><td>deviation</td><td>low</td><td>–</td></tr><tr><td>F-15</td><td>url</td><td>An empty port is rejected</td><td><code>url('http://example.com:/')</code><br>should be valid</td><td>RFC 3986 3.2.3</td><td>deviation</td><td>low</td><td>–</td></tr><tr><td>F-16</td><td>url</td><td>A percent sign without two hex digits is accepted</td><td><code>url('http://example.com/%zz')</code><br>should be invalid</td><td>RFC 3986 2.1</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-17</td><td>url</td><td><code>&lt;</code>, <code>&gt;</code> and <code>"</code> are accepted in the query</td><td><code>url('http://example.com/?a=&lt;b&gt;')</code><br>should be invalid</td><td>RFC 3986 3.4</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-18</td><td>url</td><td>Characters outside the userinfo grammar are accepted in the user name and password</td><td><code>url('http://us&lt;er@example.com/')</code><br>should be invalid</td><td>RFC 3986 3.2.1</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-19</td><td>url</td><td>With two or more colons in the userinfo, percent-encoded octets such as <code>%20</code>, <code>%22</code> and <code>%5C</code> are rejected</td><td><code>url('http://a:b:c%20d@example.com/')</code><br>should be valid</td><td>RFC 3986 3.2.1 (same grammar regardless of the number of colons)</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-20</td><td>url</td><td>Arbitrary characters are accepted after <code>%</code> inside an IPv6 literal</td><td><code>url('http://[::1%&lt;x&gt;]/')</code><br>should be invalid</td><td>RFC 3986 3.2.2</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-21</td><td>url</td><td><code>file:</code> and <code>file://</code> without a path are accepted</td><td><code>url('file:')</code><br>should be invalid</td><td>RFC 8089 2</td><td>deviation</td><td>low</td><td>–</td></tr></tbody></table>
 <p>The specification track produced 26 raw findings; merged by root cause
 they are 21: 17 defects and 4 deviations
 (places where the library is stricter or looser than the standard and there is evidence
 of a choice: an upstream test pins the behaviour, a maintainer has confirmed it, or the
 code delegates on purpose). Every one is reproduced by <code>python -m pipeline.findings</code>,
-which executes the expressions of the register against the pinned commit.</p>
+which executes the expressions of the register against the pinned commit. Appendix B lists
+all 21 with their shortest reproduction, the standard they contradict and their severity.</p>
 <p>Not all of them are new. When the second review searched the upstream tracker,
 8 of the 21 findings were already the subject of an
-issue or pull request there (column <em>Upstream</em> of the table). For those, this project
+issue or pull request there. For those, this project
 confirms a known problem and adds tests that pin it down; it did not discover it. For
 the other 13 we found no open upstream item. Four findings deserve
 a closer look.</p>
@@ -839,98 +797,107 @@ literals) were found in an earlier exploratory run of this project on 21 Novembe
 reported upstream then; this run found them again independently. Both were already
 known upstream when we reported them (next section).</p>
 <h3 id="sec-4-7"><span class="num">4.7</span>Upstream contributions</h3>
-<p>Three issues with fix pull requests were opened in <code>python-validators/validators</code> on 21
-November 2026 from the group leader's account, and one security report on 24 November:</p>
+<h4 id="sec-4-7-1"><span class="num">4.7.1</span>Contribution log</h4>
+<p>Everything was sent to <code>python-validators/validators</code> from the group leader's account. The
+states are those of 27 December 2026.</p>
 <table>
 <thead>
 <tr>
+<th>Sent</th>
+<th>Item</th>
 <th>Finding</th>
-<th>Ours</th>
-<th>Older upstream item on the same subject</th>
+<th>State</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>F-01 quoted pairs</td>
-<td>issue #582, PR #585 (closed by us)</td>
-<td>issue #580 and PR #581 by another contributor, opened 19 minutes earlier</td>
+<td>21 Nov</td>
+<td>issue #582, PR #585: quoted pairs in e-mail local parts</td>
+<td>F-01</td>
+<td>closed by us; repeats issue #580 and PR #581, opened 19 minutes earlier</td>
 </tr>
 <tr>
-<td>F-05 repeated brackets (e-mail part)</td>
-<td>issue #583, PR #586 (closed by us)</td>
-<td>PR #535 by a project collaborator, 22 October; covers <code>email</code> and <code>hostname</code></td>
+<td>21 Nov</td>
+<td>issue #583, PR #586: repeated brackets around address literals</td>
+<td>F-05 (e-mail part)</td>
+<td>closed by us; repeats PR #535 of 22 October</td>
 </tr>
 <tr>
-<td>scheme of a URI compared case-sensitively (module <code>uri</code>, outside the six targets)</td>
-<td>issue #584, PR #587 (closed by us)</td>
-<td>PR #538, 22 October</td>
+<td>21 Nov</td>
+<td>issue #584, PR #587: scheme of a URI compared case-sensitively</td>
+<td>in <code>uri</code>, outside the six modules</td>
+<td>closed by us; repeats PR #538 of 22 October</td>
 </tr>
 <tr>
-<td>F-09 <code>private</code> ignored for IPv6 hosts</td>
-<td>Security discussion #591 (open)</td>
-<td>PRs #451 to #453, closed unmerged on 10 October</td>
-</tr>
-</tbody>
-</table>
-<p>Each pull request contained a fix and a regression test that fails before and passes
-after it, passed the project's own checks (pytest, ruff, pyright), and stated that an AI
-assistant was used. None was reviewed by a maintainer, and none is merged, so goal G2
-("at least one merged") is not met.</p>
-<p>The second review showed that this part of the project was done poorly. The three pairs
-of 21 November were sent without a search of the tracker, and each repeats an item that
-was already open. Two of the pull requests are also wrong in a detail. #585 changes the
-same pattern in <code>url.py</code>, which would make <code>url()</code> accept a backslash and a double quote
-in the user name, against RFC 3986. #586 would newly accept <code>user@[2001:db8::1%]]</code>. A
-duplicate costs volunteer maintainers time, and a duplicate with a fault costs more.</p>
-<p>We corrected this on 24 November. Both faults were first confirmed by running upstream
-<code>master</code>, our branches and the older pull requests side by side. Then the three pairs
-were closed, each with a comment that points to the older item and names the fault, and
-the history was added to #591 (<code>docs/upstream/corrections.md</code> has the texts and links).
-Three further reports that had been drafted (F-04, F-08 and the <code>hostname</code> part of F-05)
-were deleted when the search found open pull requests for them.</p>
-<p>Finally we made three contributions the way this should have been done from the
-start: search the tracker first, one problem per pull request, regression tests, and
-upstream's own tool chain (pytest, Ruff, Pyright, Bandit) before anything is sent. They
-were opened on 24 November.</p>
-<table>
-<thead>
-<tr>
-<th>Finding</th>
-<th>Pull request</th>
-<th>Why this one</th>
-</tr>
-</thead>
-<tbody>
-<tr>
+<td>24 Nov</td>
+<td>Security discussion #591: <code>private</code> ignored for IPv6 hosts</td>
 <td>F-09</td>
-<td>#592: apply <code>private</code> to IPv6 hosts in <code>hostname()</code> and <code>url()</code>; 45 new test cases</td>
-<td>the single pull request the maintainer asked for when closing #451 to #453; IPv4 behaviour untouched</td>
+<td>open</td>
 </tr>
 <tr>
+<td>24 Nov</td>
+<td>PR #592: apply <code>private</code> to IPv6 hosts in <code>hostname()</code> and <code>url()</code>; 49 new test cases</td>
+<td>F-09</td>
+<td>open, reviewed on 27 November</td>
+</tr>
+<tr>
+<td>24 Nov</td>
+<td>PR #593: reject IDN labels that start or end with a hyphen; 19 new test cases</td>
 <td>F-13</td>
-<td>#593: reject IDN labels that start or end with a hyphen; 19 new test cases</td>
-<td>no upstream item, open or closed</td>
+<td>open, reviewed on 13 December</td>
 </tr>
 <tr>
+<td>24 Nov</td>
+<td>PR #594: reject card numbers of fewer than 8 or more than 19 digits; 9 new test cases</td>
 <td>F-11, F-12</td>
-<td>#594: reject card numbers of fewer than 8 or more than 19 digits; 9 new test cases</td>
-<td>no upstream item, open or closed</td>
+<td>open, reviewed on 29 November</td>
 </tr>
 </tbody>
 </table>
-<p>Each branch passes upstream's full suite and checks, merges without conflict with every
-open upstream pull request that touches the same files, and makes exactly the
-strict-xfail tests of its finding pass when our own tests are run against the patched
-library (6, 4 and 5 cases), with everything else unchanged. Each branch also passes on
-Python 3.11, 3.12, 3.13 and 3.14, the versions upstream supports. These are our own runs:
-upstream's CI does not start for a pull request from a fork until a maintainer approves
-it, and by 4 December no maintainer had. Two of the three were reviewed by another
-contributor. On #594 the reviewer confirmed the behaviour and asked for nothing. On #592
-the reviewer confirmed the approach and suggested tests that pin documentation addresses
-(<code>2001:db8::/32</code>) as public, as <code>192.0.2.0/24</code> already is for IPv4; we added them to</p>
-<h1>592 and answered both reviews on 4 December. The</h1>
-<p>patches and descriptions are in <code>docs/upstream/prepared/</code>. None of the three is merged,
-so goal G2 is not met.</p>
+<p>The first three pairs were a mistake. We sent them without searching the tracker, and each
+repeats an item that was already open. Two of the pull requests are also wrong in a detail.
+PR #585 changes the same pattern in <code>url.py</code>, which would make <code>url()</code> accept a backslash and
+a double quote in the user name, against RFC 3986. PR #586 would newly accept
+<code>user@[2001:db8::1%]]</code>. The second review found this. On 24 November we confirmed both faults
+by running upstream <code>master</code>, our branches and the older pull requests side by side, and
+closed the three pairs.</p>
+<p>For #592 to #594 we searched the tracker first and put one problem in each pull request. Each
+branch passes upstream's tool chain (pytest, Ruff, Pyright, Bandit) and its full suite on Python
+3.11 to 3.14. When we opened them, each merged without conflict with every open upstream pull
+request that touches the same files. These are our own runs. Upstream's CI does not start for a pull request from
+a fork until a maintainer approves it, and no maintainer has. Every pull request states that
+an AI assistant was used.</p>
+<h4 id="sec-4-7-2"><span class="num">4.7.2</span>Interaction with maintainers and reviewers</h4>
+<ul>
+<li><strong>Closing the duplicates, 24 November.</strong> We closed each pair with a comment that points to
+  the older item and names the fault in ours. The texts and links are in
+  <code>docs/upstream/corrections.md</code>.</li>
+<li><strong>F-09, 24 November.</strong> We raised it in GitHub Discussions, category Security, because that
+  is the channel in the project's security policy. In October a maintainer had closed PRs #451
+  to #453 and asked for a single reworked pull request. PR #592 is written to that request.</li>
+<li><strong>Review of #592, 27 November.</strong> A contributor ran the branch, agreed with the approach and
+  suggested tests that pin the documentation addresses <code>2001:db8::/32</code> as public, as
+  <code>192.0.2.0/24</code> already is for IPv4. We added them and answered on 4 December.</li>
+<li><strong>Review of #594, 29 November.</strong> The same contributor confirmed the limits and asked for
+  nothing. They noted that the 2017 edition of the standard would allow a minimum of 10 digits.
+  We answered on 4 December why we kept 8.</li>
+<li><strong>Review of #593, 13 December.</strong> Another contributor confirmed the fix and showed what it
+  leaves open: <code class="nb">-bücher.de</code> is now rejected, but the same name in its encoded form is still
+  accepted. They suggested decoding <code class="nb">xn--</code> labels before the check and would not hold the pull
+  request for it. The encoded string in the review does not decode to <code class="nb">-bücher</code>, but the point
+  is right: on our branch the correct encoding, <code class="nb">xn---bcher-4ya.de</code>, is accepted. We have not
+  changed the pull request or answered yet.</li>
+</ul>
+<p>No maintainer has replied to any of our items so far.</p>
+<h4 id="sec-4-7-3"><span class="num">4.7.3</span>Impact</h4>
+<p>None of the three open pull requests is merged, so goal G2 ("at least one merged") is not met.
+Our tests have not caught a regression in upstream either: its <code>master</code> branch still stands at
+the commit we pinned. Two results show that they can detect a change. They kill
+75 faults that the upstream suite misses. And when the patch of #592, #593 or
+#594 is applied to the library, exactly the strict-xfail tests of its finding start to pass (6,
+4 and 5 cases), and nothing else changes. What the project adds for upstream today is
+21 reproducible findings, 13 of them new to its tracker, and
+three fixes that wait for a maintainer.</p>
 <h3 id="sec-4-8"><span class="num">4.8</span>Independent second review</h3>
 <p>The review decisions of Sections 4.4 to 4.6 were first made by the AI assistant that
 also built the pipeline and drafted the tests. To check them, two fresh AI agent sessions
@@ -939,33 +906,19 @@ given the measurement and the surviving mutants, the other the findings, the ups
 reports and the generated tests. Both were told to assume that there are mistakes, to
 decide each item themselves from the text of the standards and from commands they ran,
 and only then to compare with the recorded decision. Their reports are in <code>docs/review/</code>.</p>
-<p class="tcap"><b>Table 10.</b> The second, independent review: what was re-checked, how often the reviewers disagreed with the recorded decision, and what was changed as a result.</p><table class="compact wrapfirst"><colgroup><col style="width:27%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:6%"><col style="width:47%"></colgroup><thead><tr><th>Part</th><th class="n">Items</th><th class="n">Agree</th><th class="n">Disagree</th><th class="n">Unsure</th><th>What changed</th></tr></thead><tbody><tr><td>Measurements reproduce (kill matrix, baseline of the six modules, cross-check)</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td>the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change, covers all six modules and stores all 423 verdicts</td></tr><tr><td>Ways the runner could give a wrong verdict</td><td class="n">10</td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td>none found; three latent ones closed: a timeout in the kill matrix is now an error, an interrupted pytest session no longer counts as a kill, and the regression check compares the set of killed mutants, not its size</td></tr><tr><td>Reason recorded for each of the 50 unkilled survivors</td><td class="n">50</td><td class="n">42</td><td class="n">8</td><td class="n">0</td><td>four survivors filed as outside the specification can be killed by conforming inputs (tests added); four equivalent verdicts hold only on current CPython releases</td></tr><tr><td>Arithmetic of the summary</td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Findings F-01 to F-21 (verdict, class, cause)</td><td class="n">21</td><td class="n">17</td><td class="n">2</td><td class="n">2</td><td>F-01 limited to email, cause of F-21 corrected, F-02 reclassified as a defect, F-06 reworded</td></tr><tr><td>Upstream reports, sent and drafted</td><td class="n">6</td><td class="n">1</td><td class="n">5</td><td class="n">0</td><td>three drafts deleted as duplicates of open upstream items; the overlaps of the reports already sent and two faults in our pull requests recorded</td></tr><tr><td>LLM tests that passed the filters</td><td class="n">70</td><td class="n">65</td><td class="n">4</td><td class="n">1</td><td>four more tests rejected and the same assertions removed from the specification track; one test kept with its reason written down</td></tr><tr><td>Design rows read against their tests (card, domain)</td><td class="n">20</td><td class="n">20</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Numbers stated in the report</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr class="total"><td>total</td><td class="n">188</td><td class="n">165</td><td class="n">20</td><td class="n">3</td><td></td></tr></tbody></table>
 <p>The measurements held. The kill matrix reproduced byte for byte, a runner that the
 reviewer wrote from scratch gave the recorded verdict for all 423 mutants of the six
 modules, and none of ten ways in which our runner could give a wrong verdict turned out
 to be real. The judgements held less well: in 20 of 188 items the reviewers disagreed
-with the recorded decision, and in three more they were unsure. All 23 were followed up.</p>
+with the recorded decision, and in three more they were unsure. All 23 were followed up; Appendix C lists them. Three had
+consequences for the results:</p>
 <ul>
-<li><strong>Tests that assert too much.</strong> Four accepted LLM tests assert verdicts that the
-  standards do not support (Section 4.4). The specification track asserted the same in
-  eight places: six cases now use the tagged literal and are expected failures of F-04,
-  one assertion of a property test was removed, and one case uses lower case.</li>
-<li><strong>Survivors written off too early.</strong> Four survivors filed under "outside the
-  specification" can be told apart by inputs that conform to the standard, for example
-  <code>hostname('[X::1]:80')</code>, which must be rejected, and <code>domain('123.XXX')</code>, which must be
-  accepted. We added 7 follow-up tests in <code>tests/review/</code>, which also cover
-  the undocumented cache switch of <code>domain</code> and the two mutants that lost their LLM test.
-  They kill 8 survivors that neither track kills. They were written after
-  the fact and with the mutants in view, so they are counted separately and take no part
-  in the comparison of the two tracks.</li>
-<li><strong>Equivalence that depends on the interpreter.</strong> Four mutants are equivalent only on
-  current CPython releases (Section 4.5).</li>
-<li><strong>Findings.</strong> One finding listed a module it does not affect, one named the wrong
-  cause, and two with the same origin had different classes (Section 4.6). The upstream
-  reports had not been checked against the tracker at all (Section 4.7).</li>
-<li><strong>A claim stronger than its check.</strong> The cross-check with <code>mutmut run</code> compared, per
-  verdict, the list of changes, which fixes 131 of the 140 verdicts individually. It now
-  compares mutant by mutant, on all six modules (423 mutants; Section 2.1).</li>
+<li>Four accepted LLM tests, and the specification track in eight places, asserted verdicts that
+  the standards do not support. The tests were rejected and the assertions corrected.</li>
+<li>Four survivors that had been written off can be told apart by inputs that conform to the
+  standard. We added 7 follow-up tests in <code>tests/review/</code>, which kill
+  8 survivors that neither track kills.</li>
+<li>Four equivalence verdicts hold only on current CPython releases (Section 4.5).</li>
 </ul>
 <p>The second review is the work of a language model too, of the same family as the first,
 and it is a second opinion, not a sign-off by a person. What it shows is how much a
@@ -996,9 +949,9 @@ that assert what the library does instead of what the standard says. A second re
 that started from the standards found them, along with four survivors that had been
 written off and eight findings that upstream already knew (Section 4.8). An independent
 pass costs a fraction of the original work and changed about one decision in nine.</p>
-<p><strong>Search before you report.</strong> All three pull requests we sent upstream repeat items that
-were already open (Section 4.7). A search of the tracker takes minutes and belongs
-before the report, not in a review afterwards.</p>
+<p><strong>Search before you report.</strong> The first three pull requests we sent upstream repeat items
+that were already open. The next three, sent after a search, do not (Section 4.7). The
+search takes minutes and belongs before the report.</p>
 <p><strong>"Fails on the original code" is not the same as "wrong test".</strong> The one test the
 filter F1 discarded pointed at a real defect. A pipeline that wants to find bugs, not
 only to raise a score, should hand such tests to a human instead of deleting them.</p>
@@ -1029,7 +982,7 @@ only to raise a score, should hand such tests to a human instead of deleting the
 </ul>
 <h2 id="sec-6"><span class="num">6</span>Project management</h2>
 <h3 id="sec-6-1"><span class="num">6.1</span>Repository, issues, pull requests, CI</h3>
-<p>All work is in one private GitHub repository. The plan was entered first as 19 issues in
+<p>All work is in one GitHub repository. The plan was entered first as 19 issues in
 five milestones (baseline and tooling; test strategy and specification track; LLM
 track; evaluation and upstream; report and presentation); each piece of work was done on
 a branch and merged through a pull request that closes its issues. GitHub Actions runs
@@ -1037,8 +990,7 @@ on every pull request and on <code>main</code>: lint with the upstream ruff rule
 suite on the pinned commit, our tests, branch coverage for the five test sets, and, on
 <code>main</code>, the mutation re-check, which fails if a survivor that the committed result
 records as killed is no longer killed. A dated progress log is kept in
-<code>docs/progress.md</code>.</p>
-<p class="tcap"><b>Table 11.</b> Commit history of the team repository when this report was built (52 commits).</p><table class="compact"><colgroup><col style="width:9%"><col style="width:11%"><col style="width:10%"><col style="width:70%"></colgroup><thead><tr><th>Commit</th><th>Date</th><th>Author</th><th>Subject</th></tr></thead><tbody><tr><td><code>16568a8</code></td><td>2026-11-23</td><td>沈昱成</td><td>Set up the repository: pinned upstream submodule, tooling, proposal</td></tr><tr><td><code>615ee87</code></td><td>2026-11-23</td><td>沈昱成</td><td>Add the measurement pipeline and the baseline of all 29 modules</td></tr><tr><td><code>59a27a2</code></td><td>2026-11-23</td><td>沈昱成</td><td>CI: run the upstream suite on src and tests only</td></tr><tr><td><code>b3a2754</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #20 from yuchengshen931122-creator/pipeline/measurement</td></tr><tr><td><code>8a81168</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `email`</td></tr><tr><td><code>e51f6a3</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `url`</td></tr><tr><td><code>b514813</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `hostname`</td></tr><tr><td><code>9855410</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `domain`</td></tr><tr><td><code>e4213dc</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `ip_address`</td></tr><tr><td><code>a8ec130</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `card`</td></tr><tr><td><code>d5eec73</code></td><td>2026-11-23</td><td>沈昱成</td><td>Test strategy: risk assessment, techniques, oracle policy, exit criteria</td></tr><tr><td><code>0f97f11</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM pipeline: prompt template, generation, filters F0-F3, assembly</td></tr><tr><td><code>ead6a16</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #21 from yuchengshen931122-creator/spec/email</td></tr><tr><td><code>7241d68</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #22 from yuchengshen931122-creator/spec/url</td></tr><tr><td><code>14c310a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #23 from yuchengshen931122-creator/spec/hostname</td></tr><tr><td><code>3792335</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #24 from yuchengshen931122-creator/spec/domain</td></tr><tr><td><code>26b16d6</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #25 from yuchengshen931122-creator/spec/ip_address</td></tr><tr><td><code>f706efd</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #26 from yuchengshen931122-creator/spec/card</td></tr><tr><td><code>3ed0a81</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #27 from yuchengshen931122-creator/docs/test-strategy</td></tr><tr><td><code>6fac977</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #28 from yuchengshen931122-creator/llm/pipeline</td></tr><tr><td><code>2e97794</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM track, run opus-5-5: prompts, answers, filter results, review, accepted tests</td></tr><tr><td><code>c63583a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #29 from yuchengshen931122-creator/llm/run-opus-5-5</td></tr><tr><td><code>ad7eb2d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Evaluation: kill matrix, coverage, survivor triage, findings register</td></tr><tr><td><code>2d2b046</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #30 from yuchengshen931122-creator/eval/killmatrix-triage-findings</td></tr><tr><td><code>245067d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Final report, assembled Test Strategy Document, README</td></tr><tr><td><code>a94f643</code></td><td>2026-11-23</td><td>沈昱成</td><td>Presentation slides and live demo</td></tr><tr><td><code>91dfbdb</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #31 from yuchengshen931122-creator/report</td></tr><tr><td><code>d2b999f</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #32 from yuchengshen931122-creator/slides-demo</td></tr><tr><td><code>c0471df</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report F-09 upstream; progress log, team review guide, next upstream drafts</td></tr><tr><td><code>1733050</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #33 from yuchengshen931122-creator/docs/upstream-progress-review-guide</td></tr><tr><td><code>4aec176</code></td><td>2026-11-24</td><td>沈昱成</td><td>Second review: reports of two independent AI reviewers</td></tr><tr><td><code>23f88b8</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #35 from yuchengshen931122-creator/review/second-review-reports</td></tr><tr><td><code>a93380c</code></td><td>2026-11-24</td><td>沈昱成</td><td>Act on the second review: tests, measurement, findings, report</td></tr><tr><td><code>1d76345</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report: say exactly what the exhaustive comparison covered</td></tr><tr><td><code>425f779</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #36 from yuchengshen931122-creator/review/act-on-second-review</td></tr><tr><td><code>0b33528</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: corrections posted, three fixes prepared</td></tr><tr><td><code>dae3214</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #38 from yuchengshen931122-creator/upstream/corrections-and-prepared-fixes</td></tr><tr><td><code>7015f69</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: three pull requests opened (#592, #593, #594)</td></tr><tr><td><code>c8629d1</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #39 from yuchengshen931122-creator/upstream/pull-requests-opened</td></tr><tr><td><code>588d3c7</code></td><td>2026-12-04</td><td>沈昱成</td><td>Review checks requested by 曾彥熹: findings, LLM review, design traceability, upstream</td></tr><tr><td><code>aae0e7c</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #40 from yuchengshen931122-creator/review/zeng-yanxi-checks</td></tr><tr><td><code>e09cd32</code></td><td>2026-12-04</td><td>沈昱成</td><td>Final changes for the 8 December presentation</td></tr><tr><td><code>e511786</code></td><td>2026-12-04</td><td>沈昱成</td><td>Speaker notes: test counts after the new boundary value</td></tr><tr><td><code>62a7cf9</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #41 from yuchengshen931122-creator/final/presentation-1208</td></tr><tr><td><code>59b092f</code></td><td>2026-12-04</td><td>沈昱成</td><td>Upstream: follow-up tests pushed to #592, reviews answered</td></tr><tr><td><code>36b4b5c</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #42 from yuchengshen931122-creator/upstream/592-followup-posted</td></tr><tr><td><code>3e960c6</code></td><td>2026-12-04</td><td>沈昱成</td><td>Upstream: discussion #591 points to #592</td></tr><tr><td><code>b8a9c7d</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #43 from yuchengshen931122-creator/upstream/591-pointer</td></tr><tr><td><code>eae5f2c</code></td><td>2026-12-05</td><td>沈昱成</td><td>Last consistency pass: stale counts and upstream statements</td></tr><tr><td><code>a577830</code></td><td>2026-12-05</td><td>yuchengshen931122-creator</td><td>Merge pull request #44 from yuchengshen931122-creator/docs/final-consistency</td></tr><tr><td><code>e58658b</code></td><td>2026-12-05</td><td>沈昱成</td><td>Demo as a recorded video on the Demo slide</td></tr><tr><td><code>e63abd6</code></td><td>2026-12-05</td><td>yuchengshen931122-creator</td><td>Merge pull request #45 from yuchengshen931122-creator/demo/video</td></tr></tbody></table>
+<code>docs/progress.md</code>, and the commit history is in Appendix F.</p>
 <h3 id="sec-6-2"><span class="num">6.2</span>Division of work</h3>
 <p>The proposal assigned coordination and the LLM pipeline to 沈昱成, baseline, mutation
 analysis and CI to 謝宜宸, and the Test Strategy Document, the specification-based tests
@@ -1051,25 +1003,21 @@ this section does.</p>
   heavy use of an AI coding assistant.</li>
 <li><strong>Second review, 24 November.</strong> Run by two independent AI agent sessions at the group
   leader's direction, one for each of the other members' areas (Section 4.8).</li>
-<li><strong>Final checks, 4 December.</strong> 謝宜宸 and 曾彥熹 each directed an AI session for their
-  own part of the team guide (<code>docs/TEAM_REVIEW.zh-TW.md</code>). 謝宜宸's re-ran the
-  cross-check and the kill matrix in a fresh clone, both identical to the recorded files,
-  and checked twelve of the survivors that no test kills against the code and with
-  probes; all twelve agree with the record. 曾彥熹's re-checked the 21 findings against
-  the text of the standards and 27 decisions of the LLM review (no disagreement), read 32
-  design rows against their tests, fixed seven of the ten problems it found in the
-  design documents and left three to the group leader, who decided them (one boundary
-  value added as a test, two reasons written into the design), and wrote the tests that
-  the review of #592 suggested. These are AI runs at a member's request, not checks made
-  by hand; the reports are <code>docs/review/xie-yichen-checks.md</code> and
-  <code>docs/review/zeng-yanxi-checks.md</code>.</li>
+<li><strong>Final checks, 4 December.</strong> 謝宜宸 and 曾彥熹 each directed an AI session for their own part.
+  謝宜宸's re-ran the cross-check and the kill matrix in a fresh clone, both identical to the
+  recorded files, and checked twelve of the unkilled survivors. 曾彥熹's re-checked the 21
+  findings and 27 decisions of the LLM review against the standards (no disagreement), read 32
+  design rows against their tests, fixed seven documentation problems, and wrote the tests that
+  the review of #592 suggested. These are AI runs at a member's request, not checks made by
+  hand. The reports are in <code>docs/review/</code>.</li>
 <li><strong>Presentation.</strong> Each member presents the part of the talk that matches the
   proposal: 謝宜宸 the measurement, the results and the demo; 曾彥熹 the test strategy,
   the specification track, the comparison and the findings; 沈昱成 the introduction, the
   LLM track, the review and the outlook.</li>
 </ul>
-<h3 id="sec-6-3"><span class="num">6.3</span>Use of AI tools</h3>
-<p>This project used AI tools extensively, in three roles that should be kept apart.</p>
+<h3 id="sec-6-3"><span class="num">6.3</span>AI process statement</h3>
+<p><strong>Tools used.</strong> Claude Code with the models Claude Opus 5.5 and Claude Fable 5.2, in three
+roles that should be kept apart.</p>
 <ul>
 <li><strong>As the subject of the experiment.</strong> The LLM track is the experiment: Claude Opus 5.5
   wrote the tests and the equivalence claims, from saved prompts, and the raw answers are
@@ -1088,9 +1036,41 @@ this section does.</p>
   taken and the reason recorded. None of these decisions has been confirmed by hand by a
   team member.</li>
 </ul>
-<p>Every number in this report is produced by running the scripts in the repository, not by
-a model's statement about them.</p>
-<h2 id="sec-7"><span class="num">7</span>Conclusion and future work</h2>
+<p><strong>Two prompts that worked well.</strong> The first is the generation prompt of the LLM track. These
+are its first rule and two of its three answer formats, verbatim from <code>llm/prompt_template.md</code>:</p>
+<pre><code class="language-text">1. Assert documented, intended behaviour through the public API. Decide what the correct
+   result is from the docstrings and the standards they cite, not from what the code
+   happens to do. If the only inputs that tell the two versions apart rely on behaviour
+   that is undocumented or contradicts the standard, say so instead of writing a test
+   (see &quot;Other answers&quot; below).
+
+- one line starting with `EQUIVALENT:` followed by a short justification, if no input can
+  make the original and the mutant behave differently; or
+- one line starting with `NO_SPEC_TEST:` followed by a short justification, if the
+  two versions differ only on undocumented or non-standard behaviour.
+</code></pre>
+<p>It worked because the model may answer that no test exists. It did so for
+44 of the 119 mutants in the first round, and all
+75 tests it did write were well-formed. The second is the repair prompt, which
+repeats the first one and adds the previous answer and what happened to it. For mutant
+<code>email:63.3</code> it ended:</p>
+<pre><code class="language-text">The test passes on the original code AND on the mutated code, so it does not detect the mutant email:63.3.
+
+Answer again, in the same format, with a corrected test (or `EQUIVALENT:` /
+`NO_SPEC_TEST:` if you now conclude that no such test exists).
+</code></pre>
+<p>The model then withdrew its test and gave the right reason: the only input that separates the
+two versions is a 253-character name with a trailing root dot, which RFC 1034 permits.</p>
+<p><strong>How we checked the output.</strong> No answer was used because the model said so. Every generated
+test had to pass on the original code, stay stable over ten runs and kill a mutant, and was
+then read against the standard (Section 4.4). The checks caught real errors: 8 tests
+detected no mutant, 10 of
+43 equivalence claims were false, and review rejected 17 tests
+that had passed every automatic filter. One more test failed on the original code, and there
+the test was right and the library wrong (Section 4.3). A second review by fresh agent sessions then disagreed
+with 20 of 188 decisions of the first (Section 4.8). Every number in this report comes from
+running the scripts in the repository.</p>
+<h2 id="sec-7"><span class="num">7</span>Conclusion and reflections</h2>
 <h3 id="sec-7-1"><span class="num">7.1</span>Conclusion</h3>
 <p>On six modules of <code>validators</code>, specification-based tests and mutation-guided LLM tests
 together with a few follow-up tests raise the mutation score from 71.9% to
@@ -1107,28 +1087,37 @@ the code itself was wrong or missing. An independent second review then told us 
 our own judgement had been too generous: it changed 20 of 188 recorded decisions, and it
 is the reason this report states what was already known upstream and what was not done
 by hand.</p>
-<h3 id="sec-7-2"><span class="num">7.2</span>Future work</h3>
-<p><strong>Upstream.</strong> Follow #592 to #594 through review and make the changes the maintainers ask
-for. After that, report the seven defects that upstream does not know yet (F-02, F-06 and
-F-16 to F-20), one at a time and each with a fix and tests, and raise the four deviations
-as questions rather than bug reports.</p>
-<p><strong>The LLM track.</strong> Our numbers come from one run of one model. Repeating the run through
-the API, several times and with more than one model, would show how much of the result is
-chance, and what an accepted test costs. Giving the model the specification (the
-docstring and the relevant RFC excerpt) in the prompt may reduce the tests that assert
-what the library does instead of what the standard says, which were the hardest to catch
-in review.</p>
-<p><strong>Tests that fail on the original code.</strong> Filter F1 discards them as wrong; in our run the
-one it discarded pointed at a real defect (F-07). A pipeline aimed at finding bugs should
-pass such tests to a person as defect candidates.</p>
-<p><strong>Equivalent mutants.</strong> The second review checked equivalence claims by running the
-original and the mutant on generated inputs and on several CPython releases. That check
-belongs in the pipeline, so that a claim is tested before a person reads it.</p>
-<p><strong>Mutation tool and scope.</strong> Leave out mutants that only the <code>XX</code> marker can tell apart,
-compare the result with a second mutation tool to see how much of it is tool-specific,
-and extend the work to the next modules on the risk list, starting with <code>uri</code>.</p>
-<p><strong>Human review.</strong> Every review decision in this project was made by language models. A
-sample confirmed by hand would show how far the AI verdicts agree with a person's.</p>
+<h3 id="sec-7-2"><span class="num">7.2</span>The hardest part</h3>
+<p>The hardest part was deciding what the correct answer is. A model writes a test in seconds and
+the pipeline runs it against its mutant without help. Whether the expected value is <em>right</em> can
+only be settled by reading the standard, and the standards leave gaps: RFC 1123 and RFC 3696
+disagree on whether a top-level label may start with a digit, and an upper-case <code>EXÄMPLE.COM</code>
+is valid under IDNA 2003 but not under IDNA 2008. The first review went wrong exactly here. It
+accepted four tests because the library behaves that way, and the second review disagreed with
+20 of its 188 decisions.</p>
+<p>Working with a project that is not ours was the second difficulty. We sent three duplicate
+reports before we learned to search first, and we cannot influence when a maintainer looks at
+the fixes that are open now.</p>
+<h3 id="sec-7-3"><span class="num">7.3</span>With two more weeks</h3>
+<p>In this order:</p>
+<ol>
+<li><strong>Finish the upstream work.</strong> Answer the review of #593 and decide whether to decode <code>xn--</code>
+   labels there, and make the changes maintainers ask for in #592 to #594. Then report the
+   seven defects upstream does not know yet (F-02, F-06 and F-16 to F-20), one at a time and
+   each with a fix and tests.</li>
+<li><strong>Check a sample of the review decisions by hand.</strong> Every decision in this project was made
+   by language models. A sample confirmed by the three of us would show how far their verdicts
+   agree with a person's.</li>
+<li><strong>Repeat the LLM run.</strong> Our numbers come from one run of one model. Several runs through the
+   API, with more than one model, would show how much of the result is chance and what an
+   accepted test costs. One variant would put the docstring and the RFC excerpt into the prompt,
+   to see whether fewer tests assert what the library does instead of what the standard says.</li>
+</ol>
+<p>After that we would change the pipeline itself: pass tests that fail on the original code to a
+person as defect candidates (the one that filter F1 discarded pointed at F-07), check
+equivalence claims automatically on generated inputs and several CPython releases, leave out
+mutants that only the <code>XX</code> marker can tell apart, compare with a second mutation tool, and
+extend the work to <code>uri</code>, the next module on the risk list.</p>
 <h2 id="sec-references">References</h2>
 <div class="refs">
 <p>[1] N. Alshahwan, J. Chheda, A. Finogenova, et al., "Automated Unit Test Improvement using Large Language Models at Meta," in <em>Companion Proc. ACM Int. Conf. on the Foundations of Software Engineering (FSE)</em>, 2024.</p>
@@ -1139,15 +1128,105 @@ sample confirmed by hand would show how far the AI verdicts agree with a person'
 <p>[6] RFC 1035, RFC 1123, RFC 3986, RFC 4291, RFC 5321, RFC 5322, https://www.rfc-editor.org; ISO/IEC 7812-1:2017, <em>Identification cards – Identification of issuers – Part 1: Numbering system</em>.</p>
 </div>
 <h2 id="sec-appendix-a" class="newpage"><span class="num">Appendix A</span>Baseline of all modules</h2>
-<p class="tcap"><b>Table 12.</b> Baseline of every module: mutmut mutants, verdicts under the upstream suite, and branch coverage.</p><table class="compact"><thead><tr><th>Module</th><th class="n">Mutants</th><th class="n">Killed</th><th class="n">Survived</th><th class="n">Mutation score</th><th class="n">Branches covered</th></tr></thead><tbody><tr><td><code>country</code></td><td class="n">1482</td><td class="n">61</td><td class="n">1421</td><td class="n">4.1%</td><td class="n">22/26</td></tr><tr><td><code>url</code></td><td class="n">120</td><td class="n">67</td><td class="n">53</td><td class="n">55.8%</td><td class="n">17/20</td></tr><tr><td><code>uri</code></td><td class="n">64</td><td class="n">39</td><td class="n">25</td><td class="n">60.9%</td><td class="n">30/38</td></tr><tr><td><code>domain</code></td><td class="n">82</td><td class="n">53</td><td class="n">29</td><td class="n">64.6%</td><td class="n">15/18</td></tr><tr><td><code>email</code></td><td class="n">47</td><td class="n">31</td><td class="n">16</td><td class="n">66.0%</td><td class="n">5/8</td></tr><tr><td><code>length</code></td><td class="n">12</td><td class="n">8</td><td class="n">4</td><td class="n">66.7%</td><td class="n">4/4</td></tr><tr><td><code>mac_address</code></td><td class="n">10</td><td class="n">7</td><td class="n">3</td><td class="n">70.0%</td><td class="n">2/2</td></tr><tr><td><code>hostname</code></td><td class="n">52</td><td class="n">38</td><td class="n">14</td><td class="n">73.1%</td><td class="n">16/16</td></tr><tr><td><code>between</code></td><td class="n">15</td><td class="n">11</td><td class="n">4</td><td class="n">73.3%</td><td class="n">8/8</td></tr><tr><td><code>crypto_addresses/eth_address</code></td><td class="n">35</td><td class="n">26</td><td class="n">9</td><td class="n">74.3%</td><td class="n">8/10</td></tr><tr><td><code>finance</code></td><td class="n">183</td><td class="n">136</td><td class="n">47</td><td class="n">74.3%</td><td class="n">34/40</td></tr><tr><td><code>hashes</code></td><td class="n">24</td><td class="n">18</td><td class="n">6</td><td class="n">75.0%</td><td class="n">–</td></tr><tr><td><code>uuid</code></td><td class="n">8</td><td class="n">6</td><td class="n">2</td><td class="n">75.0%</td><td class="n">3/4</td></tr><tr><td><code>encoding</code></td><td class="n">17</td><td class="n">13</td><td class="n">4</td><td class="n">76.5%</td><td class="n">–</td></tr><tr><td><code>cron</code></td><td class="n">65</td><td class="n">52</td><td class="n">13</td><td class="n">80.0%</td><td class="n">21/24</td></tr><tr><td><code>i18n/fi</code></td><td class="n">75</td><td class="n">63</td><td class="n">12</td><td class="n">84.0%</td><td class="n">8/8</td></tr><tr><td><code>ip_address</code></td><td class="n">41</td><td class="n">35</td><td class="n">6</td><td class="n">85.4%</td><td class="n">12/16</td></tr><tr><td><code>crypto_addresses/trx_address</code></td><td class="n">35</td><td class="n">30</td><td class="n">5</td><td class="n">85.7%</td><td class="n">5/8</td></tr><tr><td><code>utils</code></td><td class="n">23</td><td class="n">20</td><td class="n">3</td><td class="n">87.0%</td><td class="n">8/10</td></tr><tr><td><code>crypto_addresses/bsc_address</code></td><td class="n">8</td><td class="n">7</td><td class="n">1</td><td class="n">87.5%</td><td class="n">3/4</td></tr><tr><td><code>i18n/fr</code></td><td class="n">71</td><td class="n">63</td><td class="n">8</td><td class="n">88.7%</td><td class="n">17/18</td></tr><tr><td><code>crypto_addresses/btc_address</code></td><td class="n">30</td><td class="n">27</td><td class="n">3</td><td class="n">90.0%</td><td class="n">3/4</td></tr><tr><td><code>iban</code></td><td class="n">19</td><td class="n">18</td><td class="n">1</td><td class="n">94.7%</td><td class="n">–</td></tr><tr><td><code>i18n/ru</code></td><td class="n">80</td><td class="n">76</td><td class="n">4</td><td class="n">95.0%</td><td class="n">4/6</td></tr><tr><td><code>i18n/es</code></td><td class="n">86</td><td class="n">82</td><td class="n">4</td><td class="n">95.3%</td><td class="n">12/12</td></tr><tr><td><code>card</code></td><td class="n">81</td><td class="n">80</td><td class="n">1</td><td class="n">98.8%</td><td class="n">1/2</td></tr><tr><td><code>_extremes</code></td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">100.0%</td><td class="n">–</td></tr><tr><td><code>i18n/ind</code></td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">100.0%</td><td class="n">–</td></tr><tr><td><code>slug</code></td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">100.0%</td><td class="n">–</td></tr><tr class="total"><td>all 29 modules</td><td class="n">2,778</td><td class="n">1,080</td><td class="n">1,698</td><td class="n">38.9%</td><td class="n"></td></tr></tbody></table>
-<h2 id="sec-appendix-b" class="newpage"><span class="num">Appendix B</span>Detailed test design per module</h2>
+<figure><img src="fig/baseline_modules.svg" style="width:78%" alt="Mutation score of all 29 modules under the upstream suite (mutmut 2.5.1). The six target modules are dark."><figcaption><b>Figure 6.</b> Mutation score of all 29 modules under the upstream suite (mutmut 2.5.1). The six target modules are dark.</figcaption></figure>
+<p class="tcap"><b>Table 8.</b> Baseline of every module: mutmut mutants, verdicts under the upstream suite, and branch coverage.</p><table class="compact"><thead><tr><th>Module</th><th class="n">Mutants</th><th class="n">Killed</th><th class="n">Survived</th><th class="n">Mutation score</th><th class="n">Branches covered</th></tr></thead><tbody><tr><td><code>country</code></td><td class="n">1482</td><td class="n">61</td><td class="n">1421</td><td class="n">4.1%</td><td class="n">22/26</td></tr><tr><td><code>url</code></td><td class="n">120</td><td class="n">67</td><td class="n">53</td><td class="n">55.8%</td><td class="n">17/20</td></tr><tr><td><code>uri</code></td><td class="n">64</td><td class="n">39</td><td class="n">25</td><td class="n">60.9%</td><td class="n">30/38</td></tr><tr><td><code>domain</code></td><td class="n">82</td><td class="n">53</td><td class="n">29</td><td class="n">64.6%</td><td class="n">15/18</td></tr><tr><td><code>email</code></td><td class="n">47</td><td class="n">31</td><td class="n">16</td><td class="n">66.0%</td><td class="n">5/8</td></tr><tr><td><code>length</code></td><td class="n">12</td><td class="n">8</td><td class="n">4</td><td class="n">66.7%</td><td class="n">4/4</td></tr><tr><td><code>mac_address</code></td><td class="n">10</td><td class="n">7</td><td class="n">3</td><td class="n">70.0%</td><td class="n">2/2</td></tr><tr><td><code>hostname</code></td><td class="n">52</td><td class="n">38</td><td class="n">14</td><td class="n">73.1%</td><td class="n">16/16</td></tr><tr><td><code>between</code></td><td class="n">15</td><td class="n">11</td><td class="n">4</td><td class="n">73.3%</td><td class="n">8/8</td></tr><tr><td><code>crypto_addresses/eth_address</code></td><td class="n">35</td><td class="n">26</td><td class="n">9</td><td class="n">74.3%</td><td class="n">8/10</td></tr><tr><td><code>finance</code></td><td class="n">183</td><td class="n">136</td><td class="n">47</td><td class="n">74.3%</td><td class="n">34/40</td></tr><tr><td><code>hashes</code></td><td class="n">24</td><td class="n">18</td><td class="n">6</td><td class="n">75.0%</td><td class="n">–</td></tr><tr><td><code>uuid</code></td><td class="n">8</td><td class="n">6</td><td class="n">2</td><td class="n">75.0%</td><td class="n">3/4</td></tr><tr><td><code>encoding</code></td><td class="n">17</td><td class="n">13</td><td class="n">4</td><td class="n">76.5%</td><td class="n">–</td></tr><tr><td><code>cron</code></td><td class="n">65</td><td class="n">52</td><td class="n">13</td><td class="n">80.0%</td><td class="n">21/24</td></tr><tr><td><code>i18n/fi</code></td><td class="n">75</td><td class="n">63</td><td class="n">12</td><td class="n">84.0%</td><td class="n">8/8</td></tr><tr><td><code>ip_address</code></td><td class="n">41</td><td class="n">35</td><td class="n">6</td><td class="n">85.4%</td><td class="n">12/16</td></tr><tr><td><code>crypto_addresses/trx_address</code></td><td class="n">35</td><td class="n">30</td><td class="n">5</td><td class="n">85.7%</td><td class="n">5/8</td></tr><tr><td><code>utils</code></td><td class="n">23</td><td class="n">20</td><td class="n">3</td><td class="n">87.0%</td><td class="n">8/10</td></tr><tr><td><code>crypto_addresses/bsc_address</code></td><td class="n">8</td><td class="n">7</td><td class="n">1</td><td class="n">87.5%</td><td class="n">3/4</td></tr><tr><td><code>i18n/fr</code></td><td class="n">71</td><td class="n">63</td><td class="n">8</td><td class="n">88.7%</td><td class="n">17/18</td></tr><tr><td><code>crypto_addresses/btc_address</code></td><td class="n">30</td><td class="n">27</td><td class="n">3</td><td class="n">90.0%</td><td class="n">3/4</td></tr><tr><td><code>iban</code></td><td class="n">19</td><td class="n">18</td><td class="n">1</td><td class="n">94.7%</td><td class="n">–</td></tr><tr><td><code>i18n/ru</code></td><td class="n">80</td><td class="n">76</td><td class="n">4</td><td class="n">95.0%</td><td class="n">4/6</td></tr><tr><td><code>i18n/es</code></td><td class="n">86</td><td class="n">82</td><td class="n">4</td><td class="n">95.3%</td><td class="n">12/12</td></tr><tr><td><code>card</code></td><td class="n">81</td><td class="n">80</td><td class="n">1</td><td class="n">98.8%</td><td class="n">1/2</td></tr><tr><td><code>_extremes</code></td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">100.0%</td><td class="n">–</td></tr><tr><td><code>i18n/ind</code></td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">100.0%</td><td class="n">–</td></tr><tr><td><code>slug</code></td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">100.0%</td><td class="n">–</td></tr><tr class="total"><td>all 29 modules</td><td class="n">2,778</td><td class="n">1,080</td><td class="n">1,698</td><td class="n">38.9%</td><td class="n"></td></tr></tbody></table>
+<h2 id="sec-appendix-b" class="newpage"><span class="num">Appendix B</span>Findings</h2>
+<p class="tcap"><b>Table 9.</b> Findings: behaviour that contradicts the documentation or the standard. Each has a strict-xfail test; the register with all reproductions is <code>docs/findings.md</code>. Upstream: <i>known</i> = an upstream issue or pull request about it existed on 24 November 2026; <i>reported</i> = this team sent a report.</p><table class="compact"><colgroup><col style="width:5%"><col style="width:9%"><col style="width:25%"><col style="width:25%"><col style="width:12%"><col style="width:8%"><col style="width:7%"><col style="width:9%"></colgroup><thead><tr><th>ID</th><th>Module</th><th>Finding</th><th>Shortest reproduction</th><th>Reference</th><th>Class</th><th>Severity</th><th>Upstream</th></tr></thead><tbody><tr><td>F-01</td><td>email</td><td>A quoted pair is accepted only for backslash-TAB and backslash-dot</td><td><code>email('"a\\"b"@example.com')</code><br>should be valid</td><td>RFC 5321 4.1.2</td><td>defect</td><td>medium</td><td>reported, known</td></tr><tr><td>F-02</td><td>email</td><td>A space inside a quoted local part is rejected</td><td><code>email('"john smith"@example.com')</code><br>should be valid</td><td>RFC 5321 4.1.2</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-03</td><td>email</td><td>An @ inside a quoted local part is rejected</td><td><code>email('"a@b"@example.com')</code><br>should be valid</td><td>RFC 5321 4.1.2</td><td>deviation</td><td>low</td><td>known</td></tr><tr><td>F-04</td><td>email</td><td>The standard IPv6 address literal <code>[IPv6:...]</code> is rejected</td><td><code>email('user@[IPv6:2001:db8::1]', ipv6_address=True)</code><br>should be valid</td><td>RFC 5321 4.1.3</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-05</td><td>email, hostname</td><td>Repeated or unbalanced brackets around an address are accepted</td><td><code>hostname('::1]:22')</code><br>should be invalid</td><td>RFC 5321 4.1.3 (one bracket pair)</td><td>defect</td><td>medium</td><td>reported, known</td></tr><tr><td>F-06</td><td>email</td><td>With <code>rfc_1034=True</code>, <code>email()</code> rejects the longest name once it carries the root dot, although it accepts the same name without the dot</td><td><code>email('user@' + '.'.join(['a'*63, 'b'*63, 'c'*63, 'd'*57, 'com']) + '.', rfc_1034=True)</code><br>should be valid</td><td>docstring of <code>rfc_1034</code></td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-07</td><td>email, hostname</td><td>Brackets are accepted around a host that is not an IPv6 address (<code>hostname</code>) or not an address literal (<code>email</code>)</td><td><code>hostname('[127.0.0.1]:80')</code><br>should be invalid</td><td>RFC 5321 4.1.3 (address literal)</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-08</td><td>hostname, email, url</td><td>A single-label host name of 62 or 63 characters is rejected</td><td><code>hostname('a' * 63)</code><br>should be valid</td><td>RFC 1035 2.3.4</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-09</td><td>hostname, url</td><td><code>private=False</code> does not reject private or loopback IPv6 hosts</td><td><code>hostname('::1', private=False)</code><br>should be invalid</td><td>docstring</td><td>defect</td><td>high</td><td>reported, known</td></tr><tr><td>F-10</td><td>card</td><td>Non-ASCII digits are accepted in card numbers</td><td><code>card_number('4539578763621486'.translate({c: c + 0xFEE0 for c in range(48, 58)}))</code><br>should be invalid</td><td>ISO/IEC 7812-1</td><td>defect</td><td>medium</td><td>known</td></tr><tr><td>F-11</td><td>card</td><td><code>card_number</code> has no minimum length</td><td><code>card_number('0')</code><br>should be invalid</td><td>ISO/IEC 7812-1</td><td>defect</td><td>low</td><td>reported</td></tr><tr><td>F-12</td><td>card</td><td><code>card_number</code> has no maximum length</td><td><code>card_number('62123456789012345676')</code><br>should be invalid</td><td>ISO/IEC 7812-1</td><td>defect</td><td>low</td><td>reported</td></tr><tr><td>F-13</td><td>domain</td><td>An internationalised label may start or end with a hyphen</td><td><code>domain('-b\u00fccher.de')</code><br>should be invalid</td><td>RFC 5891 4.2.3.1</td><td>defect</td><td>low</td><td>reported</td></tr><tr><td>F-14</td><td>ip_address</td><td>A dotted netmask is accepted where CIDR notation is required</td><td><code>ipv4('192.168.1.0/255.255.255.0', strict=True)</code><br>should be invalid</td><td>RFC 4632 3.1</td><td>deviation</td><td>low</td><td>–</td></tr><tr><td>F-15</td><td>url</td><td>An empty port is rejected</td><td><code>url('http://example.com:/')</code><br>should be valid</td><td>RFC 3986 3.2.3</td><td>deviation</td><td>low</td><td>–</td></tr><tr><td>F-16</td><td>url</td><td>A percent sign without two hex digits is accepted</td><td><code>url('http://example.com/%zz')</code><br>should be invalid</td><td>RFC 3986 2.1</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-17</td><td>url</td><td><code>&lt;</code>, <code>&gt;</code> and <code>"</code> are accepted in the query</td><td><code>url('http://example.com/?a=&lt;b&gt;')</code><br>should be invalid</td><td>RFC 3986 3.4</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-18</td><td>url</td><td>Characters outside the userinfo grammar are accepted in the user name and password</td><td><code>url('http://us&lt;er@example.com/')</code><br>should be invalid</td><td>RFC 3986 3.2.1</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-19</td><td>url</td><td>With two or more colons in the userinfo, percent-encoded octets such as <code>%20</code>, <code>%22</code> and <code>%5C</code> are rejected</td><td><code>url('http://a:b:c%20d@example.com/')</code><br>should be valid</td><td>RFC 3986 3.2.1 (same grammar regardless of the number of colons)</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-20</td><td>url</td><td>Arbitrary characters are accepted after <code>%</code> inside an IPv6 literal</td><td><code>url('http://[::1%&lt;x&gt;]/')</code><br>should be invalid</td><td>RFC 3986 3.2.2</td><td>defect</td><td>low</td><td>–</td></tr><tr><td>F-21</td><td>url</td><td><code>file:</code> and <code>file://</code> without a path are accepted</td><td><code>url('file:')</code><br>should be invalid</td><td>RFC 8089 2</td><td>deviation</td><td>low</td><td>–</td></tr></tbody></table>
+<h2 id="sec-appendix-c"><span class="num">Appendix C</span>Details of the reviews</h2>
+<h3 id="sec-c-1"><span class="num">C.1</span>Survivors that are equivalent on every supported Python version</h3>
+<p>29 survivors belong here: removal of <code>@lru_cache</code> (performance only), <code>rsplit(x, 2)</code>
+where the text contains <code>x</code> exactly once, a character added to a regular-expression class that
+already contains it, and a fallback branch that cannot run when its argument is a <code>bool</code>, as
+documented. The second review did not take these
+verdicts on trust. It compared the original and the mutant on generated inputs (1,100 to
+6,000 per public function that reaches the mutated line) and, for the four mutants that
+add a character to a regular-expression class, on every code point in the affected
+positions (all of Unicode for the two in <code>url</code>, U+0000 to U+2FFF for the two in
+<code>domain</code>), and found no difference.</p>
+<h3 id="sec-c-2"><span class="num">C.2</span>Survivors that are equivalent only on current CPython releases</h3>
+<p>4 survivors are equivalent only on current CPython releases. They sit
+behind a check of bracketed hosts in Python's <code>urlsplit</code>. We ran each of them, with and
+without the mutant, on eight real CPython releases (<code>python -m pipeline.versions</code>,
+<code>results/url_bracket_versions.json</code>):</p>
+<table>
+<thead>
+<tr>
+<th>CPython</th>
+<th>url:109.0</th>
+<th>url:109.3</th>
+<th>url:125.0</th>
+<th>url:125.3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>3.11.3</td>
+<td>differs</td>
+<td>differs</td>
+<td>differs</td>
+<td>differs</td>
+</tr>
+<tr>
+<td>3.11.4, 3.12.8, 3.13.1</td>
+<td>same</td>
+<td>differs</td>
+<td>differs</td>
+<td>differs</td>
+</tr>
+<tr>
+<td>3.11.15, 3.12.9, 3.13.2, 3.14.6</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+<td>same</td>
+</tr>
+</tbody>
+</table>
+<p>For example, <code>url('http://[::1]]/')</code> is rejected by the original everywhere, and accepted
+by <code>url:109.3</code> on 3.13.1 but not on 3.13.2. The library's <code>requires-python &gt;= 3.11</code>
+admits all eight releases, so we list these four separately and do not treat them as
+equivalent in the adjusted score. On the interpreter of the measurements (3.13.9) and in
+CI no test can kill them.</p>
+<h3 id="sec-c-3"><span class="num">C.3</span>The LLM track per module</h3>
+<div class="keep"><p class="tcap"><b>Table 10.</b> The LLM track per module. Claims are the answers "equivalent" and "no test possible from the specification", over both attempts.</p><table class=""><thead><tr><th>Module</th><th class="n">Prompts</th><th class="n">Tests written</th><th class="n">F1 pass</th><th class="n">F3 kill</th><th class="n">Repaired</th><th class="n">Accepted</th><th class="n">Rejected</th><th class="n">Claims</th><th class="n">confirmed</th><th class="n">refuted</th></tr></thead><tbody><tr><td><code>email</code></td><td class="n">16</td><td class="n">15</td><td class="n">14</td><td class="n">13</td><td class="n">1</td><td class="n">9</td><td class="n">5</td><td class="n">2</td><td class="n">2</td><td class="n">0</td></tr><tr><td><code>url</code></td><td class="n">53</td><td class="n">38</td><td class="n">38</td><td class="n">31</td><td class="n">3</td><td class="n">25</td><td class="n">9</td><td class="n">19</td><td class="n">19</td><td class="n">0</td></tr><tr><td><code>hostname</code></td><td class="n">14</td><td class="n">9</td><td class="n">9</td><td class="n">9</td><td class="n">0</td><td class="n">9</td><td class="n">0</td><td class="n">5</td><td class="n">3</td><td class="n">2</td></tr><tr><td><code>domain</code></td><td class="n">29</td><td class="n">8</td><td class="n">8</td><td class="n">8</td><td class="n">0</td><td class="n">5</td><td class="n">3</td><td class="n">21</td><td class="n">11</td><td class="n">10</td></tr><tr><td><code>ip_address</code></td><td class="n">6</td><td class="n">4</td><td class="n">4</td><td class="n">4</td><td class="n">0</td><td class="n">4</td><td class="n">0</td><td class="n">2</td><td class="n">2</td><td class="n">0</td></tr><tr><td><code>card</code></td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">1</td><td class="n">0</td><td class="n">1</td><td class="n">0</td><td class="n">0</td><td class="n">0</td><td class="n">0</td></tr><tr class="total"><td>all six</td><td class="n">119</td><td class="n">75</td><td class="n">74</td><td class="n">66</td><td class="n">4</td><td class="n">53</td><td class="n">17</td><td class="n">49</td><td class="n">37</td><td class="n">12</td></tr></tbody></table></div>
+<h3 id="sec-c-4"><span class="num">C.4</span>What the second review changed</h3>
+<p class="tcap"><b>Table 11.</b> The second, independent review: what was re-checked, how often the reviewers disagreed with the recorded decision, and what was changed as a result.</p><table class="compact wrapfirst"><colgroup><col style="width:27%"><col style="width:6%"><col style="width:6%"><col style="width:8%"><col style="width:6%"><col style="width:47%"></colgroup><thead><tr><th>Part</th><th class="n">Items</th><th class="n">Agree</th><th class="n">Disagree</th><th class="n">Unsure</th><th>What changed</th></tr></thead><tbody><tr><td>Measurements reproduce (kill matrix, baseline of the six modules, cross-check)</td><td class="n">3</td><td class="n">2</td><td class="n">1</td><td class="n">0</td><td>the cross-check compared lists of changes per verdict; it now identifies every mutant by line and change, covers all six modules and stores all 423 verdicts</td></tr><tr><td>Ways the runner could give a wrong verdict</td><td class="n">10</td><td class="n">10</td><td class="n">0</td><td class="n">0</td><td>none found; three latent ones closed: a timeout in the kill matrix is now an error, an interrupted pytest session no longer counts as a kill, and the regression check compares the set of killed mutants, not its size</td></tr><tr><td>Reason recorded for each of the 50 unkilled survivors</td><td class="n">50</td><td class="n">42</td><td class="n">8</td><td class="n">0</td><td>four survivors filed as outside the specification can be killed by conforming inputs (tests added); four equivalent verdicts hold only on current CPython releases</td></tr><tr><td>Arithmetic of the summary</td><td class="n">5</td><td class="n">5</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Findings F-01 to F-21 (verdict, class, cause)</td><td class="n">21</td><td class="n">17</td><td class="n">2</td><td class="n">2</td><td>F-01 limited to email, cause of F-21 corrected, F-02 reclassified as a defect, F-06 reworded</td></tr><tr><td>Upstream reports, sent and drafted</td><td class="n">6</td><td class="n">1</td><td class="n">5</td><td class="n">0</td><td>three drafts deleted as duplicates of open upstream items; the overlaps of the reports already sent and two faults in our pull requests recorded</td></tr><tr><td>LLM tests that passed the filters</td><td class="n">70</td><td class="n">65</td><td class="n">4</td><td class="n">1</td><td>four more tests rejected and the same assertions removed from the specification track; one test kept with its reason written down</td></tr><tr><td>Design rows read against their tests (card, domain)</td><td class="n">20</td><td class="n">20</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr><td>Numbers stated in the report</td><td class="n">3</td><td class="n">3</td><td class="n">0</td><td class="n">0</td><td>none</td></tr><tr class="total"><td>total</td><td class="n">188</td><td class="n">165</td><td class="n">20</td><td class="n">3</td><td></td></tr></tbody></table>
+<ul>
+<li><strong>Tests that assert too much.</strong> Four accepted LLM tests assert verdicts that the
+  standards do not support (Section 4.4). The specification track asserted the same in
+  eight places: six cases now use the tagged literal and are expected failures of F-04,
+  one assertion of a property test was removed, and one case uses lower case.</li>
+<li><strong>Survivors written off too early.</strong> Four survivors filed under "outside the
+  specification" can be told apart by inputs that conform to the standard, for example
+  <code>hostname('[X::1]:80')</code>, which must be rejected, and <code>domain('123.XXX')</code>, which must be
+  accepted. We added 7 follow-up tests in <code>tests/review/</code>, which also cover
+  the undocumented cache switch of <code>domain</code> and the two mutants that lost their LLM test.
+  They kill 8 survivors that neither track kills. They were written after
+  the fact and with the mutants in view, so they are counted separately and take no part
+  in the comparison of the two tracks.</li>
+<li><strong>Equivalence that depends on the interpreter.</strong> Four mutants are equivalent only on
+  current CPython releases (Section 4.5).</li>
+<li><strong>Findings.</strong> One finding listed a module it does not affect, one named the wrong
+  cause, and two with the same origin had different classes (Section 4.6). The upstream
+  reports had not been checked against the tracker at all (Section 4.7).</li>
+<li><strong>A claim stronger than its check.</strong> The cross-check with <code>mutmut run</code> compared, per
+  verdict, the list of changes, which fixes 131 of the 140 verdicts individually. It now
+  compares mutant by mutant, on all six modules (423 mutants; Section 2.1).</li>
+</ul>
+<h3 id="sec-c-5"><span class="num">C.5</span>Two faults in the first cross-check</h3>
+<p>The first version
+of the cross-check covered three modules. Extending it on 4 December exposed two faults
+in the cross-check itself, not in the measurements: it counted mutmut's "suspicious"
+verdict, which means a kill that took unusually long, as a survivor, and line-ending
+differences at the end of <code>card.py</code> left five mutants without a partner.</p>
+<h2 id="sec-appendix-d" class="newpage"><span class="num">Appendix D</span>Detailed test design per module</h2>
 <p>The following pages are the design documents of the specification track, one per
 module, as kept in <code>docs/strategy/</code>. Ids in the tables are the pytest ids of the test
-cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by root cause.</p>
-<div class="design"><h3 id="sec-b-1"><span class="num">B.1</span>Module <code>email</code></h3>
+cases. Rows marked "BUG-…" are the raw findings; Appendix B merges them by root cause.</p>
+<div class="design"><h3 id="sec-d-1"><span class="num">D.1</span>Module <code>email</code></h3>
 <p><strong>Functions under test:</strong> <code>validators.email(value, /, *, ipv6_address=False, ipv4_address=False, simple_host=False, rfc_1034=False, rfc_2782=False)</code><br />
 <strong>Specification sources:</strong> docstring; RFC 5321 section 4.1.2 (Mailbox), 4.1.3 (address literals), 4.5.3.1 (size limits); RFC 5322 section 3.2.3 (atext, dot-atom), 3.2.4 (quoted-string), 3.4.1 (addr-spec); RFC 1034 section 3.1 and RFC 1035 section 2.3.4 (names, labels, sizes); RFC 2782 (service labels). Where the two mail RFCs differ (CFWS, comments, obsolete forms) the RFC 5321 <code>Mailbox</code> is the reference, as upstream already does (<code>a @x.cz</code> is invalid).</p>
-<h4 id="sec-b-1-1"><span class="num">B.1.1</span>Input model</h4>
+<h4 id="sec-d-1-1"><span class="num">D.1.1</span>Input model</h4>
 <table>
 <thead>
 <tr>
@@ -1202,7 +1281,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-1-2"><span class="num">B.1.2</span>Equivalence classes</h4>
+<h4 id="sec-d-1-2"><span class="num">D.1.2</span>Equivalence classes</h4>
 <table>
 <thead>
 <tr>
@@ -1405,7 +1484,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-1-3"><span class="num">B.1.3</span>Boundary values</h4>
+<h4 id="sec-d-1-3"><span class="num">D.1.3</span>Boundary values</h4>
 <table>
 <thead>
 <tr>
@@ -1489,7 +1568,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-1-4"><span class="num">B.1.4</span>Flag interactions</h4>
+<h4 id="sec-d-1-4"><span class="num">D.1.4</span>Flag interactions</h4>
 <p>V = valid, I = invalid, – = not tested. Test ids are <code>EM-DT-&lt;row&gt;-&lt;flags&gt;</code>; all rows use the local part <code>user</code>.</p>
 <table>
 <thead>
@@ -1618,7 +1697,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-1-5"><span class="num">B.1.5</span>Property-based tests</h4>
+<h4 id="sec-d-1-5"><span class="num">D.1.5</span>Property-based tests</h4>
 <table>
 <thead>
 <tr>
@@ -1660,7 +1739,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-1-6"><span class="num">B.1.6</span>Findings</h4>
+<h4 id="sec-d-1-6"><span class="num">D.1.6</span>Findings</h4>
 <table>
 <thead>
 <tr>
@@ -1730,7 +1809,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-1-7"><span class="num">B.1.7</span>Open questions</h4>
+<h4 id="sec-d-1-7"><span class="num">D.1.7</span>Open questions</h4>
 <ul>
 <li><code>ipv4_address</code> / <code>ipv6_address</code> with an ordinary domain (<code>user@example.com</code>): the docstring does not say whether the flag adds the literal form or requires it. The implementation requires brackets; not asserted.</li>
 <li>Untagged IPv6 literal (<code>user@[2001:db8::1]</code>): RFC 5321 4.1.3 requires the <code>IPv6:</code> tag, while RFC 5322 3.4.1 (<code>domain-literal</code>) and Django accept it without, and the docstring does not say which form the flag enables. <strong>Decided in the second review (2026-11-24):</strong> RFC 5321 is the reference of this design, so no test asserts that the untagged form is valid. The valid cases of EM-EP-21, EM-DT-08 and EM-BV-10 use the tagged form and are expected failures of BUG-EMAIL-4; that the library accepts the untagged form is recorded there and not asserted as an error.</li>
@@ -1738,10 +1817,10 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <li>RFC 5322-only forms: comments (<code>user(comment)@example.com</code>), <code>obs-local-part</code> (<code>a."b"@example.com</code>), <code>obs-qtext</code> controls in a quoted-string (<code>"a\x01b"</code> is accepted, HTAB is not). EM-EP-17 rejects surrounding whitespace although RFC 5322 would read it as CFWS.</li>
 <li>Total length: RFC 5321 4.5.3.1.3 limits a path to 256 octets (an address of 254), yet a 64-octet local part with a 253-character domain is accepted. <strong>Decided in the second review:</strong> section 4.5.3.1 calls its sizes minimums that every implementation must be able to receive and asks implementations to impose no limits where possible, so a longer address is not invalid for that reason, and the library does not implement the size. The boundary values of EM-BV-05 and EM-BV-06 are therefore addresses of 257 to 259 characters, and no test asserts a verdict because of total length.</li>
 <li>Left to the other validators: leading zero in an IPv4 literal (<code>[127.0.0.01]</code>, allowed by <code>Snum</code>, rejected), IPv6 zone id (<code>[::1%eth0]</code>, accepted), one-letter TLD (<code>user@example.c</code>, rejected), all-numeric simple host (<code>user@127</code>, accepted).</li>
-</ul><h3 id="sec-b-2"><span class="num">B.2</span>Module <code>url</code></h3>
+</ul><h3 id="sec-d-2"><span class="num">D.2</span>Module <code>url</code></h3>
 <p><strong>Functions under test:</strong> <code>validators.url(value, /, *, skip_ipv6_addr=False, skip_ipv4_addr=False, may_have_port=True, simple_host=False, strict_query=True, consider_tld=False, private=None, rfc_1034=False, rfc_2782=False, validate_scheme=&lt;13 default schemes&gt;)</code>
 <strong>Specification sources:</strong> docstring of <code>url</code> (flags, defaults, the <code>scheme://username:password@hostname:port/path?query#fragment</code> diagram); RFC 3986 sections 2.1 (pct-encoded), 3.1 (scheme), 3.2.1 (userinfo), 3.2.2 (host, IP-literal, dec-octet, h16), 3.2.3 (port), 3.3 (pchar), 3.4 (query), 3.5 (fragment), 6.2.3 (empty port) and Appendix A; RFC 9110 section 4.2.1 (http needs <code>//</code> and a non-empty host); RFC 1034 section 3.5, RFC 1035 section 2.3.4 and RFC 1123 section 2.1 (host name syntax, label &lt;= 63, name &lt;= 253 characters, alphabetic top label); RFC 1918 section 3 (private blocks); RFC 6335 section 6 (16-bit port numbers); RFC 8089 section 2 (file URIs).</p>
-<h4 id="sec-b-2-1"><span class="num">B.2.1</span>Input model</h4>
+<h4 id="sec-d-2-1"><span class="num">D.2.1</span>Input model</h4>
 <table>
 <thead>
 <tr>
@@ -1796,7 +1875,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-2-2"><span class="num">B.2.2</span>Equivalence classes</h4>
+<h4 id="sec-d-2-2"><span class="num">D.2.2</span>Equivalence classes</h4>
 <table>
 <thead>
 <tr>
@@ -2055,7 +2134,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-2-3"><span class="num">B.2.3</span>Boundary values</h4>
+<h4 id="sec-d-2-3"><span class="num">D.2.3</span>Boundary values</h4>
 <table>
 <thead>
 <tr>
@@ -2132,7 +2211,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-2-4"><span class="num">B.2.4</span>Flag interactions</h4>
+<h4 id="sec-d-2-4"><span class="num">D.2.4</span>Flag interactions</h4>
 <table>
 <thead>
 <tr>
@@ -2247,7 +2326,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-2-5"><span class="num">B.2.5</span>Property-based tests</h4>
+<h4 id="sec-d-2-5"><span class="num">D.2.5</span>Property-based tests</h4>
 <table>
 <thead>
 <tr>
@@ -2309,7 +2388,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-2-6"><span class="num">B.2.6</span>Findings</h4>
+<h4 id="sec-d-2-6"><span class="num">D.2.6</span>Findings</h4>
 <table>
 <thead>
 <tr>
@@ -2386,7 +2465,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-2-7"><span class="num">B.2.7</span>Open questions</h4>
+<h4 id="sec-d-2-7"><span class="num">D.2.7</span>Open questions</h4>
 <ul>
 <li>Userinfo in an <code>http</code> or <code>https</code> URL (URL-EP-07): RFC 3986 3.2.1 allows it, but RFC 9110 4.2.4 deprecates it and says a recipient "SHOULD parse for userinfo and treat its presence as an error". The tests follow RFC 3986 and the docstring.</li>
 <li>Port <code>0</code> and ports with leading zeros (<code>:080</code>): <code>port = *DIGIT</code> admits both, the IANA registry marks 0 as reserved, the implementation rejects both. <code>url()</code> leaves the port to <code>hostname()</code>, whose design asserts that 0 is invalid on upstream's stated intent (HN-BV-04); it is not asserted a second time here. Leading zeros are not asserted.</li>
@@ -2395,10 +2474,10 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <li>Non-ASCII characters are accepted in host, path and query (IRI style, RFC 3987) but rejected in a fragment; the docstring does not say whether IRIs are in scope.</li>
 <li>With <code>simple_host=True</code>, <code>consider_tld=True</code> still accepts <code>http://localhost</code>, and an all-digit host (<code>http://2130706433/</code>) is accepted although RFC 1123 2.1 expects an alphabetic top label.</li>
 <li><code>file://LOCALHOST/x</code> is rejected while <code>file://localhost/x</code> is accepted, and <code>file://localhost</code> without a path is accepted (invalid in RFC 8089, valid for WHATWG). <code>strict_query</code> inherits <code>parse_qs</code> rules such as rejecting <code>?a=1&amp;</code>; no standard defines them.</li>
-</ul><h3 id="sec-b-3"><span class="num">B.3</span>Module <code>hostname</code></h3>
+</ul><h3 id="sec-d-3"><span class="num">D.3</span>Module <code>hostname</code></h3>
 <p><strong>Functions under test:</strong> <code>validators.hostname(value, /, *, skip_ipv6_addr=False, skip_ipv4_addr=False, may_have_port=True, maybe_simple=True, consider_tld=False, private=None, rfc_1034=False, rfc_2782=False)</code></p>
 <p><strong>Specification sources:</strong> docstring; RFC 952 (grammar and assumption 1); RFC 1123 §2.1; RFC 1034 §3.1; RFC 1035 §2.3.1, §2.3.3, §2.3.4; RFC 2782; RFC 3986 §3.2.2-3.2.3; RFC 4291 §2.2, §2.5.3; RFC 4193 §3; RFC 6761 §6.4; IANA port registry (RFC 6335).</p>
-<h4 id="sec-b-3-1"><span class="num">B.3.1</span>Input model</h4>
+<h4 id="sec-d-3-1"><span class="num">D.3.1</span>Input model</h4>
 <table>
 <thead>
 <tr>
@@ -2477,7 +2556,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-3-2"><span class="num">B.3.2</span>Equivalence classes</h4>
+<h4 id="sec-d-3-2"><span class="num">D.3.2</span>Equivalence classes</h4>
 <table>
 <thead>
 <tr>
@@ -2673,7 +2752,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-3-3"><span class="num">B.3.3</span>Boundary values</h4>
+<h4 id="sec-d-3-3"><span class="num">D.3.3</span>Boundary values</h4>
 <table>
 <thead>
 <tr>
@@ -2764,7 +2843,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-3-4"><span class="num">B.3.4</span>Flag interactions</h4>
+<h4 id="sec-d-3-4"><span class="num">D.3.4</span>Flag interactions</h4>
 <p>Decision table. Conditions: kind of host, port present, flag setting (flags not named keep their default). Action: verdict.</p>
 <table>
 <thead>
@@ -2905,7 +2984,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-3-5"><span class="num">B.3.5</span>Property-based tests</h4>
+<h4 id="sec-d-3-5"><span class="num">D.3.5</span>Property-based tests</h4>
 <table>
 <thead>
 <tr>
@@ -2942,7 +3021,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-3-6"><span class="num">B.3.6</span>Findings</h4>
+<h4 id="sec-d-3-6"><span class="num">D.3.6</span>Findings</h4>
 <table>
 <thead>
 <tr>
@@ -2984,7 +3063,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-3-7"><span class="num">B.3.7</span>Open questions</h4>
+<h4 id="sec-d-3-7"><span class="num">D.3.7</span>Open questions</h4>
 <ul>
 <li>Port with leading zeros (<code>host:080</code>): <code>port = *DIGIT</code> (RFC 3986 §3.2.3) allows it, the docstring is silent, it is rejected today. The same grammar allows an empty port, which upstream tests reject (followed in HN-EP-16).</li>
 <li>IPv6 address in brackets without port (<code>[::1]</code>): the host form of RFC 3986 §3.2.2, but the docstring only shows bare or bracketed with port; rejected today.</li>
@@ -2993,11 +3072,11 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <li><code>consider_tld=True</code> with a simple host (<code>this-pc</code>): accepted although there is no TLD to check.</li>
 <li>Single underscore label (<code>_http</code>) with <code>rfc_2782=True</code>: rejected; RFC 2782 only defines <code>_Service._Proto.Name</code>.</li>
 <li>IPv4 address with trailing dot and <code>rfc_1034=True</code> (<code>1.2.3.4.</code>), and IPv6 zone id (<code>fe80::1%eth0</code>): neither is described by the docstring.</li>
-</ul><h3 id="sec-b-4"><span class="num">B.4</span>Module <code>domain</code></h3>
+</ul><h3 id="sec-d-4"><span class="num">D.4</span>Module <code>domain</code></h3>
 <p><strong>Functions under test:</strong> <code>validators.domain(value, /, *, consider_tld=False, rfc_1034=False, rfc_2782=False)</code>
 <strong>Specification sources:</strong> docstring; RFC 1034 §3.1 (case, trailing dot), §3.5 (preferred name syntax); RFC 1035 §2.3.4 (label ≤ 63 octets, name ≤ 255 octets = 253 characters); RFC 1123 §2.1; RFC 3696 §2; RFC 2782 (<code>_service._proto.name</code>); IDNA: RFC 3490 §4.1, RFC 3454 (tables B.1, C, §6), RFC 3492, RFC 5890 §2.3, RFC 5891 §4.2.3, RFC 5892, RFC 5893; RFC 2606 §2 (reserved TLDs); the IANA list <code>_tld.txt</code>.</p>
 <p>Tests: <code>tests/spec/test_spec_domain.py</code> (25 functions, 124 cases). Classes marked "yes" are left to upstream, no upstream case is repeated.</p>
-<h4 id="sec-b-4-1"><span class="num">B.4.1</span>Input model</h4>
+<h4 id="sec-d-4-1"><span class="num">D.4.1</span>Input model</h4>
 <table>
 <thead>
 <tr>
@@ -3056,7 +3135,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-4-2"><span class="num">B.4.2</span>Equivalence classes</h4>
+<h4 id="sec-d-4-2"><span class="num">D.4.2</span>Equivalence classes</h4>
 <table>
 <thead>
 <tr>
@@ -3280,7 +3359,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-4-3"><span class="num">B.4.3</span>Boundary values</h4>
+<h4 id="sec-d-4-3"><span class="num">D.4.3</span>Boundary values</h4>
 <table>
 <thead>
 <tr>
@@ -3371,7 +3450,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-4-4"><span class="num">B.4.4</span>Flag interactions</h4>
+<h4 id="sec-d-4-4"><span class="num">D.4.4</span>Flag interactions</h4>
 <p>A = <code>www.example.org</code>; B = <code>_sip._tcp.example.com.</code>; C = <code>_sip._tcp.example.test.</code> (underscore labels and trailing dot; C has a reserved TLD).</p>
 <table>
 <thead>
@@ -3469,7 +3548,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-4-5"><span class="num">B.4.5</span>Property-based tests</h4>
+<h4 id="sec-d-4-5"><span class="num">D.4.5</span>Property-based tests</h4>
 <table>
 <thead>
 <tr>
@@ -3516,7 +3595,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-4-6"><span class="num">B.4.6</span>Findings</h4>
+<h4 id="sec-d-4-6"><span class="num">D.4.6</span>Findings</h4>
 <table>
 <thead>
 <tr>
@@ -3537,7 +3616,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-4-7"><span class="num">B.4.7</span>Open questions</h4>
+<h4 id="sec-d-4-7"><span class="num">D.4.7</span>Open questions</h4>
 <ul>
 <li>Single-label names (<code>localhost</code>, <code>com</code>) and the root <code>.</code> are rejected. RFC 1034 §3.1 allows them, the docstring is silent, upstream expects <code>example</code> to fail.</li>
 <li>TLD shape: <code>example.a</code> (one letter) and <code>example.a1</code> (digit last) are rejected while <code>example.1a</code> and <code>example.c0m</code> pass. RFC 3696 §2 only excludes all-numeric TLDs, RFC 1123 §2.1 says the TLD "will be alphabetic"; not asserted either way.</li>
@@ -3545,10 +3624,10 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <li><code>rfc_2782</code>: a lone <code>_</code> label and underscores anywhere in a label are accepted and <code>__</code> is rejected; RFC 2782 only defines one leading underscore on the service and protocol labels.</li>
 <li>The docstring says <code>UnicodeError</code> is raised; the <code>@validator</code> decorator returns a <code>ValidationError</code> instead (upstream tests rely on it).</li>
 <li><code>consider_tld</code> accepts <code>.onion</code> (RFC 7686, not in the IANA list); <code>.onion</code> is not tested. <code>PYVLD_CACHE_TLD</code> is undocumented; a follow-up test of the review (<code>tests/review/</code>) checks that switching it on changes no verdict.</li>
-</ul><h3 id="sec-b-5"><span class="num">B.5</span>Module <code>ip_address</code></h3>
+</ul><h3 id="sec-d-5"><span class="num">D.5</span>Module <code>ip_address</code></h3>
 <p><strong>Functions under test:</strong> <code>validators.ipv4(value, /, *, cidr=True, strict=False, private=None, host_bit=True)</code>, <code>validators.ipv6(value, /, *, cidr=True, strict=False, host_bit=True)</code>
 <strong>Specification sources:</strong> docstrings; RFC 791 and RFC 3986 section 3.2.2 (dotted decimal, <code>dec-octet</code>, <code>IPv4address</code> and <code>IPv6address</code> ABNF); RFC 4632 section 3.1 (CIDR prefix 0-32); RFC 4291 sections 2.2 and 2.3, RFC 5952 section 4 (IPv6 text forms, prefix 0-128); RFC 1918 section 3; RFC 3927; RFC 1122 section 3.2.1.3; RFC 5771 section 4, RFC 2365 section 6.1, RFC 1112 section 4; RFC 4007 section 11; standard library <code>ipaddress</code> as oracle.</p>
-<h4 id="sec-b-5-1"><span class="num">B.5.1</span>Input model</h4>
+<h4 id="sec-d-5-1"><span class="num">D.5.1</span>Input model</h4>
 <table>
 <thead>
 <tr>
@@ -3611,7 +3690,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-5-2"><span class="num">B.5.2</span>Equivalence classes</h4>
+<h4 id="sec-d-5-2"><span class="num">D.5.2</span>Equivalence classes</h4>
 <table>
 <thead>
 <tr>
@@ -3821,7 +3900,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-5-3"><span class="num">B.5.3</span>Boundary values</h4>
+<h4 id="sec-d-5-3"><span class="num">D.5.3</span>Boundary values</h4>
 <table>
 <thead>
 <tr>
@@ -3982,7 +4061,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-5-4"><span class="num">B.5.4</span>Flag interactions</h4>
+<h4 id="sec-d-5-4"><span class="num">D.5.4</span>Flag interactions</h4>
 <table>
 <thead>
 <tr>
@@ -4080,7 +4159,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tbody>
 </table>
 <p>Every rule is exercised for both functions, except IP-DT-04 for ipv4, which upstream already has (<code>12.12.12.0/24</code>). <code>cidr=False</code> with <code>strict=True</code> is left out (see Open questions).</p>
-<h4 id="sec-b-5-5"><span class="num">B.5.5</span>Property-based tests</h4>
+<h4 id="sec-d-5-5"><span class="num">D.5.5</span>Property-based tests</h4>
 <table>
 <thead>
 <tr>
@@ -4137,7 +4216,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-5-6"><span class="num">B.5.6</span>Findings</h4>
+<h4 id="sec-d-5-6"><span class="num">D.5.6</span>Findings</h4>
 <table>
 <thead>
 <tr>
@@ -4158,7 +4237,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-5-7"><span class="num">B.5.7</span>Open questions</h4>
+<h4 id="sec-d-5-7"><span class="num">D.5.7</span>Open questions</h4>
 <ul>
 <li>IANA special-purpose blocks the docstring does not name (<code>0.0.0.0/8</code> apart from <code>0.0.0.0</code>, <code>100.64.0.0/10</code>, <code>192.0.2.0/24</code>, <code>198.18.0.0/15</code>, <code>198.51.100.0/24</code>, <code>203.0.113.0/24</code>) pass <code>private=False</code> although <code>ipaddress.is_global</code> is False; "public" is not defined precisely enough to assert.</li>
 <li>Globally scoped multicast (<code>224.0.1.0</code> to <code>238.255.255.255</code>) is treated as private; whether a group address is "public" is not stated. Only the link- and local-scope edges are asserted.</li>
@@ -4167,10 +4246,10 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <li>A prefix length with leading zeros (<code>1.1.1.1/024</code>, <code>::1/0128</code>) is accepted; RFC 4632 only says "decimal value".</li>
 <li>IPv6 zone ids (<code>fe80::1%eth0</code>, also <code>fe80::1%eth0/64</code>) are accepted; RFC 4007 section 11 defines them, RFC 4291 section 2.2 does not.</li>
 <li>Non-<code>str</code> input: <code>ipv4(1)</code> and <code>ipv4(b"\x01\x02\x03\x04")</code> return True and <code>ipv4(1, private=True)</code> raises <code>AttributeError</code>; the signature only promises <code>str</code>.</li>
-</ul><h3 id="sec-b-6"><span class="num">B.6</span>Module <code>card</code></h3>
+</ul><h3 id="sec-d-6"><span class="num">D.6</span>Module <code>card</code></h3>
 <p><strong>Functions under test:</strong> <code>card_number(value: str, /)</code>, <code>visa(value: str, /)</code>, <code>mastercard(value: str, /)</code>, <code>amex(value: str, /)</code>, <code>unionpay(value: str, /)</code>, <code>diners(value: str, /)</code>, <code>jcb(value: str, /)</code>, <code>discover(value: str, /)</code>, <code>mir(value: str, /)</code> (one positional string, no flags)
 <strong>Specification sources:</strong> docstrings ("valid generic card number ... based on Luhn's algorithm", "valid <brand> card number"); ISO/IEC 7812-1:2017 clause 4.1 (PAN = IIN + individual account number + check digit), clause 4.4 and Annex B (normative, Luhn formula), Foreword ("minimum length of a PAN to 10 digits (from 8 digits)"); ISO/IEC 7812-1:2015 clause 3.8 (PAN: "number consisting of a maximum of 19 digits"); published issuer prefixes / lengths: Visa 4 / 16; Mastercard 51-55, 2221-2720 / 16; Amex 34, 37 / 15; UnionPay 62 / 16; Diners 30, 36, 38, 39 / 14 or 16; JCB 3528-3589 / 16; Discover 6011, 644-649, 65 / 16; Mir 2200-2204 / 16. The library itself cites only the Luhn algorithm; ISO/IEC 7812-1 is the reference the team chose. The standard is not freely available: its clause numbers and quotations here come from the publisher's preview and from secondary sources and were not checked against the full text.</p>
-<h4 id="sec-b-6-1"><span class="num">B.6.1</span>Input model</h4>
+<h4 id="sec-d-6-1"><span class="num">D.6.1</span>Input model</h4>
 <table>
 <thead>
 <tr>
@@ -4213,7 +4292,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-6-2"><span class="num">B.6.2</span>Equivalence classes</h4>
+<h4 id="sec-d-6-2"><span class="num">D.6.2</span>Equivalence classes</h4>
 <table>
 <thead>
 <tr>
@@ -4381,7 +4460,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-6-3"><span class="num">B.6.3</span>Boundary values</h4>
+<h4 id="sec-d-6-3"><span class="num">D.6.3</span>Boundary values</h4>
 <p>Test ids add <code>-in-&lt;value&gt;</code> / <code>-out-&lt;value&gt;</code> to the row id; every outside value is Luhn-valid.</p>
 <table>
 <thead>
@@ -4571,9 +4650,9 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-6-4"><span class="num">B.6.4</span>Flag interactions</h4>
+<h4 id="sec-d-6-4"><span class="num">D.6.4</span>Flag interactions</h4>
 <p>None.</p>
-<h4 id="sec-b-6-5"><span class="num">B.6.5</span>Property-based tests</h4>
+<h4 id="sec-d-6-5"><span class="num">D.6.5</span>Property-based tests</h4>
 <table>
 <thead>
 <tr>
@@ -4620,7 +4699,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-6-6"><span class="num">B.6.6</span>Findings</h4>
+<h4 id="sec-d-6-6"><span class="num">D.6.6</span>Findings</h4>
 <table>
 <thead>
 <tr>
@@ -4655,7 +4734,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 </tr>
 </tbody>
 </table>
-<h4 id="sec-b-6-7"><span class="num">B.6.7</span>Open questions</h4>
+<h4 id="sec-d-6-7"><span class="num">D.6.7</span>Open questions</h4>
 <ul>
 <li>Minimum PAN length is 8 in ISO/IEC 7812-1:2015 and 10 in the 2017 edition; Luhn-valid 8- and 9-digit strings (<code>40128886</code>, <code>401288881</code>) are accepted and not asserted either way.</li>
 <li><code>jcb</code> accepts every <code>35</code> prefix (<code>jcb("3527000000000008")</code> and <code>jcb("3590000000000000")</code> are <code>True</code>; published range 3528-3589); <code>discover</code> accepts every <code>60</code> / <code>64</code> prefix (<code>6010...</code>, <code>6012...</code>, <code>643...</code>; published 6011, 644-649); <code>diners</code> accepts every <code>30x</code> (published 300-305, 3095). The docstrings give no ranges and ISO/IEC 7812 does not list them, so these are not asserted and not reported as findings.</li>
@@ -4663,7 +4742,7 @@ cases. Rows marked "BUG-…" are the raw findings; Section 4.6 merges them by ro
 <li>An all-zero number (<code>0000000000000000</code>) passes the Luhn check and is accepted; the standard has no rule against it.</li>
 <li>Non-<code>str</code> arguments (<code>int</code>, <code>None</code>) are outside the documented signature and not tested.</li>
 </ul></div>
-<h2 id="sec-appendix-c" class="newpage"><span class="num">Appendix C</span>Reproducing the results</h2>
+<h2 id="sec-appendix-e" class="newpage"><span class="num">Appendix E</span>Reproducing the results</h2>
 <pre><code class="language-text">git clone --recurse-submodules &lt;repository&gt;
 pip install -r requirements.txt
 
@@ -4684,4 +4763,6 @@ python report/figures.py &amp;&amp; python report/build_report.py
 <p>The scripts run on Windows and Linux; the report itself is printed with Microsoft Edge
 or Chrome. A demonstration of one mutant going through the pipeline is
 <code>python demo/demo.py</code>; <code>demo/demo.mp4</code> is a recording of a real run of it (about 53 seconds, with Chinese subtitles),
-made by <code>demo/record_video.py</code>.</p></body></html>
+made by <code>demo/record_video.py</code>.</p>
+<h2 id="sec-appendix-f"><span class="num">Appendix F</span>Commit history</h2>
+<p class="tcap"><b>Table 12.</b> Commit history of the team repository when this report was built (54 commits).</p><table class="compact"><colgroup><col style="width:9%"><col style="width:11%"><col style="width:10%"><col style="width:70%"></colgroup><thead><tr><th>Commit</th><th>Date</th><th>Author</th><th>Subject</th></tr></thead><tbody><tr><td><code>16568a8</code></td><td>2026-11-23</td><td>沈昱成</td><td>Set up the repository: pinned upstream submodule, tooling, proposal</td></tr><tr><td><code>615ee87</code></td><td>2026-11-23</td><td>沈昱成</td><td>Add the measurement pipeline and the baseline of all 29 modules</td></tr><tr><td><code>59a27a2</code></td><td>2026-11-23</td><td>沈昱成</td><td>CI: run the upstream suite on src and tests only</td></tr><tr><td><code>b3a2754</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #20 from yuchengshen931122-creator/pipeline/measurement</td></tr><tr><td><code>8a81168</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `email`</td></tr><tr><td><code>e51f6a3</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `url`</td></tr><tr><td><code>b514813</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `hostname`</td></tr><tr><td><code>9855410</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `domain`</td></tr><tr><td><code>e4213dc</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `ip_address`</td></tr><tr><td><code>a8ec130</code></td><td>2026-11-23</td><td>沈昱成</td><td>Specification track: tests for `card`</td></tr><tr><td><code>d5eec73</code></td><td>2026-11-23</td><td>沈昱成</td><td>Test strategy: risk assessment, techniques, oracle policy, exit criteria</td></tr><tr><td><code>0f97f11</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM pipeline: prompt template, generation, filters F0-F3, assembly</td></tr><tr><td><code>ead6a16</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #21 from yuchengshen931122-creator/spec/email</td></tr><tr><td><code>7241d68</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #22 from yuchengshen931122-creator/spec/url</td></tr><tr><td><code>14c310a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #23 from yuchengshen931122-creator/spec/hostname</td></tr><tr><td><code>3792335</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #24 from yuchengshen931122-creator/spec/domain</td></tr><tr><td><code>26b16d6</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #25 from yuchengshen931122-creator/spec/ip_address</td></tr><tr><td><code>f706efd</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #26 from yuchengshen931122-creator/spec/card</td></tr><tr><td><code>3ed0a81</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #27 from yuchengshen931122-creator/docs/test-strategy</td></tr><tr><td><code>6fac977</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #28 from yuchengshen931122-creator/llm/pipeline</td></tr><tr><td><code>2e97794</code></td><td>2026-11-23</td><td>沈昱成</td><td>LLM track, run opus-5-5: prompts, answers, filter results, review, accepted tests</td></tr><tr><td><code>c63583a</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #29 from yuchengshen931122-creator/llm/run-opus-5-5</td></tr><tr><td><code>ad7eb2d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Evaluation: kill matrix, coverage, survivor triage, findings register</td></tr><tr><td><code>2d2b046</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #30 from yuchengshen931122-creator/eval/killmatrix-triage-findings</td></tr><tr><td><code>245067d</code></td><td>2026-11-23</td><td>沈昱成</td><td>Final report, assembled Test Strategy Document, README</td></tr><tr><td><code>a94f643</code></td><td>2026-11-23</td><td>沈昱成</td><td>Presentation slides and live demo</td></tr><tr><td><code>91dfbdb</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #31 from yuchengshen931122-creator/report</td></tr><tr><td><code>d2b999f</code></td><td>2026-11-23</td><td>yuchengshen931122-creator</td><td>Merge pull request #32 from yuchengshen931122-creator/slides-demo</td></tr><tr><td><code>c0471df</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report F-09 upstream; progress log, team review guide, next upstream drafts</td></tr><tr><td><code>1733050</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #33 from yuchengshen931122-creator/docs/upstream-progress-review-guide</td></tr><tr><td><code>4aec176</code></td><td>2026-11-24</td><td>沈昱成</td><td>Second review: reports of two independent AI reviewers</td></tr><tr><td><code>23f88b8</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #35 from yuchengshen931122-creator/review/second-review-reports</td></tr><tr><td><code>a93380c</code></td><td>2026-11-24</td><td>沈昱成</td><td>Act on the second review: tests, measurement, findings, report</td></tr><tr><td><code>1d76345</code></td><td>2026-11-24</td><td>沈昱成</td><td>Report: say exactly what the exhaustive comparison covered</td></tr><tr><td><code>425f779</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #36 from yuchengshen931122-creator/review/act-on-second-review</td></tr><tr><td><code>0b33528</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: corrections posted, three fixes prepared</td></tr><tr><td><code>dae3214</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #38 from yuchengshen931122-creator/upstream/corrections-and-prepared-fixes</td></tr><tr><td><code>7015f69</code></td><td>2026-11-24</td><td>沈昱成</td><td>Upstream: three pull requests opened (#592, #593, #594)</td></tr><tr><td><code>c8629d1</code></td><td>2026-11-24</td><td>yuchengshen931122-creator</td><td>Merge pull request #39 from yuchengshen931122-creator/upstream/pull-requests-opened</td></tr><tr><td><code>588d3c7</code></td><td>2026-12-04</td><td>沈昱成</td><td>Review checks requested by 曾彥熹: findings, LLM review, design traceability, upstream</td></tr><tr><td><code>aae0e7c</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #40 from yuchengshen931122-creator/review/zeng-yanxi-checks</td></tr><tr><td><code>e09cd32</code></td><td>2026-12-04</td><td>沈昱成</td><td>Final changes for the 8 December presentation</td></tr><tr><td><code>e511786</code></td><td>2026-12-04</td><td>沈昱成</td><td>Speaker notes: test counts after the new boundary value</td></tr><tr><td><code>62a7cf9</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #41 from yuchengshen931122-creator/final/presentation-1208</td></tr><tr><td><code>59b092f</code></td><td>2026-12-04</td><td>沈昱成</td><td>Upstream: follow-up tests pushed to #592, reviews answered</td></tr><tr><td><code>36b4b5c</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #42 from yuchengshen931122-creator/upstream/592-followup-posted</td></tr><tr><td><code>3e960c6</code></td><td>2026-12-04</td><td>沈昱成</td><td>Upstream: discussion #591 points to #592</td></tr><tr><td><code>b8a9c7d</code></td><td>2026-12-04</td><td>yuchengshen931122-creator</td><td>Merge pull request #43 from yuchengshen931122-creator/upstream/591-pointer</td></tr><tr><td><code>eae5f2c</code></td><td>2026-12-05</td><td>沈昱成</td><td>Last consistency pass: stale counts and upstream statements</td></tr><tr><td><code>a577830</code></td><td>2026-12-05</td><td>yuchengshen931122-creator</td><td>Merge pull request #44 from yuchengshen931122-creator/docs/final-consistency</td></tr><tr><td><code>e58658b</code></td><td>2026-12-05</td><td>沈昱成</td><td>Demo as a recorded video on the Demo slide</td></tr><tr><td><code>e63abd6</code></td><td>2026-12-05</td><td>yuchengshen931122-creator</td><td>Merge pull request #45 from yuchengshen931122-creator/demo/video</td></tr><tr><td><code>03084f6</code></td><td>2026-12-05</td><td>沈昱成</td><td>Demo video: Chinese subtitles for each step</td></tr><tr><td><code>e197f7c</code></td><td>2026-12-05</td><td>yuchengshen931122-creator</td><td>Merge pull request #46 from yuchengshen931122-creator/demo/subtitles</td></tr></tbody></table></body></html>

@@ -26,7 +26,7 @@ pip install -r requirements.txt
 python -m pytest tests -q         # 應該是 852 passed, 73 xfailed
 ```
 
-repo 是私有的，請先請組長把你的 GitHub 帳號加為 collaborator。
+要推分支時，請先請組長把你的 GitHub 帳號加為 collaborator。
 先讀 `report/Group33_final_report.pdf` 的摘要、第 4 節（特別是 4.7、4.8）和兩份審查報告的 Summary。
 
 ## 1. 量測與等價 mutant

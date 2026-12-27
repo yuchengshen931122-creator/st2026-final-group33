@@ -1,8 +1,8 @@
 # Reviews of our upstream pull requests, and prepared replies
 
-State on 2026-12-04. No maintainer has reviewed #592, #593 or #594 yet, and upstream
-`master` has not moved since 22786cc (2026-10-17). Two of the three pull requests have a
-review from another contributor (not a maintainer).
+State on 2026-12-27. No maintainer has reviewed #592, #593 or #594 yet, and upstream
+`master` still stands at 22786cc. Each of the three pull requests has a review from another
+contributor (not a maintainer).
 
 ## #592 (F-09, `private` for IPv6 hosts)
 
@@ -49,7 +49,17 @@ Nothing needs to change. Reply, [posted on 2026-12-04](https://github.com/python
 
 ## #593 (F-13, IDN labels with an edge hyphen)
 
-No review yet.
+Review by a contributor, 2026-12-13, "COMMENTED": confirmed that `-bücher.de` and
+`bücher-.de` pass on `master` and are refused on the branch, and that `bü--cher.de` is still
+accepted. One observation, explicitly not a reason to hold the pull request: the same name in
+its encoded form is still accepted, and decoding the `xn--` labels before the check would
+make both agree.
+
+The encoded string given in the review, `xn---bcher-z2a.de`, does not decode to `-bücher`. The
+observation holds for the correct encodings: on the branch `xn---bcher-4ya.de` (`-bücher`) and
+`xn--bcher--3ya.de` (`bücher-`) are both accepted.
+
+Not answered yet, and the branch is unchanged.
 
 ## Who decides
 

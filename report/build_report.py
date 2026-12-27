@@ -11,12 +11,19 @@ first pass tells us on which page each section starts, the second pass writes
 those page numbers into the contents.
 
 Usage:   python report/build_report.py
+         python report/build_report.py --ids IDS.json --out Group33_FinalReport.pdf
+
+The second form builds the copy that is handed in: IDS.json maps each member's name
+to a student ID, which is printed on the cover. The IDs are not kept in this repository.
+
 Needs:   markdown, pymupdf, Microsoft Edge or Chrome
 """
 
 from __future__ import annotations
 
+import argparse
 import html
+import json
 from pathlib import Path
 import re
 import shutil
@@ -37,6 +44,7 @@ import numbers_  # noqa: E402
 
 OUT_HTML = REP / "Group33_final_report.html"
 OUT_PDF = REP / "Group33_final_report.pdf"
+MEMBERS = ["沈昱成", "謝宜宸", "曾彥熹"]  # the first one is the group leader
 
 
 def browser() -> str:
@@ -173,10 +181,15 @@ def heading_pages(pdf: Path, anchors: list[str]) -> dict[str, int]:
     return {a: target for a, (_, _, _, target) in zip(anchors, links)}
 
 
-def render(pages: dict[str, int]) -> list[str]:
+def members(ids: dict[str, str]) -> str:
+    names = [f"{name} {ids[name]}" if ids else name for name in MEMBERS]
+    return ", ".join([names[0] + " (leader)"] + names[1:])
+
+
+def render(pages: dict[str, int], ids: dict[str, str], out_html: Path) -> list[str]:
     blocks.reset()
     md = (REP / "report.md").read_text(encoding="utf-8")
-    values = numbers_.values()
+    values = numbers_.values() | {"members": members(ids)}
     missing = set(re.findall(r"\{\{([a-z0-9_.]+)\}\}", md)) - set(values)
     if missing:
         raise SystemExit(f"report.md uses unknown numbers: {sorted(missing)}")
@@ -188,11 +201,13 @@ def render(pages: dict[str, int]) -> list[str]:
     left = re.findall(r"\[\[block:[^\]]*\]\]", body)
     if left:
         raise SystemExit(f"unplaced blocks: {left}")
+    if "<h1" in body:
+        raise SystemExit("report.md: a line starts with # and became a heading")
     body = colour_diffs(body)
     body, toc = number_headings(body)
     body = body.replace("<p>[[contents]]</p>", toc_html(toc, pages))
     css = (REP / "style.css").read_text(encoding="utf-8")
-    OUT_HTML.write_text(
+    out_html.write_text(
         '<!doctype html><html lang="en"><head><meta charset="utf-8">'
         "<title>Group33 Final Report</title>"
         f"<style>{css}</style></head><body>{body}</body></html>",
@@ -203,14 +218,28 @@ def render(pages: dict[str, int]) -> list[str]:
 
 
 def main() -> None:
-    anchors = render({})
-    print_pdf(OUT_HTML, OUT_PDF)
-    pages = heading_pages(OUT_PDF, anchors)
-    render(pages)
-    print_pdf(OUT_HTML, OUT_PDF)
-    if heading_pages(OUT_PDF, anchors) != pages:
-        raise SystemExit("page numbers moved between the two passes")
-    print(f"wrote {OUT_PDF.relative_to(ROOT)} ({len(pymupdf.open(OUT_PDF))} pages)")
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--ids", type=Path, help="JSON file: member name -> student ID")
+    ap.add_argument("--out", type=Path, default=OUT_PDF)
+    args = ap.parse_args()
+    if args.ids and args.out.resolve().is_relative_to(ROOT):
+        raise SystemExit("--ids needs an --out outside the repository")
+    ids = json.loads(args.ids.read_text(encoding="utf-8")) if args.ids else {}
+    out_pdf = args.out.resolve()
+    # the HTML has to stand in report/ because it refers to fig/
+    out_html = REP / "submission.tmp.html" if ids else OUT_HTML
+    try:
+        anchors = render({}, ids, out_html)
+        print_pdf(out_html, out_pdf)
+        pages = heading_pages(out_pdf, anchors)
+        render(pages, ids, out_html)
+        print_pdf(out_html, out_pdf)
+        if heading_pages(out_pdf, anchors) != pages:
+            raise SystemExit("page numbers moved between the two passes")
+    finally:
+        if ids:
+            out_html.unlink(missing_ok=True)
+    print(f"wrote {out_pdf.name} ({len(pymupdf.open(out_pdf))} pages)")
 
 
 if __name__ == "__main__":
